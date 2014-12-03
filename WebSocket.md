@@ -83,7 +83,7 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
 
         }
 	
-	public override bool GetUrlElement()
+        public override bool GetUrlElement()
         {
             if (httpGet.GetInt("PageIndex", ref PageIndex)
                  && httpGet.GetInt("PageSize", ref PageSize))
@@ -100,7 +100,7 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
             rankingList = MathUtils.QuickSort<UserRanking>(rankingList, compareTo);
             rankingList = rankingList.GetPaging(PageIndex, PageSize, out PageCount);
             return true;
-	}
+        }
 
         protected override string BuildResponsePack()
         {
@@ -115,11 +115,11 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
 ###ClientWebSocketÀà
 
 Ìá¹©·½·¨ºÍ×¢²áÊÂ¼ş
+
 * ReadyState: Á¬½Ó×´Ì¬ÊôĞÔ, 0:Î´Á¬½Ó, 1:ÒÑÁ¬½Ó, 2:¹Ø±Õ
 * Connect: ½¨Á¢WebSocketÁ¬½Ó
 * ConnectAsync: Òì²½½¨Á¢WebSocketÁ¬½Ó
-* Ping: ·¢ËÍPingÃüÁî
-
+* Ping: ·¢ËÍPingÃüÁî·½·¨
 * OnOpened: ×¢²á³É¹¦´ò¿ªWebSocketÁ¬½ÓÊÂ¼ş
 * OnMessage: ×¢²á½ÓÊÕWebSocketÏûÏ¢ÊÂ¼ş
 * OnClosed: ×¢²áWebSocket¹Ø±ÕÊÂ¼ş
@@ -131,31 +131,37 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
 ###WebSocketĞ­ÒéÊ¹ÓÃ
 
 ```Csharp
-    AutoResetEvent closeEvent = new AutoResetEvent(false);
-    int messageLen = 0;
-    AutoResetEvent messageEvent = new AutoResetEvent(false);
-    ClientWebSocket client = new ClientWebSocket("ws://127.0.0.1:" + port + "/chat?d=xx", new string[] { "chat" }, "http:///127.0.0.1/", 8);
-    client.OnOpened += (sender, args) => { Console.WriteLine("client open ok"); };
-    client.OnMessage += (sender, args) =>
+    static class Program
     {
-        messageLen = args.Data.Length;
-        messageEvent.Set();
-    };
-    client.OnError += (sender, args) => { Console.WriteLine("client open error "); };
-    client.OnPong += (sender, args) => { Console.WriteLine("client ping response: " + args.Source.Message); };
-    client.OnClosed += (sender, args) =>
-    {
-	closeEvent.Set();
-    };
-    client.Connect();
-    //client.ConnectAsync();
-    while (true)
-    {
-	Thread.Sleep(1000);
-	if (client.ReadyState == ConnectState.Success)
-	{
-	    break;
+        static void Main()
+        {
+	    AutoResetEvent closeEvent = new AutoResetEvent(false);
+	    int messageLen = 0;
+	    AutoResetEvent messageEvent = new AutoResetEvent(false);
+	    ClientWebSocket client = new ClientWebSocket("ws://127.0.0.1:" + port + "/chat?d=xx", new string[] { "chat" }, "http:///127.0.0.1/", 8);
+	    client.OnOpened += (sender, args) => { Console.WriteLine("client open ok"); };
+	    client.OnMessage += (sender, args) =>
+	    {
+		messageLen = args.Data.Length;
+		messageEvent.Set();
+	    };
+	    client.OnError += (sender, args) => { Console.WriteLine("client open error "); };
+	    client.OnPong += (sender, args) => { Console.WriteLine("client ping response: " + args.Source.Message); };
+	    client.OnClosed += (sender, args) =>
+	    {
+		closeEvent.Set();
+	    };
+	    client.Connect();
+	    //client.ConnectAsync();
+	    while (true)
+	    {
+		Thread.Sleep(1000);
+		if (client.ReadyState == ConnectState.Success)
+		{
+		    break;
+		}
+	    }
+	    client.Ping();
 	}
     }
-    client.Ping();
 ```
