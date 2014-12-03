@@ -1,4 +1,4 @@
-![scut logo](/Images/Logo.png)
+![scut logo](https://github.com/ScutGame/Scut/wiki/Images/Logo.jpg)
 
 Welcome to the Scut wiki!
 
