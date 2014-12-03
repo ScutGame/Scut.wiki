@@ -1,5 +1,3 @@
-#WebSocket
-
 ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­ÒéµÄ°æ±¾:[Hybi00](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-00), [Hybi10](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-10)ºÍ[Rfc6455](http://tools.ietf.org/html/rfc6455)°æ±¾;
 
 ##·şÎñ¶ËWebSocket
@@ -14,6 +12,8 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
 
 ###WebSocketĞ­ÒéÊ¹ÓÃ
 * MainClassÀà¼Ì³ĞGameWebSocketHostÀà
+
+```Csharp
     public class MainClass : GameWebSocketHost
     {
         public MainClass()
@@ -42,9 +42,12 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
         }
 
     }
+```
 
 * ¶¨ÒåWebSocketActionDispatcherÀà 
 
+
+```Csharp
     public class WebSocketActionDispatcher : ScutActionDispatcher
     {
 
@@ -60,9 +63,14 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
             response.BinaryWrite(Encoding.UTF8.GetBytes(errorCode + "-" + errorInfo));
         }
     }
+```
+
 
 * ¶¨ÒåAction½Ó¿ÚĞ­Òé
+
 ÅÅĞĞ°ñÀı×Ó:
+
+```Csharp
     public class Action1001 : JsonAction
     {
         private int PageIndex;
@@ -99,7 +107,7 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
             return MathUtils.ToJson(rankingList);         
         }
     }
-
+```
 
 
 ##¿Í»§¶ËWebSocket
@@ -122,6 +130,7 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
 
 ###WebSocketĞ­ÒéÊ¹ÓÃ
 
+```Csharp
     AutoResetEvent closeEvent = new AutoResetEvent(false);
     int messageLen = 0;
     AutoResetEvent messageEvent = new AutoResetEvent(false);
@@ -149,4 +158,4 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
 	}
     }
     client.Ping();
-
+```
