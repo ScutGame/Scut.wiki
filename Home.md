@@ -1,4 +1,4 @@
-![scut logo](Images/Logo.png)
+![scut logo](/Images/Logo.png)
 
 Welcome to the Scut wiki!
 
