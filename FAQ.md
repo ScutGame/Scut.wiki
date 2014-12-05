@@ -111,6 +111,9 @@
 
 > Scut有提供一个加密脚本类库（ScutSecurity），它的密钥写在代码里，可以自己根据需要更换，使用时需要在Config中配置值为"ScutSecurity.ScriptDes,ScutSecurity"，并从Release\Lib目录复制ScutSecurity.dll到项目中；在开发阶段可以注释掉这个配置，在发布时自己写工具批量加密脚本文件，并启用此配置。
 
+* 提示找不到相应的Action，报10000错误码怎么处理？
+
+> 检查Script目录下是否有这个Action文件，检查Action文件的命名空间与GameServer.exe.config配置文件中"Game.Action.Script.TypeName"的是否一致
 
 
 ##Scut Sample问题
