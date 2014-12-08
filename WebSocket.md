@@ -1,17 +1,17 @@
-ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­ÒéµÄ°æ±¾:[Hybi00](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-00), [Hybi10](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-10)ºÍ[Rfc6455](http://tools.ietf.org/html/rfc6455)°æ±¾;
+ï»¿Scutåœ¨6.7.9.5ä»¥ä¸Šç‰ˆæœ¬æä¾›äº†æ”¯æŒWebSocketåè®®çš„æœåŠ¡ç«¯ä¸å®¢æˆ·ç«¯ï¼Œæ”¯æŒWebSocketåè®®çš„ç‰ˆæœ¬:[Hybi00](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-00), [Hybi10](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-10)å’Œ[Rfc6455](http://tools.ietf.org/html/rfc6455)ç‰ˆæœ¬;
 
-##·şÎñ¶ËWebSocket
+##æœåŠ¡ç«¯WebSocket
 
-###GameWebSocketHostÀà
+###GameWebSocketHostç±»
 
-Ìá¹©×¢²áÊÂ¼ş
-* OnHandshaked: ×¢²á¿Í»§¶ËÎÕÊÖ³É¹¦ÊÂ¼ş
-* OnPing: ×¢²á¿Í»§¶Ë·¢ËÍPingÃüÁî´¦ÀíÊÂ¼ş
-* OnPong: ×¢²á¿Í»§¶ËPingÓ¦´ğÃüÁîÊÂ¼ş
-* OnError: ×¢²á½ÓÊÕÏûÏ¢´¦Àí³ö´íÊÂ¼ş
+æä¾›æ³¨å†Œäº‹ä»¶
+* OnHandshaked: æ³¨å†Œå®¢æˆ·ç«¯æ¡æ‰‹æˆåŠŸäº‹ä»¶
+* OnPing: æ³¨å†Œå®¢æˆ·ç«¯å‘é€Pingå‘½ä»¤å¤„ç†äº‹ä»¶
+* OnPong: æ³¨å†Œå®¢æˆ·ç«¯Pingåº”ç­”å‘½ä»¤äº‹ä»¶
+* OnError: æ³¨å†Œæ¥æ”¶æ¶ˆæ¯å¤„ç†å‡ºé”™äº‹ä»¶
 
-###WebSocketĞ­ÒéÊ¹ÓÃ
-* MainClassÀà¼Ì³ĞGameWebSocketHostÀà
+###WebSocketåè®®ä½¿ç”¨
+* MainClassç±»ç»§æ‰¿GameWebSocketHostç±»
 
 ```Csharp
     public class MainClass : GameWebSocketHost
@@ -44,7 +44,7 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
     }
 ```
 
-* ¶¨ÒåWebSocketActionDispatcherÀà 
+* å®šä¹‰WebSocketActionDispatcherç±» 
 
 
 ```Csharp
@@ -53,22 +53,22 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
 
         public override ActionGetter GetActionGetter(RequestPackage package, GameSession session)
         {
-            // ¿ÉÒÔÊµÏÖ×Ô¶¨µÄActionGetter×ÓÀà
+            // å¯ä»¥å®ç°è‡ªå®šçš„ActionGetterå­ç±»
             return new HttpGet(package, session) { OpCode = OpCode.Text };
         }
 
         public override void ResponseError(BaseGameResponse response, ActionGetter actionGetter, int errorCode, string errorInfo)
         {
-            //ÊµÏÖ³ö´í´¦ÀíÏÂ·¢
+            //å®ç°å‡ºé”™å¤„ç†ä¸‹å‘
             response.BinaryWrite(Encoding.UTF8.GetBytes(errorCode + "-" + errorInfo));
         }
     }
 ```
 
 
-* ¶¨ÒåAction½Ó¿ÚĞ­Òé
+* å®šä¹‰Actionæ¥å£åè®®
 
-ÅÅĞĞ°ñÀı×Ó:
+æ’è¡Œæ¦œä¾‹å­:
 
 ```Csharp
     public class Action1001 : JsonAction
@@ -110,25 +110,25 @@ ScutÔÚ6.7.9.5ÒÔÉÏ°æ±¾Ìá¹©ÁËÖ§³ÖWebSocketĞ­ÒéµÄ·şÎñ¶ËÓë¿Í»§¶Ë£¬Ö§³ÖWebSocketĞ­Òéµ
 ```
 
 
-##¿Í»§¶ËWebSocket
+##å®¢æˆ·ç«¯WebSocket
 
-###ClientWebSocketÀà
+###ClientWebSocketç±»
 
-Ìá¹©·½·¨ºÍ×¢²áÊÂ¼ş
+æä¾›æ–¹æ³•å’Œæ³¨å†Œäº‹ä»¶
 
-* ReadyState: Á¬½Ó×´Ì¬ÊôĞÔ, 0:Î´Á¬½Ó, 1:ÒÑÁ¬½Ó, 2:¹Ø±Õ
-* Connect: ½¨Á¢WebSocketÁ¬½Ó
-* ConnectAsync: Òì²½½¨Á¢WebSocketÁ¬½Ó
-* Ping: ·¢ËÍPingÃüÁî·½·¨
-* OnOpened: ×¢²á³É¹¦´ò¿ªWebSocketÁ¬½ÓÊÂ¼ş
-* OnMessage: ×¢²á½ÓÊÕWebSocketÏûÏ¢ÊÂ¼ş
-* OnClosed: ×¢²áWebSocket¹Ø±ÕÊÂ¼ş
-* OnError: ×¢²áWebSocketÒì³£ÊÂ¼ş
-* OnPing: ×¢²á½ÓÊÕµ½·şÎñ¶ËPingÃüÁîÊÂ¼ş
-* OnPong: ×¢²á·şÎñ¶ËPingÓ¦´ğÃüÁîÊÂ¼ş
+* ReadyState: è¿æ¥çŠ¶æ€å±æ€§, 0:æœªè¿æ¥, 1:å·²è¿æ¥, 2:å…³é—­
+* Connect: å»ºç«‹WebSocketè¿æ¥
+* ConnectAsync: å¼‚æ­¥å»ºç«‹WebSocketè¿æ¥
+* Ping: å‘é€Pingå‘½ä»¤æ–¹æ³•
+* OnOpened: æ³¨å†ŒæˆåŠŸæ‰“å¼€WebSocketè¿æ¥äº‹ä»¶
+* OnMessage: æ³¨å†Œæ¥æ”¶WebSocketæ¶ˆæ¯äº‹ä»¶
+* OnClosed: æ³¨å†ŒWebSocketå…³é—­äº‹ä»¶
+* OnError: æ³¨å†ŒWebSocketå¼‚å¸¸äº‹ä»¶
+* OnPing: æ³¨å†Œæ¥æ”¶åˆ°æœåŠ¡ç«¯Pingå‘½ä»¤äº‹ä»¶
+* OnPong: æ³¨å†ŒæœåŠ¡ç«¯Pingåº”ç­”å‘½ä»¤äº‹ä»¶
 
 
-###WebSocketĞ­ÒéÊ¹ÓÃ
+###WebSocketåè®®ä½¿ç”¨
 
 ```Csharp
     static class Program
