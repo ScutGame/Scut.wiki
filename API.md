@@ -13,11 +13,13 @@
 
 * 了解如何定义[[Entity]]
 
-* 了解如何操作[[Database]]
-
 * 了解如何定义[[Script]]
 
 * 了解如何使用[[Session]]
+
+* 了解如何操作[[Redis]]
+
+* 了解如何操作[[Database]]
 
 * 了解如何使用[[Timer]]
 
