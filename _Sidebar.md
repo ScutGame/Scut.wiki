@@ -4,4 +4,6 @@
 
 * [[API]]
 
+* [[Roadmap]]
+
 * [[FAQ]]

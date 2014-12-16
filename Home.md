@@ -1,4 +1,4 @@
-﻿![scut logo](https://github.com/ScutGame/Scut/wiki/Images/logo.jpg)
+![scut logo](https://github.com/ScutGame/Scut/wiki/Images/logo.jpg)
 
 Welcome to the Scut wiki!
 
@@ -12,5 +12,7 @@ Scut的使用C#开发，需要的运行环境参考[[WindowInstall]],如果是�
 
 了解如何使用Scut创建一个[[HelloWorld]]项目，及如何发布部署[[Deployment]]到服务器。
 
+了解Scut后续功能计划，访问[[Roadmap]]
 
 使用Scut遇到问题先访问[[FAQ]]，查看下是否有提供解决方案， 如果没有请到[论坛](http://www.cocoachina.com/bbs/thread.php?fid-50.html)提交问题。
+
