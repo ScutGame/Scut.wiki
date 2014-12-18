@@ -1,17 +1,3 @@
-Scut是具有自主知识产权的开源游戏服务器引擎。
-
-
-## 引擎特点
-
-* 多协议：支持Http/WebSocket/Socket
-
-* 脚本化：支持C#/Python/Lua脚本开发
-
-* 多平台：Windows/Linux平台
-
-* 多数据库：MS SQL、Mysql及NoSql
-
-
 
 ## 服务器框架层次结构
 
