@@ -19,7 +19,7 @@ Welcome to the Scut wiki!
 
 ## 下载
 
-Github仓库
+Github源码仓库
 
 * [Scut源码](https://github.com/ScutGame/Scut)
 
@@ -28,7 +28,7 @@ Github仓库
 * [Scut-Cocos2d源码](https://github.com/ScutGame/Client-source)
 
 
-Oschina仓库[国内]
+Oschina源码仓库(国内)
 
 * [Scut源码 ](https://git.oschina.net/scutgame/Scut)
 
@@ -103,14 +103,45 @@ Oschina仓库[国内]
     * 如何使用广播中间件
     * 如何使用聊天中间件
     * 如何使用新手引导中间件
-
     * 如何使用排行榜中间件
     * 如何使用任务中间件
     * 如何使用商店中间件
     * 如何使用问答中间件
-
     * 如何使用新手卡礼包中间件
     * 如何使用媒体拉新卡中间件
+
+
+### 3. 游戏与示例
+
+* 公告示例 - Python脚本
+
+* 公告示例 - Lua脚本
+
+* 排行榜示例 - Http服务器 & Cocos2D
+
+* 排行榜示例 - Socket服务器 & Cocos2D
+
+* 排行榜示例  -Http服务器 & Unity3D(自定义协议)
+
+* 排行榜示例 - Socket服务器 & Unity3D(自定义协议)
+
+* 登录与建角示例 - Socket服务器 & Unity3D
+
+* 棋牌游戏《斗地主》- Socket服务器 & Cocos2D
+
+* 卡牌游戏《口袋天界》- Http服务器 & Cocos2D
+
+
+### 4. 发布与部署
+
+* 如何将服务端发布到Window的虚拟主机
+
+* 如何将服务端发布到Linux的虚拟主机
+
+* 如何将服务端发布到Azure云平台
+
+* 如何将服务端发布到AWS云平台
+
 
 
 ## 常见问题
