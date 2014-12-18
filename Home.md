@@ -39,28 +39,48 @@ Oschina仓库[国内]
 
 ## 文档
 
+### 1. 初步了解Scut
+
 * [Scut服务端框架说明](https://github.com/ScutGame/Scut/wiki/Framework)
 
-
-
-### 初步了解Scut
 
 * 如何搭建Scut服务端Window开发环境
 
 * 如何搭建Scut服务端Linux开发环境
 
-* 如何创建Http服务器项目
+* 如何创建Http的服务端项目
 
-* 如何创建WebSocket服务器项目
+* 如何创建WebSocket的服务端项目
 
-* 如何创建Socket服务器项目
+* 如何创建Socket的服务端项目
 
-* HelloWorld服务器示例
+* [脚本目录结构说明](https://github.com/ScutGame/Scut/wiki/Script)
+
+* HelloWorld示例
+
+    * C#脚本示例
+
+    * Python脚本示例
+
+    * Lua脚本示例
 
 
-### 进阶主题
 
+### 2. 进阶主题
 
+* Scut服务端二进制的通讯协议
+
+* 如何自定义服务端的通讯协议
+
+* 如何在服务端使用C#脚本
+
+* 如何在服务端使用Python脚本
+
+* 如何在服务端使用Lua脚本
+
+* [如何在服务端使用Timer定时器](https://github.com/ScutGame/Scut/wiki/Timer)
+
+* [如何在服务端输出程序异常Log](https://github.com/ScutGame/Scut/wiki/TraceLog)
 
 
 
@@ -76,7 +96,9 @@ Oschina仓库[国内]
 
 
 
-## 参考资源
+## 资源
+
+* [Scut官网](http://www.scutgame.com/)
 
 * [Cocoachina论坛](http://www.cocoachina.com/bbs/thread.php?fid-50.html)
 

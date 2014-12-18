@@ -1,9 +1,10 @@
 
 ## 服务器框架层次结构
 
+主要包括：通讯协议层，Action动作层，中间件层，数据缓存层，数据实体层，数据持久层。
 ![层次结构](https://github.com/ScutGame/Scut/wiki/Images/framelayer.png)
 
-主要包括：通讯协议层，Action动作层，中间件层，数据缓存层，数据实体层，数据持久层。层次关系如下：
+层次关系如下：
 
 * 通讯协议层
 
@@ -39,9 +40,12 @@ Action层使用脚本的优先级为：Python脚本 -> Lua脚本 -> C#脚本
 
 ## 服务器架构
 
+
+包括：用户中心服务器，分服中心服务器，游戏私服服务器，Redis服务器，数据库服务器。
+
 ![架构](https://github.com/ScutGame/Scut/wiki/Images/frameserver.png)
 
-包括：用户中心服务器，分服中心服务器，游戏私服服务器，Redis服务器，数据库服务器。服务器的拓扑结构图：
+服务器的拓扑结构图：
 
 * 用户中心服务器
 
