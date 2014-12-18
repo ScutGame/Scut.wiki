@@ -17,24 +17,21 @@ Welcome to the Scut wiki!
 
 
 
-## 下载
+## 下载与API索引
 
-Github源码仓库
+* Github源码仓库
 
-* [Scut源码](https://github.com/ScutGame/Scut)
+    * [Scut源码](https://github.com/ScutGame/Scut)
+    * [Scut示例](https://github.com/ScutGame/Scut-samples)
+    * [Scut-Cocos2d源码](https://github.com/ScutGame/Client-source)
 
-* [Scut示例](https://github.com/ScutGame/Scut-samples)
+* Oschina源码仓库(国内)
 
-* [Scut-Cocos2d源码](https://github.com/ScutGame/Client-source)
+    * [Scut源码 ](https://git.oschina.net/scutgame/Scut)
+    * [Scut示例](https://git.oschina.net/scutgame/Scut-samples)
+    * [Scut-Cocos2d源码](https://git.oschina.net/scutgame/Client-source)
 
-
-Oschina源码仓库(国内)
-
-* [Scut源码 ](https://git.oschina.net/scutgame/Scut)
-
-* [Scut示例](https://git.oschina.net/scutgame/Scut-samples)
-
-* [Scut-Cocos2d源码](https://git.oschina.net/scutgame/Client-source)
+* [在线API索引](http://www.scutgame.com/doc/)
 
 
 ## 文档
@@ -58,11 +55,8 @@ Oschina源码仓库(国内)
 * HelloWorld示例
 
     * C#脚本示例
-
     * Python脚本示例
-
     * Lua脚本示例
-
 
 
 ### 2. 进阶主题
@@ -159,6 +153,5 @@ Oschina源码仓库(国内)
 ## 资源
 
 * [Scut官网](http://www.scutgame.com/)
-
 * [Cocoachina论坛](http://www.cocoachina.com/bbs/thread.php?fid-50.html)
 
