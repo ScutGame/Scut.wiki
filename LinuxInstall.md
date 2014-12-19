@@ -17,17 +17,11 @@ Linux系统命令：
 ## 安装准备
 
 * Mono平台
-
 * Web服务器：Jexus
-
 * NoSql数据库：Redis
-
 * 关系型数据库：MySql
-
 * 开发工具：MonoDevelop
-
 * Python类库
-
 * Scut开发类库
 
 
@@ -40,15 +34,13 @@ Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 安装步骤如下：
 1. 使用yum安装，先更新系统
 
-```Linux
-#yum –y update
-```
+    #yum –y update
+
 
 2. 安装Mono需要的库
 
-```Linux
-#yum -y install gcc gcc-c++ bison pkgconfig glib2-devel gettext make libpng-devel libjpeg-devel libtiff-devel libexif-devel giflib-devel libX11-devel freetype-devel fontconfig-devel cairo-devel
-```
+    #yum -y install gcc gcc-c++ bison pkgconfig glib2-devel gettext make libpng-devel libjpeg-devel libtiff-devel libexif-devel giflib-devel libX11-devel freetype-devel fontconfig-devel cairo-devel
+
 
 3. 安装Mono需要的GDI+兼容API的库Libgdiplus
 
