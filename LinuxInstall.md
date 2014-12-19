@@ -31,20 +31,22 @@ Linux系统命令：
 
 Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 
-安装步骤如下：
-1. 使用yum安装，先更新系统
+**安装步骤如下**：
+1.1 使用yum安装，先更新系统
 
-    #yum –y update
+```
+#yum –y update
+```
 
+1.2. 安装Mono需要的库
 
-2. 安装Mono需要的库
+```
+#yum -y install gcc gcc-c++ bison pkgconfig glib2-devel gettext make libpng-devel libjpeg-devel libtiff-devel libexif-devel giflib-devel libX11-devel freetype-devel fontconfig-devel cairo-devel
+```
 
-    #yum -y install gcc gcc-c++ bison pkgconfig glib2-devel gettext make libpng-devel libjpeg-devel libtiff-devel libexif-devel giflib-devel libX11-devel freetype-devel fontconfig-devel cairo-devel
+1.3. 安装Mono需要的GDI+兼容API的库Libgdiplus
 
-
-3. 安装Mono需要的GDI+兼容API的库Libgdiplus
-
-```Linux
+```
 #cd /usr/local/src/
 #wget http://download.mono-project.com/sources/libgdiplus/libgdiplus-2.10.tar.bz2
 #tar -jxvf libgdiplus-2.10.tar.bz2
@@ -54,9 +56,9 @@ Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 #make instal
 ```
 
-4. 安装Mono3.4.0
+1.4. 安装Mono3.4.0
 
-```Linux
+```
 #cd /usr/local/src/
 #wget http://download.mono-project.com/sources/mono/mono-3.4.0.tar.bz2
 #tar -jxvf mono-3.4.0.tar.bz2
@@ -66,21 +68,20 @@ Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 #make instal
 ```
 
-5. 安装完成，测试输入如下，有mono版本信息则说明安装成功
+1.5. 安装完成，测试输入如下，有mono版本信息则说明安装成功
 
-```Linux
+```
 #mono -V
 ```
 
-6. 运行命令ldconfig
+1.6. 运行命令ldconfig
 
-```Linux
+```
 #ldconfig
 ```
 
-安装失败：
-* 提示"找不到 Microsoft.Portable.Common.targets 文件"
-> 解决方法:
+**安装失败**：
+* 提示"找不到 Microsoft.Portable.Common.targets 文件"，解决如下：
 ```
 # cd /usr/local/src/mono-3.4.0/mcs/tools/xbuild/targets
 # cp Microsoft.Portable.CSharp_4.0.targets Microsoft.Portable.Common.targets
@@ -89,7 +90,7 @@ Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 ```
 
 * 提示有些dll组件找不到
-> 解决方法: 原因是Mono安装时net4.5缺少dll类库文件，需要从net4.0中拷贝
+解决方法: 原因是Mono安装时net4.5缺少dll类库文件，需要从net4.0中拷贝
 ```
 # mkdir /usr/lib/mono/4.5
 # cp -rf /usr/local/src/mono-3.4.0/mcs/class/lib/net_4_5/* /usr/lib/mono/4.5
@@ -103,10 +104,11 @@ Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 
 ### 3. Redis数据库
 
-Redis2.6.16以上版本， 了解[Redis](https://github.com/ScutGame/Scut/wiki/RedisConf)的配置说明
+Redis2.6.16以上版本， 了解[Redis](RedisConf)的配置说明
 
 * 安装步骤：
-> 1. 下载安装
+
+1). 下载安装
 ```
 #mkdir /usr/local/soft/
 #cd /usr/local/soft/
@@ -115,30 +117,29 @@ Redis2.6.16以上版本， 了解[Redis](https://github.com/ScutGame/Scut/wiki/R
 #cd redis-2.6.16
 #make
 ```
-> 2. 启动Redis，并查看进程是否有一个叫“src/redis-server”的进程
+2). 启动Redis，并查看进程是否有一个叫“src/redis-server”的进程
 ```
 # src/redis-server
 #ps aux | grep redis
 ```
-
-> 3. 启动Redis客户端，测试安装是否成功
+3). 启动Redis客户端，测试安装是否成功
 ```
 #src/redis-cli
 #set name John
 #get name
-
 ```
 
-> 4. 配置内存分配策略，修改/etc/sysctl.config文件
+4). 配置内存分配策略，修改/etc/sysctl.config文件
+
+> ***介绍***
+*/proc/sys/vm/overcommit_memory*
+*这里说一下这个配置的含义：/proc/sys/vm/overcommit_memory*
+*该文件指定了内核针对内存分配的策略，其值可以是0、1、2。*
+*0：表示内核将检查是否有足够的可用内存供应用进程使用；如果有足够的可用内存，内存申请允许；否则，内存申请失败，并把错误返回给应用进程。*
+*1：表示内核允许分配所有的物理内存，而不管当前的内存状态如何。*
+*2：表示内核允许分配超过所有物理内存和交换空间总和的内存*
 
 如果内存情况比较紧张的话，需要设定内核参数：
-> /proc/sys/vm/overcommit_memory
-这里说一下这个配置的含义：/proc/sys/vm/overcommit_memory
-该文件指定了内核针对内存分配的策略，其值可以是0、1、2。
-0：表示内核将检查是否有足够的可用内存供应用进程使用；如果有足够的可用内存，内存申请允许；否则，内存申请失败，并把错误返回给应用进程。
-1：表示内核允许分配所有的物理内存，而不管当前的内存状态如何。
-2：表示内核允许分配超过所有物理内存和交换空间总和的内存
-
 ```
 #vi /etc/sysctl.config
 /*添加以下是内容*/
@@ -148,7 +149,7 @@ vm.overcommit_memory=1
 # sysctl vm.overcommit_memory=1
 ```
 
-> 5. 开放防火墙端口
+5）. 开放防火墙端口
 ```
 # vi /etc/sysconfig/iptables
 --以下增加内容
@@ -159,9 +160,9 @@ vm.overcommit_memory=1
 ```
 
 * 用例：
-配置启动多个Redis实例，一台Redis服务器可以启动多个Redis实例，为每个实例分配一个端口，同时需要为每个实例分配相应的Redis配置文件；分配6379(默认端口)，6380，6381三个端口为例，配置文件为：redis.conf、redis6380.conf、redis6381.conf。
+>*配置启动多个Redis实例，一台Redis服务器可以启动多个Redis实例，为每个实例分配一个端口，同时需要为每个实例分配相应的Redis配置文件；分配6379(默认端口)，6380，6381三个端口为例，配置文件为：redis.conf、redis6380.conf、redis6381.conf。*
 
-1) redis6380.conf配置文件
+ a) redis6380.conf配置文件
 ```
 #cp redis.conf redis6380.conf
 #vi redis6380.conf
@@ -172,8 +173,7 @@ logfile /var/log/redis/redis_6380.log
 dbfilename dump_6380.rdb
 
 ```
-
-2) 测试启动6380实例
+b) 测试启动6380实例
 ```
 #redis-server /usr/local/redis/redis6380.conf
 #ps aux | grep redis
@@ -252,23 +252,23 @@ bash /etc/init.d/redis6380 start
 MySql5.0以上版本
 
 安装步骤如下:
-> 1. 使用yum下载Mysql安装包
+1). 使用yum下载Mysql安装包
 ```
 # yes | yum install mysql
 # yes | yum install mysql-server
 
 ```
-> 2. 安装MySql
+2). 安装MySql
 ```
 # service mysqld start
 ```
 
-> 3. 设置root帐号密码
+3). 设置root帐号密码
 ```
 # /usr/bin/mysqladmin -u root password '123'
 ```
 
-> 4. 修改/etc/my.cnf配置
+4). 修改/etc/my.cnf配置
 ```
 # vim /etc/my.cnf
 /*以下my.cnf内容*/
@@ -280,7 +280,7 @@ default-character-set = gbk
 
 ```
 
-> 5. 保存并退出，测试Mysql连接
+5). 保存并退出，测试Mysql连接
 ```
 #mysql -u root -p123
 
