@@ -7,12 +7,9 @@ Welcome to the Scut wiki!
 
 ## 引擎特点
 
-* 多协议：支持Http/WebSocket/Socket
-
-* 脚本化：支持C#/Python/Lua脚本开发
-
-* 多平台：Windows/Linux平台
-
+* 多协议：支持Http / WebSocket / Socket
+* 脚本化：支持C# / Python / Lua脚本开发
+* 多平台：Windows / Linux平台
 * 多数据库：MSSQL、Mysql及NoSql
 
 
@@ -38,11 +35,11 @@ Welcome to the Scut wiki!
 
 ### 1. 初步了解Scut
 
-* [Scut服务端框架说明](https://github.com/ScutGame/Scut/wiki/Framework)
+* [Scut服务端框架说明](Framework)
 
-* [如何搭建Scut服务端Window开发环境](https://github.com/ScutGame/Scut/wiki/WindowInstall)
+* [如何搭建Scut服务端Window开发环境](WindowInstall)
 
-* [如何搭建Scut服务端Linux开发环境](https://github.com/ScutGame/Scut/wiki/LinuxInstall)
+* [如何搭建Scut服务端Linux开发环境](LinuxInstall)
 
 * 如何创建Http的服务端项目
 
@@ -50,7 +47,7 @@ Welcome to the Scut wiki!
 
 * 如何创建Socket的服务端项目
 
-* [脚本目录结构说明](https://github.com/ScutGame/Scut/wiki/Script)
+* [脚本目录结构说明](Script)
 
 * HelloWorld示例
 
@@ -87,9 +84,9 @@ Welcome to the Scut wiki!
 
 * 如何在服务端操作数据库
 
-* [如何在服务端使用Timer定时器](https://github.com/ScutGame/Scut/wiki/Timer)
+* [如何在服务端使用Timer定时器](Timer)
 
-* [如何在服务端输出程序异常Log](https://github.com/ScutGame/Scut/wiki/TraceLog)
+* [如何在服务端输出程序异常Log](TraceLog)
 
 * 中间件层
 
@@ -140,13 +137,13 @@ Welcome to the Scut wiki!
 
 ## 常见问题
 
-* [[FAQ]]
+* [FAQ](FAQ)
 
 
 
 ## 后续计划
 
-* [[Roadmap]]
+* [Roadmap](Roadmap)
 
 
 

@@ -2,7 +2,8 @@ Scut提供了一套Console版本针对Http协议的部署支持，6.7.9.0以上�
 
 * 提供继承GameHttpHost父类处理Http请求，在MainClass脚本类继承它。
 
-```Csharp
+```
+#!Csharp
 
 public class MainClass : GameHttpHost
 {
