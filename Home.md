@@ -42,7 +42,7 @@ Welcome to the Scut wiki!
 
 * [如何搭建Scut服务端Window开发环境](https://github.com/ScutGame/Scut/wiki/WindowInstall)
 
-* 如何搭建Scut服务端Linux开发环境
+* [如何搭建Scut服务端Linux开发环境](https://github.com/ScutGame/Scut/wiki/LinuxInstall)
 
 * 如何创建Http的服务端项目
 
