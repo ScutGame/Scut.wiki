@@ -1,1 +1,100 @@
-﻿暂未更新。。。
+此章节介绍如何搭建Scut服务端Window开发环境
+
+
+## 安装准备
+
+* NoSql数据库：Redis
+
+* 关系型数据库：Microsoft SQL或MySql
+
+* 开发工具：Microsoft Visual Studio
+    * VS代码生成插件：ReSharper
+    * VS Python开发插件：IronPython Tool，Python开发者使用，可选
+    * VS Lua开发插件：BabeLua，Lua开发者使用，可选
+
+
+## 下载与安装
+
+### 1. Redis数据库
+
+Redis 2.6.12版本，NoSql的Redis数据库可以提供高效可靠的读写性能，Scut将使用Redis存储玩家的数据，而不是数据库，这点需要注意，之前有做过服务端的这里会有差别；
+
+下载地址：包含Win64位与32位 http://scutgame.com/download/Redis-win2.6.12.zip
+
+安装步骤：
+
+> 1. 解压Redis-win2.6.12.zip包到D:\Redis\目录
+> 2. 根据所使用的系统选择运行x64或x86目录下的 run.bat文件，启动Redis服务器
+> 3. 打开redis-cli.exe程序测试，输入set命令，输出OK，再输入get命令，取出"John"值
+````
+>set name John
+OK
+>get name
+"John"
+````
+> 4. 需要开机启动，run.bat的快捷方式Copy到‘开始’-‘程序’-‘启动’目录下
+
+Redis是内存数据，它的数据定期更新到磁盘中，如果直接关闭它会丢失一段时间的数据；以快照方式同步到磁盘的更新频率配置如下
+
+```
+#   after 90 sec (1.5 min) if at least 1 key changed
+#   after 30 sec if at least 10 keys changed
+#   after 6 sec if at least 10000 keys changed
+save 90 1
+save 30 10
+save 6 10000
+
+```
+
+另外防止意外断电还可以使用AOF的方式同步数据，开启配置：
+
+```
+appendonly yes
+appendfsync everysec
+
+```
+
+
+### 2.1 MS SQL数据库
+
+MS Sql 2005以上版本
+
+下载地址与安装，在baidu中搜索下；
+
+
+### 2.2 MySQL数据库
+
+MySql 5.0以上版本
+
+下载地址与安装，在baidu中搜索下；
+
+
+### 3. VS开发工具
+
+Microsoft Visual Studio 2013以上版本，Net Framework运行时4.5.1以上
+
+下载地址：http://www.cocoachina.com/bbs/read.php?tid=195353
+
+安装：在baidu中搜索下，这里就不介绍了
+
+
+### 3.1 VS代码生成插件
+
+使用ReSharper最新版本
+
+安装：在baidu中搜索下，这里就不介绍了
+
+
+### 3.2 VS Python开发插件
+
+使用Python Tool新版本
+
+下载地址：http://ironpython.net/tools/
+
+
+### 3.3 VS Lua开发插件
+
+使用Babelua新版本
+
+下载地址: http://babelua.codeplex.com/
+
