@@ -160,9 +160,11 @@ vm.overcommit_memory=1
 ```
 
 * 用例：
->*配置启动多个Redis实例，一台Redis服务器可以启动多个Redis实例，为每个实例分配一个端口，同时需要为每个实例分配相应的Redis配置文件；分配6379(默认端口)，6380，6381三个端口为例，配置文件为：redis.conf、redis6380.conf、redis6381.conf。*
 
- a) redis6380.conf配置文件
+配置启动多个Redis实例，一台Redis服务器可以启动多个Redis实例，为每个实例分配一个端口，同时需要为每个实例分配相应的Redis配置文件；分配6379(默认端口)，6380，6381三个端口为例，配置文件为：redis.conf、redis6380.conf、redis6381.conf。*
+
+a) redis6380.conf配置文件
+
 ```
 #cp redis.conf redis6380.conf
 #vi redis6380.conf
@@ -173,10 +175,13 @@ logfile /var/log/redis/redis_6380.log
 dbfilename dump_6380.rdb
 
 ```
+
 b) 测试启动6380实例
+
 ```
 #redis-server /usr/local/redis/redis6380.conf
 #ps aux | grep redis
+
 ```
 
 * 配置自启动脚本
@@ -299,6 +304,7 @@ mysql> show databases;
 Python2.7以上版本
 
 * 下载安装：
+
 ```
 #cd /usr/local/src
 #wget http://www.python.org/ftp/python/2.7.5/Python-2.7.5.tar.bz2
