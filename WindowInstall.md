@@ -12,6 +12,8 @@
     * VS Python开发插件：IronPython Tool，Python开发者使用，可选
     * VS Lua开发插件：BabeLua，Lua开发者使用，可选
 
+* Scut开发类库
+
 
 ## 下载与安装
 
@@ -25,20 +27,20 @@ Redis 2.6.12版本，NoSql的Redis数据库可以提供高效可靠的读写性�
 
 > 1. 解压Redis-win2.6.12.zip包到D:\Redis\目录
 > 2. 根据所使用的系统选择运行x64或x86目录下的 run.bat文件，启动Redis服务器
-> 3. 打开redis-cli.exe程序测试，输入set命令，输出OK，再输入get命令，取出"John"值
+> 3. 打开redis-cli.exe程序测试，输入set命令，设置键为"name" 值为"John"，再输入get命令，取出键为"name"的值
 
-````c
+````C
 >set name John
 OK
 >get name
 "John"
 ````
 
-> 4. 需要开机启动，run.bat的快捷方式Copy到‘开始’-‘程序’-‘启动’目录下
+> 需要开机启动，run.bat的快捷方式Copy到‘开始’-‘程序’-‘启动’目录下
 
 Redis是内存数据，它的数据定期更新到磁盘中，如果直接关闭它会丢失一段时间的数据；以快照方式同步到磁盘的更新频率配置如下
 
-```xml
+```Xml
 #   after 90 sec (1.5 min) if at least 1 key changed
 #   after 30 sec if at least 10 keys changed
 #   after 6 sec if at least 10000 keys changed
@@ -50,7 +52,7 @@ save 6 10000
 
 另外防止意外断电还可以使用AOF的方式同步数据，开启配置：
 
-```xml
+```Xml
 appendonly yes
 appendfsync everysec
 
@@ -101,4 +103,17 @@ Microsoft Visual Studio 2013以上版本，Net Framework运行时4.5.1以上
 使用Babelua新版本
 
 下载地址: http://babelua.codeplex.com/
+
+
+### 4. Scut开发类库
+
+官网下载最新版本：http://scutgame.com/，32位的到“下载”栏目中下载。
+
+开发包中包括：GameServer的控制台程序，ScutSMS工具，排行榜示例脚本和Release的Lib类库。
+
+运行GameServer控制台程序
+
+> 1. 先启动Redis Server
+> 2. 首次运行，需要先运行Install.bat(或手动将Lib目录的类库Copy到Console目录下)
+> 3. 运行GameServer.exe
 
