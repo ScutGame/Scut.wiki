@@ -50,7 +50,7 @@ save 6 10000
 
 ```
 
-另外防止意外断电还可以使用AOF的方式同步数据，开启配置：
+另外防止意外断电还可以使用AOF的方式同步数据，开启配置：(此方式性能会比快照的方式性能差1-2倍左右)
 
 ```Xml
 appendonly yes
@@ -107,7 +107,7 @@ Microsoft Visual Studio 2013以上版本，Net Framework运行时4.5.1以上
 
 ### 4. Scut开发类库
 
-官网下载最新版本：http://scutgame.com/，32位的到“下载”栏目中下载。
+官网下载最新版本：[http://scutgame.com/](http://scutgame.com/)，32位的到“下载”栏目中下载。
 
 开发包中包括：GameServer的控制台程序，ScutSMS工具，排行榜示例脚本和Release的Lib类库。
 
@@ -117,3 +117,4 @@ Microsoft Visual Studio 2013以上版本，Net Framework运行时4.5.1以上
 > 2. 首次运行，需要先运行Install.bat(或手动将Lib目录的类库Copy到Console目录下)
 > 3. 运行GameServer.exe
 
+开发新项目时，只需要将Console目录和Lib目录Copy到项目当前路径下即可。
