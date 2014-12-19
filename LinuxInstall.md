@@ -7,11 +7,11 @@
 CentOS系统安装，在些就不介绍了，自行安装。
 
 Linux系统命令：
-> vi          --打开文件编辑
-> ls          --列出当前目录的所有文件名
-> Shift + I   --文件切换为可编辑
-> :w          --保存
-> :q          --退出文件编辑
+> * vi          --打开文件编辑
+> * ls          --列出当前目录的所有文件名
+> * Shift + I   --文件切换为可编辑
+> * :w          --保存
+> * :q          --退出文件编辑
 
 
 ## 安装准备
@@ -38,19 +38,19 @@ Linux系统命令：
 Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 
 安装步骤如下：
-> 1. 使用yum安装，先更新系统
+1. 使用yum安装，先更新系统
 
 ```Linux
 #yum –y update
 ```
 
-> 2. 安装Mono需要的库
+2. 安装Mono需要的库
 
 ```Linux
 #yum -y install gcc gcc-c++ bison pkgconfig glib2-devel gettext make libpng-devel libjpeg-devel libtiff-devel libexif-devel giflib-devel libX11-devel freetype-devel fontconfig-devel cairo-devel
 ```
 
-> 3. 安装Mono需要的GDI+兼容API的库Libgdiplus
+3. 安装Mono需要的GDI+兼容API的库Libgdiplus
 
 ```Linux
 #cd /usr/local/src/
@@ -62,7 +62,7 @@ Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 #make instal
 ```
 
-> 4. 安装Mono3.4.0
+4. 安装Mono3.4.0
 
 ```Linux
 #cd /usr/local/src/
@@ -74,13 +74,13 @@ Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 #make instal
 ```
 
-> 5. 安装完成，测试输入如下，有mono版本信息则说明安装成功
+5. 安装完成，测试输入如下，有mono版本信息则说明安装成功
 
 ```Linux
 #mono -V
 ```
 
-> 6. 运行命令ldconfig
+6. 运行命令ldconfig
 
 ```Linux
 #ldconfig
