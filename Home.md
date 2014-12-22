@@ -9,7 +9,7 @@ Welcome to the Scut wiki!
 
 * 多协议：支持Http / WebSocket / Socket
 * 脚本化：支持C# / Python / Lua脚本开发
-* 多平台：Windows / Linux平台
+* 多平台：Windows / Linux / Mac平台
 * 多数据库：MSSQL、Mysql及NoSql
 
 
@@ -39,7 +39,7 @@ Welcome to the Scut wiki!
 
 * [如何搭建Scut服务端Window开发环境](WindowInstall)
 
-* [如何搭建Scut服务端Linux开发环境](LinuxInstall)
+* [如何搭建Scut服务端Linux/Mac开发环境](LinuxInstall)
 
 * 如何创建Http的服务端项目
 
