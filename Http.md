@@ -4,7 +4,7 @@
 
 > 注：6.7.9.0以上版本将不支持对IIS部署方式。
 
-1. 提供GameHttpHost类处理Http请求，只需要在MainClass脚本类继承GameHttpHost类，即可实现短连接的Http通讯方式； 示例代码如下：
+* 提供GameHttpHost类处理Http请求，只需要在MainClass脚本类继承GameHttpHost类，即可实现短连接的Http通讯方式； 示例代码如下：
 
 ```
 #!Csharp
@@ -28,7 +28,7 @@ public class MainClass : GameHttpHost
 ```
 
 
-2. 游戏配置
+* 游戏配置
 
 在项目中的GameServer.exe.config文件中增加以下配置。（注：配置时Service.aspx页面可以不需要此文件的存在）
 
@@ -40,7 +40,7 @@ public class MainClass : GameHttpHost
 ```
 
 
-3. 调试
+* 调试
 
 访问Url地址：[http://ph.scutgame.com:8080/Service.aspx](http://ph.scutgame.com:8080/Service.aspx) 
 或 [http://127.0.0.1:8080/Service.aspx](http://127.0.0.1:8080/Service.aspx)

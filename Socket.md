@@ -2,7 +2,7 @@
 
 项目搭建参考[如何搭建服务端项目工程](ProjectDescription)
 
-1. 提供GameSocketHost类处理可以同时接收Socket和Http请求的处理，只需要在MainClass脚本类继承GameSocketHost类，即可实现短连接的Http通讯方式； 示例代码如下：
+* 提供GameSocketHost类处理可以同时接收Socket和Http请求的处理，只需要在MainClass脚本类继承GameSocketHost类，即可实现短连接的Http通讯方式； 示例代码如下：
 
 ```
 
@@ -55,14 +55,13 @@ public class MainClass : GameSocketHost
 ```
 
 
-2. 游戏配置
+* 游戏配置
 
-在项目中的GameServer.exe.config文件中增加以下，同时使用Socket和[Http](Http)配置。
+ 在项目中的GameServer.exe.config文件中增加以下，同时使用Socket和[Http](Http)配置。
 
 ```
 <add key="Game.Port" value="9001" />
 
 ```
 
-> 服务器推送消息
-> 参考[[Action]]
+> 参考[服务器推送消息](Action)
