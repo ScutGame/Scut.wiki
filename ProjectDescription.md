@@ -14,6 +14,11 @@ Scut的开发环境要在VS2013以上版本
  3. 添加dll引用，切换到VS解决方案管理器中，将所有dll引用到项目中；
 
  4. 在VS解决方案管理器中，选择项目点击“显示所有文件”，将Script目录与GameServer.exe.config和Nlog.config文件包含到项目中；
+
+ 5. 调试项目，右击项目选“属性”，打开“调试”栏选择“启动外部程序”设置为“GameServer.exe”路径，并将工作目录设置成与GameSession.exe文件同级目录；
+
+ ![Project property](Images/image009.png)
+
  
 下面是Scut服务端项目的目录结构：
 
