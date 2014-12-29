@@ -41,13 +41,16 @@ Welcome to the Scut wiki!
 
 * [如何搭建Scut服务端Linux/Mac开发环境](LinuxInstall)
 
+* [如何使用协议工具平台](ContractTools)
+
+* [服务端项目概览](ProjectDescription)
+
 * 如何创建Http的服务端项目
 
 * 如何创建WebSocket的服务端项目
 
 * 如何创建Socket的服务端项目
 
-* [脚本目录结构说明](Script)
 
 * HelloWorld示例
 

@@ -1,9 +1,7 @@
-# Navigation
+# Link
 
-* [[Home]]
+* [Home](Home)
 
-* [[API]]
+* [FAQ](FAQ)
 
-* [[Roadmap]]
-
-* [[FAQ]]
+* [Roadmap](Roadmap)
