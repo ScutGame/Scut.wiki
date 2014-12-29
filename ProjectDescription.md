@@ -1,10 +1,46 @@
 此章节介绍服务端项目概览
 
 
+下面是Scut服务端项目的目录结构：
 
-* Script目录包括Model、CsScript、PyScript和LuaScript子级目录，根据子目录是划分目录编译，不能放自定义的目录。
+ ![ScutProject](Images/ServerProject.png)
 
-* Model目录存放是数据实体，它是缓存存储的基本元素，Model里的类是不能被断点调试的，里面尽量不要写业务处理逻辑，它会单独编译成一个DLL程序集。
 
-* CsScript、PyScript和LuaScript是业务脚本目录，可以选择自己熟悉的脚本开发，将脚本文件放到相应的目录下；选择Cs Script开发时，注意类的交叉引用，如Model中的类不能引用CsScript中的类，仅CsScript引用Model中的类。
+## 理解目录结构
 
+ * 第一部分: Script脚本目录
+
+ 包括：Model、CsScript、PyScript和LuaScript子级目录；不能有含有其它自定义的目录或文件，自定义的目录或文件是不会被监听的。
+ 
+  1. **Model目录：** 所有脚本统一使用的数据实体类目录，它是单独编译的子项目；此目录下的脚本不能调试，因此不要在脚本内写业务处理代码；
+  2. **CsScript目录：** C#脚本的业务逻辑目录，C#开发者使用，包括以下子目录和文件：
+  
+     **Action子目录：** 与客户端对接的通讯协议处理接口类，包括：处理请求包，响应封包等方法；
+     **Locale子目录：** 本地化的多语言化处理类，如：提示语；
+     **MainClass.cs文件：** C#脚本启动入口，包括：程序启动，程序停止，接收请求，打开连接，关闭连接和心跳包接收等方法；
+     **扩展子目录：** 可以根据需要在CsScript目录下划分子目录，如以功能划分：Chat(聊天)、Plot(副本)、Task(任务)等。
+
+  3. **PyScript目录：** Python脚本的业务逻辑目录，Python开发者使用，包括以下子目录和文件：
+   
+     **Action子目录：** 与客户端对接的通讯协议处理接口类，包括：处理请求包，响应封包等方法；
+     **Lib子目录：**  Python脚本开发者的类库
+     
+  4. **LuaScript目录：**  Lua脚本的业务逻辑目录，Lua开发者使用；
+
+
+ * 第二部分: Scut类库与第三方类库
+
+  包括所有的dll文件，ZyGames名称开头的是Scut的类库，其它的是第三方类库。
+
+
+ * 第三部分: GameServer宿主程序与ScutSMS工具
+
+   包括以下文件：
+
+   1. **GameServer.exe文件：** 以Console控制台方式运行的宿主程序；
+   2. **GameServer.exe.config文件：** 宿主程序的配置文件，包括：数据库连接配置，Redis连接配置和其它游戏环境配置；
+   3.  **Nlog.Config文件：** 第三方错误跟踪Log日志类库的配置文件，包括：输出的目录位置，错误级别输出控制和Log输出的类型控制（输出的类型：文件，控制台，Trace和Azure第三方存日志储等）；
+
+
+> *C#开发注意：*
+> 类与类之间的交叉引用问题，如：Model目录中的类不能引用CsScript中的类，但CsScript目录下的类可以引用Model中的类。
