@@ -7,6 +7,8 @@ Scut的开发环境要在VS2013以上版本
 
  1. 首先打开VS2013，创建一个“类库”类型的项目；
 
+ ![Project add](Images/image008.png)
+
  2. 选择Scut最新的Lib类库，将Lib目录和Console目录下的所有文件复制到新创建的类库项目中；
 
  3. 添加dll引用，切换到VS解决方案管理器中，将所有dll引用到项目中；
