@@ -1,6 +1,9 @@
-Scut提供了一套Console版本针对Http协议的部署支持，6.7.9.0以上版本将不支持对IIS部署方式。
+此章节介绍如何创建Http的服务端项目
 
-* 提供继承GameHttpHost父类处理Http请求，在MainClass脚本类继承它。
+
+> 注：6.7.9.0以上版本将不支持对IIS部署方式。
+
+1. 提供GameHttpHost类处理Http请求，只需要在MainClass脚本类继承GameHttpHost类，即可实现短连接的Http通讯方式； 示例代码如下：
 
 ```
 #!Csharp
@@ -24,7 +27,7 @@ public class MainClass : GameHttpHost
 ```
 
 
-* 配置
+2. 游戏配置
 
 在项目中的GameServer.exe.config文件中增加以下配置。（注：配置时Service.aspx页面可以不需要此文件的存在）
 

@@ -1,6 +1,18 @@
-此章节介绍服务端项目概览
+此章节介绍如何搭建服务端项目工程
 
 
+## 新建立项目
+
+Scut的开发环境要在VS2013以上版本
+
+ 1. 首先打开VS2013，创建一个“类库”类型的项目；
+
+ 2. 选择Scut最新的Lib类库，将Lib目录和Console目录下的所有文件复制到新创建的类库项目中；
+
+ 3. 添加dll引用，切换到VS解决方案管理器中，将所有dll引用到项目中；
+
+ 4. 在VS解决方案管理器中，选择项目点击“显示所有文件”，将Script目录与GameServer.exe.config和Nlog.config文件包含到项目中；
+ 
 下面是Scut服务端项目的目录结构：
 
  ![ScutProject](Images/ServerProject.png)

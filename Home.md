@@ -43,9 +43,9 @@ Welcome to the Scut wiki!
 
 * [如何使用协议工具平台](ContractTools)
 
-* [服务端项目概览](ProjectDescription)
+* [如何搭建服务端项目工程](ProjectDescription)
 
-* 如何创建Http的服务端项目
+* [如何创建Http的服务端项目](Http)
 
 * 如何创建WebSocket的服务端项目
 
