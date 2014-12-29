@@ -47,9 +47,9 @@ Welcome to the Scut wiki!
 
 * [如何创建Http的服务端项目](Http)
 
-* 如何创建WebSocket的服务端项目
+* [如何创建WebSocket的服务端项目](WebSocket)
 
-* 如何创建Socket的服务端项目
+* [如何创建Socket的服务端项目](Socket)
 
 
 * HelloWorld示例

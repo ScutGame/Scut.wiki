@@ -1,4 +1,9 @@
-﻿Scut在6.7.9.5以上版本提供了支持WebSocket协议的服务端与客户端，支持WebSocket协议的版本:[Hybi00](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-00), [Hybi10](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-10)和[Rfc6455](http://tools.ietf.org/html/rfc6455)版本;
+此章节介绍如何创建WebSocket的服务端项目
+
+项目搭建参考[如何搭建服务端项目工程](ProjectDescription)
+
+> 注：Scut在6.7.9.5以上版本提供了支持WebSocket协议的服务端与客户端，支持WebSocket协议的版本:[Hybi00](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-00), [Hybi10](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-10)和[Rfc6455](http://tools.ietf.org/html/rfc6455)版本;
+
 
 ##服务端WebSocket
 
@@ -11,9 +16,11 @@
 * OnError: 注册接收消息处理出错事件
 
 ###WebSocket协议使用
-* MainClass类继承GameWebSocketHost类
 
-```Csharp
+* MainClass类继承GameWebSocketHost类，即可实现WebSocket通讯方式；示例代码如下：
+
+```
+    #!Csharp
     public class MainClass : GameWebSocketHost
     {
         public MainClass()
@@ -46,8 +53,8 @@
 
 * 定义WebSocketActionDispatcher类 
 
-
-```Csharp
+```
+    #!Csharp
     public class WebSocketActionDispatcher : ScutActionDispatcher
     {
 
@@ -63,6 +70,7 @@
             response.BinaryWrite(Encoding.UTF8.GetBytes(errorCode + "-" + errorInfo));
         }
     }
+
 ```
 
 

@@ -1,5 +1,6 @@
 此章节介绍如何创建Http的服务端项目
 
+项目搭建参考[如何搭建服务端项目工程](ProjectDescription)
 
 > 注：6.7.9.0以上版本将不支持对IIS部署方式。
 
@@ -38,4 +39,8 @@ public class MainClass : GameHttpHost
 
 ```
 
-访问Url：http://ph.scutgame.com:8080/Service.aspx 或 http://127.0.0.1:8080/Service.aspx
+
+3. 调试
+
+访问Url地址：[http://ph.scutgame.com:8080/Service.aspx](http://ph.scutgame.com:8080/Service.aspx) 
+或 [http://127.0.0.1:8080/Service.aspx](http://127.0.0.1:8080/Service.aspx)
