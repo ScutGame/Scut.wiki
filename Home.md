@@ -54,7 +54,7 @@ Welcome to the Scut wiki!
 
 * HelloWorld示例
 
-    * C#脚本示例
+    * [C#脚本示例](HelloWorld)
     * Python脚本示例
     * Lua脚本示例
 

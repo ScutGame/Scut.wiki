@@ -7,7 +7,7 @@ Scut的开发环境要在VS2013以上版本
 
  1. 首先打开VS2013，创建一个“类库”类型的项目；
 
- ![Project add](Images/image008.png)
+  ![Project add](Images/image008.png)
 
  2. 选择Scut最新的Lib类库，将Lib目录和Console目录下的所有文件复制到新创建的类库项目中；
 
@@ -17,7 +17,7 @@ Scut的开发环境要在VS2013以上版本
 
  5. 调试项目，右击项目选“属性”，打开“调试”栏选择“启动外部程序”设置为“GameServer.exe”路径，并将工作目录设置成与GameSession.exe文件同级目录；
 
- ![Project property](Images/image009.png)
+  ![Project property](Images/image009.png)
 
  
 下面是Scut服务端项目的目录结构：
