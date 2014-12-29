@@ -5,12 +5,9 @@
 
 ## 功能概述
 
-客户端使用Socket协议发送一个请求到服务端，服务端接收到请求后响应一段字符串给客户端，接收客户端接收到后显示出来。
+客户端使用Socket协议发送一个请求到服务端，服务端接收到请求后响应一段字符串给客户端，接收客户端接收到后显示出来。 序列图如下：
 
-```sequence
-Client->Server: Request（socket）
-Server-->Client: Result
-```
+![Hello sequence](Images/Hello-Seq.png)
 
 ## 开发流程
 
@@ -111,7 +108,7 @@ namespace GameServer.CsScript.Action
  
  * **启动服务并调试**：
 
- 1. 服务端需要依赖的服务包括：Redis服务器；在启动服务端之前需要先启动Redis服务器，Redis服务器相当于一个数据库，一个服务端对应一个 Redis实例。
+ 1. 服务端需要依赖的服务包括：Redis服务器；在启动服务端之前需要先启动Redis服务器，Redis服务器相当于一个数据库，一个服务端对应一个 Redis实例；如果connectionStrings节点配置为空，可以不需要Sql数据库。
 
  2. 按F5启动服务端，如果不能启动说明调试配置项没有配对；如果控制台没有打印出“Server has started Successfully”的字串，说明启动失败，详情需要在Nlog日志文件中查看出错信息，文件位置可以查看Nlog.config文件里的配置路径。
 
