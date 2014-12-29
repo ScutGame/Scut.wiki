@@ -43,78 +43,94 @@ set dbpath=%cd%\Data   数据库存储位置目录（默认当前目录）
  7. 设置C:\Windows\System32\drivers\etc\Host文件，添加配置“127.0.0.1 contract.scutgame.com”;
  8. 修改数据库连接，打开Web.config文件（如果使用MySql，设置成providerName=“MySqlDataProvider”）
  
+ SQL
  ```
- !#SQL
  <?xml version="1.0"?>
-<configuration> 
-  <connectionStrings>
-    <add name="Contract" providerName="" connectionString="server=.;database=ContractDB;uid=sa;pwd=123" />
-  </connectionStrings>
-  <system.web>
-    <compilation debug="true" targetFramework="4.5.1"/>
-    <httpRuntime requestValidationMode="2.0"/>
-  </system.web>
-</configuration>
+ <configuration> 
+   <connectionStrings>
+     <add name="Contract" providerName="" connectionString="server=.;database=ContractDB;uid=sa;pwd=123" />
+   </connectionStrings>
+   <system.web>
+     <compilation debug="true" targetFramework="4.5.1"/>
+     <httpRuntime requestValidationMode="2.0"/>
+   </system.web>
+ </configuration>
  ```
 
-  ```
- !#MySql
- <?xml version="1.0"?>
-<configuration> 
-  <connectionStrings>
-    <add name="Contract" providerName="MySqlDataProvider" connectionString="server=localhost;database=ContractDB;uid=sa;pwd=123" />
-  </connectionStrings>
-  <system.web>
-    <compilation debug="true" targetFramework="4.5.1"/>
-    <httpRuntime requestValidationMode="2.0"/>
-  </system.web>
-</configuration>
+ MySql
  ```
- 
+ <?xml version="1.0"?>
+ <configuration> 
+   <connectionStrings>
+     <add name="Contract" providerName="MySqlDataProvider" connectionString="server=localhost;database=ContractDB;uid=sa;pwd=123" />
+   </connectionStrings>
+   <system.web>
+     <compilation debug="true" targetFramework="4.5.1"/>
+     <httpRuntime requestValidationMode="2.0"/>
+   </system.web>
+ </configuration>
+ ```
  
 
 ## 使用帮助
 
-打开网站址“http://contract.scutgame.com”，显示画面如下：
-  ![contract home](/Images/image018.png)
+打开网站址[http://contract.scutgame.com](http://127.0.0.1/Service.aspx)，显示画面如下：
+
+ ![contract home](Images/image018.png)
 
 编辑工具栏
- ![contract edit tool](/Images/image019.png)
+
+ ![contract edit tool](Images/image019.png)
 
  1. **项目管理**
- ![contract edit project](/Images/image020.png)
+
+ ![contract edit project](Images/image020.png)
  
  2. **版本管理**
+
  在游戏开发中，策划会不断增加功能需求划分多个版本进行开发，因些协议接口也需要以版本划分，可以从1.0版本开始。
-  ![contract edit version](/Images/image021.png)
+
+  ![contract edit version](Images/image021.png)
  
  3. **枚举管理**
-  ![contract edit enum](/Images/image022.png)
-  ![contract edit enum view](/Images/image023.png)
+
+  ![contract edit enum](Images/image022.png)
+
+  ![contract edit enum view](Images/image023.png)
 
  4. **类别管理**
- ![contract edit cal](/Images/image024.png)
+
+  ![contract edit cal](Images/image024.png)
  
  5. **协议管理**
- 工具栏显示为“新增协议”、“编辑协议”；游戏客户的UI划分为：显示数据、按钮操作、触摸事件等，定义协议时可以按照显示数据的部分设计一个协议ID，按钮操作的设计一个协议ID；操作事件类的可能返回的结果类似，可以合并到一个协议，请求以Type参数区分。
- ![contract add](/Images/image025.png)
 
- ![contract copy](/Images/image026.png)
+ 工具栏显示为“新增协议”、“编辑协议”；游戏客户的UI划分为：显示数据、按钮操作、触摸事件等，定义协议时可以按照显示数据的部分设计一个协议ID，按钮操作的设计一个协议ID；操作事件类的可能返回的结果类似，可以合并到一个协议，请求以Type参数区分。
+
+  ![contract add](Images/image025.png)
+
+  ![contract copy](Images/image026.png)
  
  6. **协议参数增加**
+
  Scut提供的二进制协议格式，只能是以下类型：
-  ![contract params](/Images/image027.png)
+
+  ![contract params](Images/image027.png)
  
  其中Password类型在发送时DES加密密码；Void类型指此参数暂时不使用，Record、End类型参数需要成对出现，指进入循环体开始与结束标记，此范围之间定的参数将会循环下发，循环体标记内可以嵌套循环体；循环体常用在下发给客户端List的多行记录数据。
-  ![contract params1](/Images/image028.png)
+  
+  ![contract params1](Images/image028.png)
+
  参数类型为“请求”时不使用Record、End类型标记，需要设置“必传参数”选项。
-   ![contract params2](/Images/image029.png)
+  
+  ![contract params2](Images/image029.png)
    
  使用“自定义协议”选项，只需要增加协议ID后，不用另外增加参数，这里的参数只是Scut的二进制协议使用；会生成服务端与客户端代码的自定格式的模板。
  
  7. **单元测试**
- Http请求需要设置地址为“http://127.0.0.1/Service.aspx”；Socket设置为“127.0.0.1:9001”,点发送时会自动判断Http或Socket请求方式；请求的参数可以请求参数列表设置默认值，也可以在测试参数栏手动修改；Post参数框会显示发送请求并加签名后的参数字串。自定的协议不能使用协议调试功能。
-   ![contract test](/Images/image030.png)
+
+ Http请求需要设置地址为[http://127.0.0.1/Service.aspx](http://127.0.0.1/Service.aspx)；Socket设置为“127.0.0.1:9001”,点发送时会自动判断Http或Socket请求方式；请求的参数可以请求参数列表设置默认值，也可以在测试参数栏手动修改；Post参数框会显示发送请求并加签名后的参数字串。自定的协议不能使用协议调试功能。
+  
+  ![contract test](Images/image030.png)
 
 > ***注：***
 > Msgid是单一Client每个请求的唯一编号，编号以自增方式，服务器响应的头会携带请求的MsgId回来；Uid是玩家唯一编号，在登录成功后服务器会下发，未登录时传0；Sid是玩家请求的会话ID，当玩家连接成功后就会产生一个GameSession对象，服务器会下发Sid，在断连时通过Sid也可以复活GameSession对象来实现重连机制。
