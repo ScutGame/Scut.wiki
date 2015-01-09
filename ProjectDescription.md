@@ -91,6 +91,7 @@ Scut的开发环境要在VS2013以上版本
   <appSettings>
     <add key="Redis.Host" value="127.0.0.1:6379"/> <!--Redis服务的连接串，格式：password@host:port -->
 
+    <add key="Script_IsDebug" value="True"/> <!--开启脚本调试模式-->
   </appSettings>
 
   <!--数据库连接串配置-->

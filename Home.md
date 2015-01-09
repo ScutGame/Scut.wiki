@@ -107,9 +107,9 @@ Welcome to the Scut wiki!
 
 ### 3. 游戏与示例
 
-* 公告示例 - Python脚本
+* [公告示例 - Python脚本](NoticPySample)
 
-* 公告示例 - Lua脚本
+* [公告示例 - Lua脚本](NoticLuaSample)
 
 * 排行榜示例 - Http服务器 & Cocos2D
 
