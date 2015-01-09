@@ -144,6 +144,11 @@ public class WebSocketActionDispatcher : ScutActionDispatcher
             actionGetter.OpCode = OpCode.Text;
         }
 
+        protected override ILogin CreateLogin()
+        {
+            return new MyLogin(_userName);
+        }
+
         //输出Json内容格式
         protected override string BuildResponsePack()
         {
