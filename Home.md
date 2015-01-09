@@ -55,8 +55,8 @@ Welcome to the Scut wiki!
 * HelloWorld示例
 
     * [C#脚本示例](HelloWorld)
-    * Python脚本示例
-    * Lua脚本示例
+    * [Python脚本示例](HelloWorldPy)
+    * [Lua脚本示例](HelloWorldLua)
 
 
 ### 2. 进阶主题
@@ -118,6 +118,8 @@ Welcome to the Scut wiki!
 * 排行榜示例  -Http服务器 & Unity3D(自定义协议)
 
 * 排行榜示例 - Socket服务器 & Unity3D(自定义协议)
+
+* 聊天室示例 - WebSocket服务器 & Cocos2d-JS
 
 * 登录与建角示例 - Socket服务器 & Unity3D
 
