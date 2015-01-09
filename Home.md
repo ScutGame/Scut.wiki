@@ -119,7 +119,7 @@ Welcome to the Scut wiki!
 
 * 排行榜示例 - Socket服务器 & Unity3D(自定义协议)
 
-* 聊天室示例 - WebSocket服务器 & Cocos2d-JS
+* [聊天室示例 - WebSocket服务器 & Cocos2d-JS](ChatSample)
 
 * 登录与建角示例 - Socket服务器 & Unity3D
 

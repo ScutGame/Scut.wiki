@@ -62,11 +62,51 @@ Scut的开发环境要在VS2013以上版本
 
    * **GameServer.exe文件：** 以Console控制台方式运行的宿主程序；
    
-   * **GameServer.exe.config文件：** 宿主程序的配置文件，包括：数据库连接配置，Redis连接配置和其它游戏环境配置；
+   * **GameServer.exe.config文件：** 宿主程序的配置文件；
    
    * **Nlog.Config文件：** 第三方错误跟踪Log日志类库的配置文件，包括：输出的目录位置，错误级别输出控制和Log输出的类型控制（输出的类型：文件，控制台，Trace和Azure第三方存日志储等）；
 
    * **ScutSMS.exe文件：**  Scut提供的工具，可以方便配置游戏的参数和Redis数据的操作；
+
+
+## Config配置文件
+
+ 1. **NLog.config文件：** 游戏服日志文件配置，使用第三方的Nlog类库，结点"logDirectory" 是配置日志文件输出的路径，其它结点按默认配置。
+
+ ```
+ #!xml
+     <variable name="logDirectory" value="d:\NLog\XXgame"/>
+
+ ```
+
+ 2. **GameServer.exe.config文件：** 游戏服的主要配置，包括：数据库连接配置，Redis连接配置和其它游戏环境配置等；可以打开当前目录下的ScutSMS工具进行配置。
+
+```
+#!xml
+
+<?xml version="1.0"?>
+<configuration>
+
+  <!--基本参数配置，其它详细参数通过ScutSMS工具查看参数-->
+  <appSettings>
+    <add key="Redis.Host" value="127.0.0.1:6379"/> <!--Redis服务的连接串，格式：password@host:port -->
+
+  </appSettings>
+
+  <!--数据库连接串配置-->
+  <connectionStrings>
+    <!--
+    @name: 连接串的标识Key，是Entity类配置的EntityTable属性的ConnKey参数值，两者要对应上
+    @providerName: 连接的数据库驱动类型；SqlDataProvider是SQL数据库的连接，MySqlDataProvider是MySql数据库的连接
+    @connectionString: 数据库连接串，与SQL或MySql数据库的连接串相同
+    -->
+    <add name="ConnData" providerName="SqlDataProvider" connectionString="Data Source={服务器地址};Database={数据库名};Uid={登录帐号};Pwd={登录密码};"/>
+  </connectionStrings>
+
+</configuration>
+```
+
+
 
 > *C#开发注意：*
 > 类与类之间的交叉引用问题，如：Model目录中的类不能引用CsScript中的类，但CsScript目录下的类可以引用Model中的类。
