@@ -11,8 +11,10 @@
 
 提供注册事件
 * OnHandshaked: 注册客户端握手成功事件
-* OnPing: 注册客户端发送Ping命令处理事件
-* OnPong: 注册客户端Ping应答命令事件
+* OnPing: 注册客户端发送Ping命令处理事件，自己实现增加心跳包刷新处理
+* OnPong: 注册客户端Pong应答命令事件
+* OnClosedStatus: 注册接收客户端关闭事件
+* OnHeartbeatTimeout: 注册心跳包超时事件，可在GameSession.HeartbeatTimeout设置，默认60S超时
 * OnError: 注册接收消息处理出错事件
 
 ###WebSocket协议使用
