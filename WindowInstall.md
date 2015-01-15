@@ -31,9 +31,9 @@ IIS 7.0以上版本，此以Window7为例：
 > 4. 点击"确定"安装
 
 
-### 2. Redis数据库
+### 2. Redis数据库服务器
 
-Redis 2.6.12以上版本，NoSql的Redis数据库可以提供高效可靠的读写性能，Scut将使用Redis存储玩家的数据，而不是数据库，这点需要注意，之前有做过服务端的这里会有差别；
+Redis Server使用Redis 2.6.12以上版本，NoSql的Redis数据库可以提供高效可靠的读写性能，Scut将使用Redis存储玩家的数据，而不是数据库，这点需要注意，之前有做过服务端的这里会有差别；
 
 下载地址：包含Win64位与32位 http://scutgame.com/download/Redis-win2.6.12.zip
 
