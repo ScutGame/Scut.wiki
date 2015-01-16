@@ -51,11 +51,11 @@ Welcome to the Scut wiki!
 
 * [如何创建Socket的服务端项目](Socket)
 
-* 如何在服务端使用C#脚本
+* [如何在服务端使用C#脚本](Script)
 
-* 如何在服务端使用Python脚本
+* [如何在服务端使用Python脚本](PyScript)
 
-* 如何在服务端使用Lua脚本
+* [如何在服务端使用Lua脚本](LuaScript)
 
 * HelloWorld示例
 
