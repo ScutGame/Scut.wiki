@@ -66,9 +66,9 @@ Welcome to the Scut wiki!
 
 ### 2. 进阶主题
 
-* 如何定义客户端与服务端通讯协议
+* [如何定义客户端与服务端通讯协议](ActionContract)
 
-* 如何定义服务端的Action行为操作
+* [如何定义服务端的Action行为操作](Action)
 
 * 如何使用服务端的Cache缓存
 
