@@ -11,6 +11,12 @@
 * **PythonRootPath**：表示监控脚本根目录下的Python脚本子目录，默认为“PyScript”，开发时只能在此目录下增加子目录才有效；
 
 
+> **脚本入口**:
+
+> - Scut引擎使用C#编写，目前脚本入口只能使用C#脚本的MainClass，配置参考[C#脚本](Script)。
+> - 脚本执行顺序，先Python脚本执行，再执行C#脚本。
+
+
 ## 项目配置
 
 打开GameServer.exe.config配置如下：

@@ -15,6 +15,14 @@
 * **Game.Remote.Script.TypeName**：表示服务器间通讯入口的配置表达式，格式：“Remote命名空间+{0}”，其中“{0}”表示Route变量（string类型），根据客户端请求的Route参数找到相应的脚本类处理，脚本放在CsScript/Remote目录下；
 
 
+> **脚本使用**:
+
+> - Scut引擎使用C#编写，目前脚本入口只能使用C#脚本的MainClass。
+> - 脚本执行顺序，先Python脚本执行，再Lua脚本，再执行C#脚本。
+> - C#脚本不能禁用，Python和Lua脚本可以配置是否禁用，默认禁用。
+
+
+
 ## 项目配置
 
 打开GameServer.exe.config配置如下：
