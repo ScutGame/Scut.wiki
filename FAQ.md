@@ -23,7 +23,13 @@
 
 * **启动时提示"Redis Server is using Ip game server, it's path..."**
 
-> 说明Redis服务被其它的程序使用了，可以通过客户端直接删除"__redisinfo"的键
+> 说明Redis服务被其它的程序使用了，可以通过客户端直接删除"__redisinfo"的键;示例脚本如下：
+
+```
+# 切换使用的Redis.DB
+>select 0;
+>del __redisinfo;
+```
 
 * **Csscript目录下的脚本文件在VS中没有智能提示？**
 
