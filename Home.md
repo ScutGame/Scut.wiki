@@ -70,7 +70,9 @@ Welcome to the Scut wiki!
 
 * [如何定义服务端的Action行为操作](Action)
 
-* 如何使用服务端的Cache缓存
+* [如何使用服务端的Cache缓存](Cache)
+
+* [如何设计服务端的实体Entity结构](Entity)
 
 * 如何使用服务端的Redis内存数据库
 
@@ -81,8 +83,6 @@ Welcome to the Scut wiki!
 * 服务端的Sesssion会话机制
 
 * 服务端如何主动推送消息
-
-* 服务端的Entity设计
 
 * 服务端缓存的持久化存储机制
 
