@@ -139,30 +139,150 @@
 
 #### ShareCacheStruct缓存访问类
 
-**提供的常用方法**：
+**提供的常用方法**：(Entity表示ShareEntity类型的对象)
 
-    | 方法  | 描述  
-    | :------------ |:---------------|
-    | bool Add(Entity)      | 增加到缓存中，且自动同步Redis存储，如果存在不增加并返回false |
-    | bool AddOrUpdate(Entity)      | 增加到缓存，存在则更新，且自动同步Redis存储 |
-    | bool Delete(Entity) | 从缓存中删除实体，并同步到Redis |
-    | bool RemoveCache(Entity) | 从缓存中删除实体, 但不同步 |
-    | void Foreach(Func<string, T, bool>) | 遍历字典数据，参数是Lamda表达式，第一个参数是主键，第二个参数是实体值，最后是返回值，如果返回false则中断遍历 |
-    | Entity FindKey(Keys) | 通过实体的主键进行查找，以字典Key的方式取值，时间复杂度(1) |
-    | Entity Find(Predicate<T>) | 通过Lamda表达式条件匹配查找，取满足条件的第一个，时间复杂度(n) |
-    | List<Entity> FindAll(Predicate<T>, bool) | 获取所有或通过Lamda表达式条件匹配的数据，参数ture表示以实体主键排序后的结果列表 |
+ * **bool Add(Entity)**：增加到缓存中，且自动同步Redis存储，如果存在不增加并返回false；
+ 
+ * **bool AddOrUpdate(Entity)**：增加到缓存，存在则更新，且自动同步Redis存储；
+ 
+ * **bool Delete(Entity)**：从缓存中删除实体，并同步到Redis；
+ 
+ * **bool RemoveCache(Entity)**：从缓存中删除实体, 但不同步；
+ 
+ * **void Foreach(`Func<string, T, bool>`)**：遍历字典数据，参数是Lamda表达式，第一个参数是主键，第二个参数是实体值，最后是返回值，如果返回false则中断遍历；
+ 
+ * **Entity FindKey(Keys)**：通过实体的主键进行查找，以字典Key的方式取值，时间复杂度(1)；
+ 
+ * **Entity Find(`Predicate<T>`)**：通过Lamda表达式条件匹配查找，取满足条件的第一个，时间复杂度(n)；
+ 
+ * **`List<Entity>` FindAll(`Predicate<T>`, bool)**：获取所有或通过Lamda表达式条件匹配的数据，参数ture表示以实体主键排序后的结果列表；
 
+
+> **小提示**：Lamda表达
+
+> + 它是一个匿名的委托方法，需要匹配方法的参数类型、个数和返回值；参数名字可以随意取，等待被调用；
+> + Net自带的有 Action（不带返回值）、Func（带返回值）、Predicate等委托类，可以直接使用，不需要使用Delegate再定义;
+> + 例中定义一个参数为int类型且返回bool类型
+> + void Main(Func<int, bool> fun){ fun(10); }
+> + fun委托方法被调用：Main( p=>{ return true; })，Main参数同 bool method(int p){ return true;}
 
 
 **使用示例**:
 
+使用缓存操作时，需要先定义ShareEntity的子类，例定义一个排行榜的实体对象，如下：(了解详细[Entity](Entity)定义)
+
+```Csharp
+//定义UserRanking实体
+[Serializable, ProtoContract]
+[EntityTable(CacheType.Entity, "ConnData")]
+public class UserRanking : ShareEntity
+{
+    public UserRanking () : base(false)
+    {
+    }
+
+    [ProtoMember(1)]
+    [EntityField(true)]
+    public int UserID { get; set; }
+
+    [ProtoMember(2)]
+    [EntityField]
+    public string UserName{ get; set; }
+    
+    [ProtoMember(3)]
+    [EntityField]
+    public int Score{ get; set; }
+}
+
+```
+
  * **添加操作**
+
+使用ShareCacheStruct向缓存池中添加一条UserRanking对象，代码如下：
+
+```Csharp
+static vod Main()
+{
+    var userRanking = new UserRanking() { UserID = 1001, UserName = "Scut", Score = 90 };
+    var cache = new ShareCacheStruct<UserRanking>();
+    if (cache.Add(userRanking))
+    {
+        Console.WriteLine("add ok.");
+    }
+    else 
+    {
+        Console.WriteLine("add fail.");    
+    }
+
+}
+```
 
  * **修改操作**
 
+使用ShareCacheStruct修改缓存池中的数据时，需要先取出，再修改，代码如下：
+
+```Csharp
+static vod Main()
+{
+    var cache = new ShareCacheStruct<UserRanking>();
+    var userRanking = cache.FindKey(1001);
+    
+    if (userRanking != null)
+    {
+        //修改多个属性值，只提交一次同步
+        userRanking.ModifyLocked(() =>
+        {
+            //注意UserId是主键，不能去修改它
+            userRanking.UserName = "Cocos";
+            userRanking.Score = 95;
+        });
+
+        Console.WriteLine("modify ok.");
+    }
+    else 
+    {
+        Console.WriteLine("Not found entity.");    
+    }
+
+}
+```
+
  * **删除操作**
 
+使用ShareCacheStruct删除缓存池中的数据，代码如下：
+
+```Csharp
+static vod Main()
+{
+    var cache = new ShareCacheStruct<UserRanking>();
+    var userRanking = cache.FindKey(1001);
+    
+    if (userRanking != null)
+    {
+        //删除缓存并同时删除Redis中存储的数据
+        cache.Delete(userRanking);
+        Console.WriteLine("delete ok.");
+    }
+    else 
+    {
+        Console.WriteLine("Not found entity.");    
+    }
+
+}
+```
+
  * **查找操作**
+ * 
+使用ShareCacheStruct查找缓存池中的数据，效率从高到低 FindKey > Find > FindAll(false) > FindAll(True)，代码如下：
+
+```Csharp
+static vod Main()
+{
+    var cache = new ShareCacheStruct<UserRanking>();
+    var userRanking = cache.FindKey(1001);
+    
+}
+```
 
 
 #### PersonalCacheStruct缓存访问类
