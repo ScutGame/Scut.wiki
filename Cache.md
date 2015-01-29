@@ -149,14 +149,25 @@
  
  * **bool RemoveCache(Entity)**：从缓存中删除实体, 但不同步；
  
- * **void Foreach(`Func<string, T, bool>`)**：遍历字典数据，参数是Lamda表达式，第一个参数是主键，第二个参数是实体值，最后是返回值，如果返回false则中断遍历；
+ * **void Foreach(`Func<string, T, bool>`)**：在缓存遍历数据，LoadingStatus为空时不触发数据加载，参数是Lamda表达式，第一个参数是主键，第二个参数是实体值，最后是返回值，如果返回false则中断遍历；
  
- * **Entity FindKey(Keys)**：通过实体的主键进行查找，以字典Key的方式取值，时间复杂度(1)；
+ * **Entity FindKey(Keys)**：LoadingStatus为空时触发数据加载，通过实体的主键进行查找，以字典Key的方式取值，时间复杂度(1)；
  
- * **Entity Find(`Predicate<T>`)**：通过Lamda表达式条件匹配查找，取满足条件的第一个，时间复杂度(n)；
+ * **Entity Find(`Predicate<T>`)**：LoadingStatus为空时触发数据加载，通过Lamda表达式条件匹配查找，取满足条件的第一个，时间复杂度(n)；
  
- * **`List<Entity>` FindAll(`Predicate<T>`, bool)**：获取所有或通过Lamda表达式条件匹配的数据，参数ture表示以实体主键排序后的结果列表；
+ * **`List<Entity>` FindAll(`Predicate<T>`, bool)**：LoadingStatus为空时触发数据加载，获取所有或通过Lamda表达式条件匹配的数据，参数ture表示以实体主键排序后的结果列表；
+ 
+ * **long GetNextNo()**：获取Redis存储的自增编号，类似数据库中的自增编号，存储在Redis中以“EntityPrimaryKey_”开头的Key；
 
+ * **ReLoad()**：将缓存中的数据更新回Redis，并重新加载数据到缓存中；
+ 
+ * **UnLoad()**：只将一类实体的缓存清空，Redis存储的数据并不会被清空；
+ 
+ * **bool TryRecoverFromDb(DbDataFilter)**：尝试从数据库中加载数据更新回Redis存储中，用于Redis数据丢失时处理；
+
+ * **bool IsEmpty**属性：判断一类的缓存是否为空；
+ 
+ * **LoadingStatus LoadingStatus**属性：判断缓存数据加载的状态；
 
 > **小提示**：Lamda表达
 
@@ -207,6 +218,7 @@ static vod Main()
     var cache = new ShareCacheStruct<UserRanking>();
     if (cache.Add(userRanking))
     {
+        //这里只是增加到缓存池成功，同步到Redis存储是异步的，暂未提供成功回调
         Console.WriteLine("add ok.");
     }
     else 
@@ -273,32 +285,251 @@ static vod Main()
 
  * **查找操作**
  * 
-使用ShareCacheStruct查找缓存池中的数据，效率从高到低 FindKey > Find > FindAll(false) > FindAll(True)，代码如下：
+使用ShareCacheStruct查找缓存池中的数据，效率从高到低 FindKey > Find = Foreach > FindAll(false)(结果不排序) > FindAll(True)(结果排序)，代码如下：
 
 ```Csharp
 static vod Main()
 {
     var cache = new ShareCacheStruct<UserRanking>();
-    var userRanking = cache.FindKey(1001);
+    UserRanking userRanking = cache.FindKey(1001);
     
+    userRanking = cache.Find(t=>t.UserID == 1001);
+    
+    cache.Foreach((key, t) =>
+    {
+        if (t.UserID == 1001)
+        {
+            userRanking = t;
+            return false; //找到则退出
+        }
+        return true;
+    });
+    
+    //1.筛选结果不要求顺序
+    List<UserRanking> list1 = cache.FindAll(false);
+    //取有字母S开头的
+    list1 = cache.FindAll(t=>t.UserName.StartsWith("S"), false); 
+        
+    //2.筛选结果要求以主键升顺
+    List<UserRanking> list2 = cache.FindAll();
+    //取有字母S开头的
+    list2 = cache.FindAll(t=>t.UserName.StartsWith("S"));
+    
+    //3.自定以UserId降序
+    List<UserRanking> list3 = cache.FindAll(false);
+    list3.QuickSort((x, y) =>
+    {
+        return y.UserID - x.UserID;
+    });
 }
 ```
 
 
 #### PersonalCacheStruct缓存访问类
 
-**提供的常用方法**：
+**提供的常用方法**：(Entity表示BaseEntity类型的对象)
+
+ * **bool Add(Entity)**：增加到缓存中，且自动同步Redis存储，如果存在不增加并返回false；
+ 
+ * **bool AddOrUpdate(Entity)**：增加到缓存，存在则更新，且自动同步Redis存储；
+ 
+ * **bool Delete(Entity)**：从缓存中删除实体，并同步到Redis；
+ 
+ * **bool RemoveCache(Entity)**：从缓存中删除实体, 但不同步；
+ 
+ * **void Foreach(`Func<string, string, T, bool>`)**：在缓存中遍历所有数据，不触发数据加载，参数是Lamda表达式，第一个参数分类所属ID（PersonalId），第二个是实体主键，第三个参数是实体值，最后是返回值，如果返回false则中断遍历；
+ 
+ * **Entity TakeSubKey(Keys)**：不触发数据加载，从所有缓存中查找，取出指定实体主键的对象，时间复杂度(n)；
+
+ * **List<Entity> FindGlobal(`Predicate<T>`)**：不触发数据加载，从所有缓存中查找，取出满足条件的所有数据，时间复杂度(n)；
+ 
+ * **LoadingStatus TryFindKey(PersonalId, out entity, Keys)**：触发数据加载，通过实体的主键进行查找，以字典Key的方式取值，时间复杂度(1)，如果LoadingStatus为空时触发加载，并将加载状态返回；
+ 
+ * **Entity FindKey(PersonalId, Keys)**：同`TryFindKey`;
+ 
+ * **LoadingStatus TryFind(PersonalId, `Predicate<T>`, out entity)**：触发数据加载，先通过PersonalId取出分类的所有数据，对字典取值时间复杂度（1）；取的结果再通过Lamda表达式条件匹配查找，取满足条件的第一个，时间复杂度(n)；
+ 
+ * **Entity Find(PersonalId, `Predicate<T>`)**：同`TryFind`；
+ 
+ * **LoadingStatus TryFindAll(PersonalId, `Predicate<T>`, bool, out List<Entity>)**： 触发数据加载，获取PersonalID的数据后再通过Lamda表达式条件匹配的数据，参数ture表示以实体主键排序后的结果列表；
+ 
+ * **`List<Entity>` FindAll(PersonalId, `Predicate<T>`, bool)**：同`TryFindAll`；
+ 
+ * **long GetNextNo()**：获取Redis存储的自增编号，类似数据库中的自增编号，存储在Redis中以“EntityPrimaryKey_”开头的Key；
+
+ * **ReLoad(PersonalId)**：将PersonalId的缓存中数据更新回Redis，并重新加载数据到缓存中；
+ 
+ * **UnLoad()**：只将一类实体的缓存清空，Redis存储的数据并不会被清空；
+ 
+ * **bool TryRecoverFromDb(DbDataFilter, PersonalId)**：尝试从数据库中加载PersonalId的数据更新回Redis存储中，用于Redis数据丢失时处理；
+ 
+ * **bool IsEmpty**属性：判断一类的缓存是否为空；
+ 
 
 **使用示例**:
 
+使用缓存操作时，需要先定义BaseEntity的子类，例定义一个背包的实体对象，如下：(了解详细[Entity](Entity)定义)
+
+```Csharp
+//定义UserPackage实体
+[Serializable, ProtoContract]
+[EntityTable(CacheType.Dictionary, "ConnData")]
+public class UserPackage : BaseEntity
+{
+    public UserPackage () : base(false)
+    {
+        //必需要先为Item初始化
+        Items = new CacheList<ItemData>();
+    }
+
+    [ProtoMember(1)]
+    [EntityField(true)]
+    public int UserID { get; set; }
+    
+    //此处用CacheList对象是因为它是线程安全的, 如果用数组或List则不是线程安装
+    [ProtoMember(2)]
+    [EntityField(true, ColumnDbType.LongText)]
+    public CacheList<ItemData> Items { get; set; }
+    
+    protected override int GetIdentityId()
+    {
+        //指定分类的字体，以玩家的ID分类对象
+        return (int)UserId;
+    }
+}
+
+//CacheList的项必需继承EntityChangeEvent，对它修改时才会同步到Redis存储
+[ProtoContract]
+public class ItemData : EntityChangeEvent
+{
+    [ProtoMember(1)]
+    public long ItemID { get; set; }
+    
+    [ProtoMember(2)]
+    public short ItemLv { get; set; }
+    
+    [ProtoMember(3)]
+    public int Num { get; set; }
+}
+    
+```
+
  * **添加操作**
+
+使用PersonalCacheStruct向缓存池中添加一条UserRanking对象，代码如下：
+
+```Csharp
+static vod Main()
+{
+    var userPackage = new UserPackage() { UserID = 1001 };
+    var cache = new PersonalCacheStruct<UserPackage>();
+    userPackage.Item.Add(new ItemData(){ ItemID = cache.GetNextNo(), ItemLv = 1, Num = 1});
+    
+    if (cache.Add(userPackage))
+    {
+        //这里只是增加到缓存池成功，同步到Redis存储是异步的，暂未提供成功回调
+        Console.WriteLine("add ok.");
+    }
+    else 
+    {
+        Console.WriteLine("add fail.");    
+    }
+
+}
+```
 
  * **修改操作**
 
+使用PersonalCacheStruct修改缓存池中的数据时，需要先取出，再修改，代码如下：
+
+```Csharp
+static vod Main()
+{
+    var cache = new PersonalCacheStruct<UserPackage>();
+    var userPackage = cache.FindKey(1001);
+    
+    if (userPackage != null)
+    {
+        //修改多个属性值，只提交一次同步
+        userPackage.ModifyLocked(() =>
+        {
+            //注意UserId是主键，不能去修改它
+            userPackage.Items.Add(new ItemData(){ItemID=cache.GetNextNo(), ItemLv=2, Num=1});
+            userPackage.Items.Add(new ItemData(){ItemID=cache.GetNextNo(), ItemLv=3, Num=1});
+        });
+
+        Console.WriteLine("modify ok.");
+    }
+    else 
+    {
+        Console.WriteLine("Not found entity.");    
+    }
+
+}
+```
+
  * **删除操作**
 
- * **查找操作**
+使用PersonalCacheStruct删除缓存池中的数据，代码如下：
 
+```Csharp
+static vod Main()
+{
+    var cache = new PersonalCacheStruct<UserPackage>();
+    var userPackage = cache.FindKey(1001);
+    
+    if (userPackage != null)
+    {
+        //删除缓存并同时删除Redis中存储的数据
+        cache.Delete(userPackage);
+        Console.WriteLine("delete ok.");
+    }
+    else 
+    {
+        Console.WriteLine("Not found entity.");    
+    }
+
+}
+```
+
+ * **查找操作**
+ 
+使PersonalCacheStruct查找缓存池中的数据，效率从高到低 FindKey > Find = Foreach > FindAll(false)(结果不排序) > FindAll(True)(结果排序)，代码如下：
+
+```Csharp
+static vod Main()
+{
+    var cache = new PersonalCacheStruct<UserPackage>();
+    UserPaceage userPackage = cache.FindKey("1001");
+    
+    if(cache.TryFindKey("1002", out userPackage) == LoadingStatus.Success)
+    {
+        if(userPackage == null)
+        {
+            //当Redis存储中加载成功，且为空时，才增加数据，存在时则更新它
+            userPackage = new UserPackage() { UserID = 1002 };
+            cache.AddOrUpdate(userPackage);
+        }
+        
+    }
+    
+    userPackage = cache.TakeSubKey(1002);
+    
+    userPackage = cache.Find("1001", t=>t.UserID == 1001);
+    
+    var list = new List<UserPackage>();
+    cache.Foreach((personalId, key, t) =>
+    {
+        if (personalId == "1001")
+        {
+            list.Add(t)
+        }
+        return true;
+    });
+    
+    list = cache.FindGlobal(t=>t.UserID == 1001);
+}
+```
 
 
 ## 自定义缓存模型
