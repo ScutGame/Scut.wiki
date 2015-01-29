@@ -119,6 +119,17 @@
     }
 ```
 
+* 游戏配置
+
+ 在项目中的GameServer.exe.config文件中增加以下，使用同Socket配置。
+
+```
+<add key="Game.Port" value="9001" />
+
+```
+
+> 参考[服务器推送消息](Action)
+
 
 ##客户端WebSocket
 
