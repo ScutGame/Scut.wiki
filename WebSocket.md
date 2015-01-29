@@ -4,8 +4,26 @@
 
 > 注：Scut在6.7.9.5以上版本提供了支持WebSocket协议的服务端与客户端，支持WebSocket协议的版本:[Hybi00](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-00), [Hybi10](http://tools.ietf.org/html/draft-ietf-hybi-thewebsocketprotocol-10)和[Rfc6455](http://tools.ietf.org/html/rfc6455)版本;
 
+## 了解WebSocket
+
+在浏览器中通过http仅能实现单向的通信,comet可以一定程度上模拟双向通信,但效率较低,并需要服务器有较好的支持; flash中的socket和xmlsocket可以实现真正的双向通信,通过 flex ajax bridge,可以在javascript中使用这两项功能. 可以预见,如果websocket一旦在浏览器中得到实现,将会替代上面两项技术,得到广泛的使用.面对这种状况，HTML5定义了WebSocket协议，能更好的节省服务器资源和带宽并达到实时通讯。
+
+
+* **在浏览的支持**
+
+```
+Chrome              | Supported in version 4+
+Firefox             | Supported in version 4+
+Internet Explorer   | Supported in version 10+
+Opera               | Supported in version 10+
+Safari              | Supported in version 5+
+
+```
+
 
 ##服务端WebSocket
+
+[Chat](ChatSample)使用WebSocket的Sample
 
 ###GameWebSocketHost类
 
