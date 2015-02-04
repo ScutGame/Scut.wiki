@@ -1,6 +1,9 @@
 提供CacheListener、SyncTimer和TimeListener三个类使用定时处理业务。
 
-注：在定时器内的直接写业务代码，热更新时是不会生效的，如果需要在脚本热更新时生效，使用ScriptEngines类调用。
+> **使用线程注意**：
+
+> 使用Timer定时器或新的子线程中调用脚本的方法，要使用ScriptEngines脚本引擎管理类调用指定脚本的方法；否则热更新时脚本修改不会生效；
+> 以下`脚本定时`节的示例有调用方法
 
 
 ## CacheListener缓存定时
