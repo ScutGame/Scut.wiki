@@ -17,15 +17,15 @@
 
 ```
 git clone git://github.com/ScutGame/Scut.git
-或者（国内站）
-git clone git://git.oschina.net/scutgame/Scut.git
+或者（国内站，注意大小写）
+git clone https://git.oschina.net/scutgame/Scut.git
 ```
 
 * **使用TortoiseGit下载**：打开要存放代码的目录（如：D:\Scut\），空白处右击选择`Git Clone`,弹出窗口的URL项输入如下：确定后下载
 
 ```
 http://github.com/ScutGame/Scut.git
-或者（国内站）
+或者（国内站，注意大小写）
 http://git.oschina.net/scutgame/Scut.git
 
 ```
