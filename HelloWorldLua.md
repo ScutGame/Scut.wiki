@@ -25,7 +25,7 @@
 
  通过打开VS创建“HelloWorld”项目，详细创建参考[如何搭建服务端项目工程](ProjectDescription)；在Script/LuaScript/Action的目录下新建立Action100类文件；然后将协议平台生成的服务端协议脚本复制到文件中；修改如下：
 
-```
+```Lua
 #!Action100.lua
 
 Action100 ={}
@@ -54,9 +54,11 @@ end
 
 ```
 
-向C#注册Lua调用函数，在CsScript目录下新建ScriptProxy.cs类
+Lua与C#语言平台之间的调用，需要先在C#注册Lua调用函数接口，Lua才能使用已注册的接口，以下提供注册Lua调用接口示例，实际开发中需要自己再扩展；
 
-```
+在CsScript目录下新建ScriptProxy.cs类：
+
+```Csharp
 #!C#
 
 using System;

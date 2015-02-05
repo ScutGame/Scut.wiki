@@ -25,7 +25,7 @@
 
  通过打开VS创建“HelloWorld”项目，详细创建参考[如何搭建服务端项目工程](ProjectDescription)；在Script/CsScript/Action的目录下新建立Action100类文件；然后将协议平台生成的服务端协议脚本复制到文件中；修改如下：
 
-```
+```Csharp
 #!Action100.cs
 using System;
 using System.Collections.Generic;
