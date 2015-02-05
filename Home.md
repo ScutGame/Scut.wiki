@@ -16,6 +16,8 @@ Welcome to the Scut wiki!
 
 ## 下载与API索引
 
+提供了两个下载源码方式，强烈意见使用git下载；如果使用zip包下载会存存换行符丢失问题，而且升级要每次下载。
+
 * Github源码仓库
 
     * [Scut源码](https://github.com/ScutGame/Scut)
@@ -34,6 +36,8 @@ Welcome to the Scut wiki!
 ## 文档
 
 ### 1. 初步了解Scut
+
+* [如何下载Scut源码](Download)
 
 * [Scut服务端框架说明](Framework)
 
