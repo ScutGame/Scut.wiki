@@ -32,7 +32,7 @@ IIS 7.0以上版本，此以Window7为例：
  4. 点击"确定"安装
 
 
-*安装结果检查**：
+**安装结果检查**：
 
  1. 打开"C:\windows\Temp"目录，右击属性在安全栏编辑增加"everyone"用户读写权限
  2. 打开Internet信息服务，访问"iisstart.htm"页面，显示"IIS7" logo表示安装成功
@@ -44,7 +44,7 @@ Redis Server使用Redis 2.6.12以上版本，NoSql的Redis数据库可以提供�
 
 下载地址：包含Win64位与32位 http://scutgame.com/download/Redis-win2.6.12.zip
 
-* **安装步骤**：
+**安装步骤**：
 
  1. 解压Redis-win2.6.12.zip包到D:\Redis\目录
  2. 根据所使用的系统选择运行x64或x86目录下的 run.bat文件，启动Redis服务器
@@ -59,12 +59,12 @@ OK
 "John"
 ```
 
-* **需要开机启动**：
+**需要开机启动**：
 
 run.bat的快捷方式Copy到‘开始’-‘程序’-‘启动’目录下。
 
 
-* **Redis配置**：
+**Redis配置**：
 
 Redis是内存数据，它的数据定期更新到磁盘中，如果直接关闭它会丢失一段时间的数据；以快照方式同步到磁盘的更新频率配置如下
 
