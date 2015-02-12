@@ -13,8 +13,8 @@
 * **Game.Language.TypeName**：表示配置本地化语言配置的类型名，用于实例化配置简、繁或英等语言，只能启用其中一种，放在CsScript/Locale目录下；
 * **Game.Action.Script.TypeName**：表示协议接口分发配置表达式，格式：“Action命名空间+Action{0}”，其中“{0}”表示ActionId变量，根据客户端请求的ActionId分发到具体的Action类中处理，脚本放在CsScript/Action目录下；
 * **Game.Remote.Script.TypeName**：表示服务器间通讯入口的配置表达式，格式：“Remote命名空间+{0}”，其中“{0}”表示Route变量（string类型），根据客户端请求的Route参数找到相应的脚本类处理，脚本放在CsScript/Remote目录下；
-* **ScriptAsmReferences**：表示C#脚本需要引用其它DLL组件的配置，多个以‘;’分隔；
-* **ScriptSysAsmReferences**：表示C#脚本需要引用.NET FRAMEWORK的程序集组件的配置，多个以‘;’分隔；
+* **ScriptAsmReferences**：表示C#脚本需要引用其它DLL组件的配置，多个以‘;’分隔；例：aa.dll;bb.dll
+* **ScriptSysAsmReferences**：表示C#脚本需要引用.NET FRAMEWORK的程序集组件的配置，多个以‘;’分隔；例：System.aa.dll;System.bb.dll
 
 > **脚本使用**:
 
