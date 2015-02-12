@@ -26,7 +26,10 @@
 
 ## 项目配置
 
-打开GameServer.exe.config配置如下：
+需要指定使用的C#脚本所在路径，需要设置`ScriptRelativePath`和`CSharpRootPath`属性；脚本运行启动的初始脚本为MainClass，需要设置文件名`ScriptMainClass`属性和类型名`ScriptMainTypeName`属性。
+
+
+**GameServer.exe.config配置**如下：
 
 ```
 
@@ -39,6 +42,21 @@
     <add key="Game.Language.TypeName" value="GameServer.CsScript.Locale.SimplifiedLanguage" />
     <add key="Game.Action.Script.TypeName" value="GameServer.CsScript.Action.Action{0}" />
     <add key="Game.Remote.Script.TypeName" value="Game.Script.Remote.{0}" />
+</appSettings>
+
+```
+
+
+## 项目DLL组件引用
+
+在项目是需要使用自己的类库或第三方的类库，需要配置`ScriptAsmReferences`属性；如果使用到.NET的程序集（如System.Web.dll等），需要配置`ScriptSysAsmReferences`属性。
+
+**GameServer.exe.config配置如下**：
+
+```
+<appSettings>
+    <add key="ScriptAsmReferences" value="AA.dll;BB.dll" />
+    <add key="ScriptSysAsmReferences" value="System.Web.Extensions.dll;System.Web.Services.dll" />
 </appSettings>
 
 ```
