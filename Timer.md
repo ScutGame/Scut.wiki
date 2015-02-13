@@ -1,4 +1,6 @@
-提供CacheListener、SyncTimer和TimeListener三个类使用定时处理业务。
+此章节介绍如何在服务端使用Timer定时器
+
+提供CacheListener缓存定时、SyncTimer精确定时、TimeListener整点定时和EventNotifier事件异步等类处理定时、间隔或延迟业务。
 
 > **使用线程注意**：
 
@@ -48,8 +50,63 @@ private static void DoExecute(object state)
 
 ```
 
+### 在CsScript脚本中使用示例
 
-## TimeListener任务计划的定时
+通过`ScriptEngines.RuntimeScope.InvokeStaticMenthod`方法调用，当脚本变化热更新时，被调用的方法会重新加载执行。
+
+```Csharp
+
+static void Main()
+{
+    //以SyncTimer为例，其它定时类相同
+    SyncTimer testTimer = new SyncTimer(DoExecute, 100, 1000, 60000);
+    testTimer.Start();
+}
+
+private static void DoExecute(object state)
+{
+    //调用ServerTimere脚本无参数无返回值的Execute1静态方法
+    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer>("Execute1");
+    
+    //调用ServerTimere脚本无参数bool返回值的Execute2静态方法
+    bool result;
+    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer, bool>("Execute2", out result);
+
+    //调用ServerTimere脚本带参数bool返回值的Execute3静态方法
+    bool result;
+    object[] args = new object[]{ 1001, "John"};
+    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer, bool>("Execute3", args, out result);
+
+}
+```
+
+脚本中的ScriptTimer类，代码如下：
+
+```Csharp
+public class ScriptTimer
+{
+    public static void Execute1()
+    {
+        //do something
+    }
+    
+    public static bool Execute2()
+    {
+        //do something
+        return true;
+    }
+    
+    public static bool Execute3(int code, string name)
+    {
+        //do something
+        return true;
+    }
+}
+
+```
+
+
+## TimeListener整点定时
 
 有执行某个时间点单次处理任务，执行每天定点任务，执行指定开始到结束时间每间隔多少秒执行一次任务和每周执行任务；使用例子：
 
@@ -96,57 +153,34 @@ private static void DoEveryWeekExecute(PlanConfig planconfig)
 
 ```
 
-## 脚本定时
 
+## EventNotifier事件
+
+可以处理异步方法，或指定延迟时间回调处理方法，示例如下：
 
 ```Csharp
-
 static void Main()
 {
-    //以SyncTimer为例，其它定时类相同
-    SyncTimer testTimer = new SyncTimer(DoExecute, 100, 1000, 60000);
-    testTimer.Start();
-}
-
-private static void DoExecute(object state)
-{
-    //调用ServerTimere脚本无参数无返回值的Execute1静态方法
-    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer>("Execute1");
+    //异步方法
+    var e1 = new NotifyEventArgs();
+    e1.Callback += (p) =>
+    {
+        //这里处理延迟逻辑
+    };
     
-    //调用ServerTimere脚本无参数bool返回值的Execute2静态方法
-    bool result;
-    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer, bool>("Execute2", out result);
-
-    //调用ServerTimere脚本带参数bool返回值的Execute3静态方法
-    bool result;
-    object[] args = new object[]{ 1001, "John"};
-    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer, bool>("Execute3", args, out result);
-
+    //延迟60s
+    var e2 = new TimeoutNotifyEventArgs(60);
+    e2.Callback += (p) =>
+    {
+        //这里处理延迟逻辑
+    };
+    //放入事件通知池，等待触发
+    EventNotifier.Put(e1);
+    EventNotifier.Put(e2);
+    
 }
 ```
 
-ScriptTimer类脚本
 
-```Csharp
 
-public class ScriptTimer
-{
-    public static void Execute1()
-    {
-        //do something
-    }
-    
-    public static bool Execute2()
-    {
-        //do something
-        return true;
-    }
-    
-    public static bool Execute3(int code, string name)
-    {
-        //do something
-        return true;
-    }
-}
 
-```
