@@ -33,6 +33,11 @@ Welcome to the Scut wiki!
 * [在线API索引](http://www.scutgame.com/doc/)
 
 
+## 常见问题解答
+
+* [FAQ](FAQ)
+
+
 ## 文档
 
 ### 1. 初步了解Scut
@@ -141,12 +146,6 @@ Welcome to the Scut wiki!
 * 如何将服务端发布到Azure云平台
 
 * 如何将服务端发布到AWS云平台
-
-
-
-## 常见问题
-
-* [FAQ](FAQ)
 
 
 
