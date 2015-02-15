@@ -32,6 +32,9 @@ Welcome to the Scut wiki!
 
 * [在线API索引](http://www.scutgame.com/doc/)
 
+* [API更新日志](API)
+
+
 
 ## 常见问题解答
 
