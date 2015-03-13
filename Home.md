@@ -57,6 +57,8 @@ Welcome to the Scut wiki!
 
 * [如何搭建服务端项目工程](ProjectDescription)
 
+* [如何查看服务端异常日志](ProjectLog)
+
 * [如何创建Http的服务端项目](Http)
 
 * [如何创建WebSocket的服务端项目](WebSocket)
