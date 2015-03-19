@@ -86,6 +86,8 @@ Welcome to the Scut wiki!
 
 * [如何使用服务端的Cache缓存](Cache)
 
+* [如何使用服务端的自定义Cache缓存](CustomCache)
+
 * [如何设计服务端的实体Entity结构](Entity)
 
 * 如何使用服务端的Redis内存数据库
