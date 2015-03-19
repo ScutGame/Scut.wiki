@@ -8,7 +8,7 @@ Scut提供了`MemoryCacheStruct`类处理自定的缓存模型。
 
 ### 自定义实体
 
-通过继承`MemoryEntity`基类，扩展自己的实体对象，需要重载GetKeyCode方法指定对象的主键值。
+通过继承`MemoryEntity`基类，扩展自己的实体对象，需要重载GetKeyCode方法指定对象的主键值；此实体也会自己创建数据库表的。
 
 
 ### 自定义数据加载
@@ -37,7 +37,7 @@ Scut提供了`MemoryCacheStruct`类处理自定的缓存模型。
     public class PayOrder : MemoryEntity
     {
         /// <summary>
-        /// 自增编号
+        /// 自增编号,主键
         /// </summary>
         [EntityField(true, IsIdentity = true)]
         public long ID { get; set; }
@@ -164,7 +164,7 @@ Scut提供了`MemoryCacheStruct`类处理自定的缓存模型。
     }
 ```
 
-3. **调用代码**
+(3) **调用代码**
 
 ```Csharp
 private void PayOrderCheck()
