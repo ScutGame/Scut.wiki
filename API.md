@@ -72,7 +72,16 @@ DataSyncManager.GetDataSender().Send(userLoginLog);
 ```Csharp
 
 UserLoginLog userLoginLog = new UserLoginLog();
-DataSyncManager.GetDataSender().Send(new[] { userLoginLog });
+DataSyncManager.GetDataSender().Send(userLoginLog);
+
+//或多条
+var logList = new List<UserLoginLog>();
+for(int i=0; i< 10; i++)
+{
+    UserLoginLog userLoginLog = new UserLoginLog();
+    logList.Add(userLoginLog);
+}
+DataSyncManager.GetDataSender().Send(logList.ToArray());
 
 ```
 
@@ -110,6 +119,4 @@ private static void DoNotifyAction(int actionId, List<GameUser> userList, Parame
     }
 }
 ```
-
-
 
