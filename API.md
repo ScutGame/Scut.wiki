@@ -1,3 +1,115 @@
-此章节介绍新版本发布API有更新的说明
+此章节介绍旧版本升级到新版本API更新或变动说明
 
-暂未更新。。。
+## 6.7.9.7 版本变动
+
+### (1) 实体自定属性EntityTable(`IsStoreInDb = false`)调整
+ 
+```Csharp
+[EntityTable(CacheType.Entity, DbConfig.Data, IsStoreInDb = false, IsExpired = false)]
+public class UserNickName : ShareEntity
+{
+}
+```
+修改为：
+ 
+```Csharp
+[EntityTable(CacheType.Entity, DbConfig.Data, StorageType = StorageType.ReadWriteRedis, IsExpired = false)]
+public class UserNickName : ShareEntity
+{
+}
+```
+
+### (2) BaseUser角色实体类不再继承IUser接口，提供SessionUser类继承承IUser
+
+Action1004类的DoSuccess方法
+
+```Csharp
+protected override bool DoSuccess(int userId, out IUser user)
+{
+    if (gameUser == null ||
+        string.IsNullOrEmpty(gameUser.SessionID) ||
+        gameUser.IsOnlining)
+    {
+        gameUser = cacheSet.FindKey(Uid);
+    }    
+
+    //...
+    GameUser gameUser = cacheSet.FindKey(Uid);
+    user = gameUser;
+}
+
+```
+
+修改为：
+ 
+```Csharp
+protected override bool DoSuccess(int userId, out IUser user)
+{
+    if (gameUser == null ||
+        string.IsNullOrEmpty(gameUser.SessionID) ||
+        (Current.User != null && !Current.User.IsOnlining))
+    {
+        gameUser = cacheSet.FindKey(Uid);
+    }
+    
+    //...
+    GameUser gameUser = cacheSet.FindKey(Uid);
+    user = new SessionUser(gameUser);
+}
+```
+
+### (3) IDataSender.Send方法参数调整
+ 
+```Csharp
+
+UserLoginLog userLoginLog = new UserLoginLog();
+DataSyncManager.GetDataSender().Send(userLoginLog);
+
+```
+
+修改为：
+ 
+```Csharp
+
+UserLoginLog userLoginLog = new UserLoginLog();
+DataSyncManager.GetDataSender().Send(new[] { userLoginLog });
+
+```
+
+### (4) ActionFactory.SendAsyncAction方法参数调整
+ 
+```Csharp
+private static void DoNotifyAction(int actionId, List<GameUser> userList, Parameters parameters, Action<int> callback)
+{
+    ActionFactory.SendAsyncAction(userList, actionId, parameters, result => { });
+    if (callback != null)
+    {
+        callback(actionId);
+    }
+}
+```
+或早期的API代码：
+
+```Csharp
+public static void SendAsyncAction<T>(List<T> userList, int actionId, Parameters parameters, Action<HttpGet> successHandle)
+
+```
+
+
+修改为：
+ 
+```Csharp
+
+private static void DoNotifyAction(int actionId, List<GameUser> userList, Parameters parameters, Action<int> callback)
+{
+    List<SessionUser> sessionUsers = userList.ConvertAll(user => new SessionUser(user));
+    ActionFactory.SendAsyncAction(sessionUsers, actionId, parameters, result => { });
+    if (callback != null)
+    {
+        callback(actionId);
+    }
+}
+```
+
+
+
