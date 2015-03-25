@@ -120,3 +120,28 @@ private static void DoNotifyAction(int actionId, List<GameUser> userList, Parame
 }
 ```
 
+### (5) 登录中间件去掉GameEnvironment.Setting.ProductDesEnKey密钥的加解密
+
+```Csharp
+//Action1002
+string[] userList = SnsManager.GetRegPassport(_data.DeviceID);
+_result = new PassportResult()
+{
+    PassportID = userList[0],
+    Password = CryptoHelper.DES_Decrypt(userList[1], GameEnvironment.Setting.ProductDesEnKey)
+};
+
+```
+
+修改为：
+ 
+```Csharp
+
+string[] userList = SnsManager.GetRegPassport(_data.DeviceID);
+_result = new PassportResult()
+{
+    PassportID = userList[0],
+    Password = userList[1]
+};
+
+```
