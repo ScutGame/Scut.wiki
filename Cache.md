@@ -363,6 +363,8 @@ static vod Main()
  
  * **bool TryRecoverFromDb(DbDataFilter, PersonalId)**：尝试从数据库中加载PersonalId的数据更新回Redis存储中，用于Redis数据丢失时处理；
  
+ * **void LoadFrom(`Predicate<T>` match)**: 从Redis库中加载匹配math条件的数据，速度比较慢；
+
  * **bool IsEmpty**属性：判断一类的缓存是否为空；
  
 
