@@ -56,6 +56,43 @@ protected override bool DoSuccess(int userId, out IUser user)
     GameUser gameUser = cacheSet.FindKey(Uid);
     user = new SessionUser(gameUser);
 }
+
+//GameUser.cs 修改
+public class GameUser : BaseUser
+{
+
+    #region extend method
+    protected override int GetIdentityId()
+    {
+        return UserId;
+    }
+
+    public override int GetUserId()
+    {
+        return UserId;
+    }
+
+    public override string GetPassportId()
+    {
+        return Pid;
+    }
+
+    public override string GetRetailId()
+    {
+        return RetailId;
+    }
+
+    public override bool IsLock
+    {
+        get { return Status == UserStatus.Locked; }
+    }
+
+    public override string GetNickName()
+    {
+        return NickName;
+    }
+    #endregion
+}
 ```
 
 ### (3) IDataSender.Send方法参数调整
