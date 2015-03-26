@@ -29,13 +29,13 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 
 ```Json
 {
-    "StateCode": {错误码},
+    "StateCode": "{错误码}",
     "StateDescription": "{错误描述}",
     "Vesion": "{版本}",
     "Handler": "{请求的应用程序处理名称}",
     "Data": 
     {
-       这里是业务层的数据对象
+       "{这里是业务层的数据对象}"
     }
 }
 ```
@@ -61,17 +61,17 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 
 ## 接口参数说明
 
-> **使用的手机类型**
+### 使用的手机类型(MobileType)
 
-> - **0**：电脑PC
-> - **1**：iPod
-> - **2**：iPad
-> - **3**：iPhone(越狱)
-> - **4**：Phone
-> - **5**：Android
-> - **6**：Mac
-> - **7**：WindowsPhone7
-> - **8**：Unknow未知
+* **0**：电脑PC
+* **1**：iPod
+* **2**：iPad
+* **3**：iPhone(越狱)
+* **4**：Phone
+* **5**：Android
+* **6**：Mac
+* **7**：WindowsPhone7
+* **8**：Unknow未知
 
 
 
@@ -301,9 +301,9 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
     "Handler": "Validate",
     "Data": 
     {
-        “Token”： “3074e807e73c4a899facb455aab1725e”，
-        “UserId”： 1395265，
-        “PassportId”： “Z17465”，
+        "Token"： "3074e807e73c4a899facb455aab1725e",
+        "UserId"： 1395265,
+        "PassportId"： "Z17465"
     }
 }    
 ```
