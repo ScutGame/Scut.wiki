@@ -183,3 +183,34 @@ _result = new PassportResult()
 };
 
 ```
+
+### (6) 去掉客户请求的UID参数
+
+```Csharp
+public override bool TakeAction()
+{
+    _password = DecodePassword(_password);
+    if (SnsManager.ChangePass(Uid, _password) <= 0)
+    {
+        Tips(Language.Instance.ChangedPasswordError);
+        return false;
+    }
+    return true;
+}
+```
+
+
+修改为：
+ 
+```Csharp
+public override bool TakeAction()
+{
+    _password = DecodePassword(_password);
+    if (SnsManager.ChangePass(UserId.ToString(), _password) <= 0)
+    {
+        Tips(Language.Instance.ChangedPasswordError);
+        return false;
+    }
+    return true;
+}
+```
