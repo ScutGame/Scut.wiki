@@ -301,9 +301,9 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
     "Handler": "Validate",
     "Data": 
     {
-        "Token"£º "3074e807e73c4a899facb455aab1725e",
-        "UserId"£º 1395265,
-        "PassportId"£º "Z17465"
+        "Token": "3074e807e73c4a899facb455aab1725e",
+        "UserId": 1395265,
+        "PassportId": "Z17465"
     }
 }    
 ```
