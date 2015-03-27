@@ -308,3 +308,101 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 }    
 ```
 
+
+
+
+# 登陆服务器部署
+
+**流程步骤如下**：
+
+1. 在IIS中新建网站名称（如：pass.scutgame.com）；
+2. 设置应用程序池为 .NET Framework4.0版本；
+3. 修改Web.config配置文件，设置Token缓存到Redis位置及账号数据库的地址，如下配置：
+
+    ```xml
+    <appSettings>
+        <add key="Product.SignKey" value=""/>
+        <add key="Product.ClientDesDeKey" value="j6=9=1ac"/>
+        <add key="Redis.Host" value="127.0.0.1:6379" />
+        <add key="Redis.Db" value="0" />
+    </appSettings>
+    <connectionStrings>
+        <add name="SnsCenter" providerName="SqlDataProvider" connectionString="Data Source=localhost;Database=SnsCenter;Uid=sa;Pwd=123" />
+    </connectionStrings>
+    <system.webServer>
+        <defaultDocument>
+            <files>
+                <add value="Default.ashx"/>
+           </files>
+        </defaultDocument>
+    </system.webServer>
+    ```
+    
+    > **配置提示**：
+    
+    > - defaultDocument结点是配置网站的默认方法地址，
+    > - 客户访问时只需要（如：http://pass.scutgame.com/?Handler=Login）这样访问，
+    > - 否则需要写完整直址，（如：http://pass.scutgame.com/Default.ashx?Handler=Login）
+    
+4. 打开IE输入http://pass.scutgame.com/?Handler=Login测试，有显示Json格式数据表示成功，（可能会有弹出下载提示，下载后打开也是Json数据）
+
+
+# 客户端接入
+
+客户端的连接方式：先登录 -- 选区(或服) -- 登录游戏服
+
+**流程步骤如下**：
+
+1. 客户端输入账号密码后，将数据提交到账号登录服务器（pass.scutgame.com），请求参数同上说明的格式接入
+2. 拿到登录服务器提供的授权凭证（Token）后，再请求分服中心（服务器）获得所有的服务器列表信息；
+3. 选择其中一个服务器，接着需要将token通过请求参数提交给游戏服，较验通过进入游戏。
+
+
+
+# 游戏服务器接入
+
+客户端在账号登录服务器拿到的Token连接到游戏服务器，游戏服务器需要连接到登录服务器较验Token是否有效。
+
+**流程步骤如下**：
+
+1. 修改在游戏服务器LoginAction的子类接口（Action1004)的较验方法，如下：
+
+    ```Csharp
+    public class Action1004 : LoginAction
+    {
+        public override bool GetUrlElement()
+        {
+            if (httpGet.GetString("Token", ref _token)
+                    && httpGet.GetEnum("MobileType", ref MobileType)
+                    && httpGet.GetString("IMEI", ref _imei)
+                    && httpGet.GetString("RetailID", ref RetailID))
+            {
+                httpGet.GetWord("ScreenX", ref ScreenX);
+                httpGet.GetWord("ScreenY", ref ScreenY);
+                httpGet.GetString("ClientAppVersion", ref _clientAppVersion);
+                return true;
+            }
+            return false;
+    
+        }
+    
+        protected override ILogin CreateLogin()
+        {
+            return new AccountServerLogin(GameEnvironment.Setting.AccountServerUrl, _token, _imei);
+        }
+    
+        protected override void DoLoginFail(ILogin login)
+        {
+            ErrorCode = Language.Instance.ErrorCode;
+            ErrorInfo = Language.Instance.ServerBusy;
+        }
+    }
+    ```
+
+2. 修改GameServer.exe.config配置，增加登录服务器的地址，如下：
+
+    ```xml
+    <appSettings>
+      <add key="AccountServerUrl" value="http://pass.scutgame.com"/>
+    </appSettings>
+    ```
