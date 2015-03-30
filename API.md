@@ -57,7 +57,12 @@ protected override bool DoSuccess(int userId, out IUser user)
     user = new SessionUser(gameUser);
 }
 
-//GameUser.cs 修改
+```
+
+**GameUser.cs 修改**
+
+```Csharp
+
 public class GameUser : BaseUser
 {
 
@@ -94,6 +99,14 @@ public class GameUser : BaseUser
     #endregion
 }
 ```
+
+**Action中获取GameUser对象**
+
+```Csharp
+  var user = PersonalCacheStruct.Get<GameUser>(UserId.ToString());
+
+```
+
 
 ### (3) IDataSender.Send方法参数调整
  
