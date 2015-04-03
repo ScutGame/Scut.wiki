@@ -106,12 +106,14 @@ Welcome to the Scut wiki!
 
 * [如何在服务端输出程序异常Log](TraceLog)
 
+* [如何安全退出服务端程序](ServerStop)
+
 
 ### 分布式服务
 
 * [账号登陆服务器](AccountServer)
 
-
+* [分服(选区)服务器](DirServer)
 
 ### 中间件层
 
