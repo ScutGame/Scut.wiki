@@ -4,13 +4,6 @@
 
 实体是游戏中基本的存储单元，它可以通过Protobuf序列化的方式存储在Redis库中；还可以通过实体定义的Schema信息生成数据库的表结构，并且保存到数据库中。
 
-**实体主要划分成四类**：
-
-* 玩家私有结构
-* 玩家共享结构
-* 配置数值结构
-* 日志类型结构
-
 
 # 实体Schema架构信息
 
@@ -20,6 +13,11 @@
 * **EntityField**：提供数据库表的字段，主键，字段类型，长度，唯一键和定义对象序列化方式，只能放在成员属性上面，只能存在一个； 
 * **EntityFieldExtend**：定义实体的字段是可以被子类继承的，只能放在成员属性上面，只能存在一个；
 
+序列化标记属性
+
+* **ProtoContract**：Protobuf提供的序列化类配置；
+* **ProtoMember**：Protobuf提供的序列化成员属性配置，需要提供Tag标签参数，Tag在类与子类中的成员都必须唯一，不能重复，否则序列化会失败；
+* **JsonIgnore**： Json提供的序列化成员配置，有此标记的成员将不被序列化，其它的成员都可序列化，与Protobuf不同；
 
 
 ## EntityTable属性
@@ -90,16 +88,260 @@ public class MyEntityLog : LogEntity
 }
 ```
 
- (3) 从数据库取值
+ (3) 从数据库查找UserId为1380000，取前100条，并以ID降序
 ```Csharp
 [EntityTable(AccessLevel.ReadWrite, DbCofingKeys.DataKey, Capacity=100, Condition="UserId=1380000", OrderColumn="ID DESC", StorageType=StorageType.ReadWriteDB ")]
 public class MyEntityData : BaseEntity
 {
+    [EntityField(true)]
+    public int ID{ get; set;}
+
+    [EntityField(true)]
+    public int UserId{ get; set;}
+
 }
 ```
 
 
-## EntityField自定属性类
+## EntityField属性
 
-* **成员说明**：
+### 构造函数参数：
 
+* **fieldName**：设置数据库表中的字段名，为空时取属性的名称；
+
+* **isKey**：设置数据库表中的主键，当多个属性都有设置主键则表示复合主键；
+
+* **isJsonSerialize**：设置属性是Ojbect类型的字段且可Json序列化的；
+
+* **dbType**：设置属性在数据库表中的字段类型；
+
+
+### 扩展成员属性：
+
+使用"成员属性名="设置值
+
+* **ColumnLength**：设置数据库表中字段的长度，varchar默认值为255；
+
+* **ColumnScale**：设置数据库表中字段为符点数时保留的小数位数；
+
+* **Isnullable**：设置数据库表中字段是否可为空值；
+
+* **IsUnique**：设置数据库表中字段的唯一约束，多个属性都配置时表示复合唯一约束，暂不支持多组唯一约束配置；
+
+* **IsIdentity**：设置数据库表中字段是可自增的字段；
+
+* **IdentityNo**：设置数据库表中可自增的字段的起始值，与IsIdentity一起使用；
+
+* **Disable**：设置字段不从数据库中取值；
+
+* **JsonDateTimeFormat**：设置字段为Object类型时，Json序列化的日期格式，与`isJsonSerialize`配合使用；
+
+
+## EntityFieldExtend属性
+
+设置类的属性可以在子类中使用，是可继承的。
+
+* **示例**：
+
+定义Col1与Col2属性是可以被子类继承的；
+
+```Csharp
+[EntityTable(CacheType.Dictionary, DbCofingKeys.DataKey})]
+public class MyEntity : BaseEntity
+{
+    [EntityField]
+    public int UserID { get; set; }
+    
+    [EntityField]
+    [EntityFieldExtend]
+    public int Col1 { get; set; }
+    
+    [EntityField]
+    [EntityFieldExtend]
+    public int Col2 { get; set; }
+}
+
+在MyEntityExtend类中包括父亲的Col1与Col2属性；
+
+```Csharp
+[EntityTable(CacheType.Dictionary, DbCofingKeys.DataKey})]
+public class MyEntityExtend : MyEntity
+{
+    [EntityField]
+    public int UserID { get; set; }
+    
+    [EntityField]
+    public int Col3 { get; set; }
+}
+```
+
+
+# 实体定义
+
+## 实体的结构
+
+结构包括：私有(BaseEntity)、共享(ShareEntity)、日志(LogEntity)类型；其中共享以分为只读和读写类型；共享只读类型主要是定义策划的数值配置。
+
+
+### 私有(BaseEntity)
+
+此实体子类是定义属于玩家私有类型的数据，需要配置EntityTable的CacheType属性为Dictionary，与PersonalCacheStruct缓存一起使用，成员中必须包含以UserId为名称的主键字段；
+
+```Csharp
+[ProtoContract]
+[EntityTable(CacheType.Dictionary, "{数据库连接配置键}"})]
+public class MyEntity : BaseEntity
+{
+    [ProtoMember(1)]
+    [EntityField(true)]
+    public int UserId { get; set; }
+
+    
+    protected override int GetIdentityId()
+    {
+        return UserId;
+    }
+}
+```
+
+
+### 共享(ShareEntity)
+
+此实体子类是定义属于玩家私有类型的数据，需要配置EntityTable的CacheType属性为Entity，与PersonalCacheStruct缓存一起使用，成员中必须包含一个主键属性；
+
+```Csharp
+[ProtoContract]
+[EntityTable(CacheType.Entity, "{数据库连接配置键}"})]
+public class EntityData : ShareEntity
+{
+    [ProtoMember(1)]
+    [EntityField(true)]
+    public int ID { get; set; }
+
+}
+```
+
+**只读类型**
+
+需要配置EntityTable的AccessLevel为ReadOnly，此实体不能写，只从数据库中读取，可以不定义序列化标记，定义也不会有错；
+
+```Csharp
+[ProtoContract]
+[EntityTable(AccessLevel.ReadOnly, "{数据库连接配置键}"})]
+public class EntityInfo : ShareEntity
+{
+    [ProtoMember(1)]
+    [EntityField(true)]
+    public int ID { get; set; }
+}
+```
+
+
+### 日志(LogEntity)
+
+日志类型的实体是不需要在cache中存储的，需要配制EntityTable的AccessLevel属性为只写的，直接使用DataSyncQueueManager类更新到数据库或redis库，成员中必须包含一个主键属性，可以设置数据库自增；
+
+```Csharp
+[EntityTable(AccessLevel.WriteOnly, "{数据库连接配置键}"})]
+public class MyLog : LogEntity
+{
+    [EntityField(true, IsIdentity = true, IdentityNo = 100)]
+    public long LogId { get; set; }
+
+}
+```
+
+
+## 实体的Object类型成员
+
+定义实体的成员属性可以包括：基础类型(byte、bool、short、int、long、float、double、decimal、string和枚举等)，以及EntityChangeEvent子类对象，CacheList列表和CacheDictionary字典等类型；
+
+基础类型的成员属性的定义就不详细介绍了，这里主要介绍下如何定义自定的对象类型成员；
+
+### EntityChangeEvent子类对象
+
+定义背包项BagItem子类
+
+```Csharp
+[ProtoContract]
+public class BagItem : EntityChangeEvent
+{
+    [ProtoMember(1)]
+    public int Id { get; set; }
+
+    [ProtoMember(2)]
+    public int Num { get; set; }
+}
+```
+
+定义玩家UserBag背包实体，自定义成员属性需要配置isJsonSerialize为true，且数据库列的类型为Text（在mysql中text与longtext有区分，mssql不区分），
+
+```Csharp
+[ProtoContract]
+[EntityTable(CacheType.Dictionary, "{数据库连接配置键}"})]
+public class UserBag : BaseEntity
+{
+    [ProtoMember(1)]
+    [EntityField(true)]
+    public int UserId { get; set; }
+
+    [ProtoMember(2)]
+    [EntityField(true, ColumnDbType.LongText)]
+    public BagItem Item { get; set; }
+    
+    protected override int GetIdentityId()
+    {
+        return UserId;
+    }
+}
+```
+
+
+### CacheList列表对象
+
+同以上背包示例，修改成列表结构如下:
+
+```Csharp
+[ProtoContract]
+[EntityTable(CacheType.Dictionary, "{数据库连接配置键}"})]
+public class UserBag : BaseEntity
+{
+    [ProtoMember(1)]
+    [EntityField(true)]
+    public int UserId { get; set; }
+
+    [ProtoMember(2)]
+    [EntityField(true, ColumnDbType.LongText)]
+    public CacheList<BagItem> Items { get; set; }
+    
+    protected override int GetIdentityId()
+    {
+        return UserId;
+    }
+}
+```
+
+
+### CacheDictionary字典对象
+
+同以上背包示例，修改成字典结构如下:
+
+```Csharp
+[ProtoContract]
+[EntityTable(CacheType.Dictionary, "{数据库连接配置键}"})]
+public class UserBag : BaseEntity
+{
+    [ProtoMember(1)]
+    [EntityField(true)]
+    public int UserId { get; set; }
+
+    [ProtoMember(2)]
+    [EntityField(true, ColumnDbType.LongText)]
+    public CacheDictionary<int, BagItem> Items { get; set; }
+    
+    protected override int GetIdentityId()
+    {
+        return UserId;
+    }
+}
+```
