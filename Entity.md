@@ -160,6 +160,7 @@ public class MyEntity : BaseEntity
     [EntityFieldExtend]
     public int Col2 { get; set; }
 }
+```
 
 在MyEntityExtend类中包括父亲的Col1与Col2属性；
 
