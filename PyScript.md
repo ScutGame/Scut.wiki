@@ -2,6 +2,7 @@
 
 在[如何搭建服务端项目工程](ProjectDescription)章节介绍中，可以了解到Script目录下包括Model、CsScript、PyScript和LuaScript子级目录；其中Model目录是存Entity实体类，只能由C#脚本编写；其它目录分别对应相应的开发脚本；接下来我们来看看如何使用Python脚本开发。
 
+注：使用Python2.7.3版本以上的类库，如果使用新版本需要将IronPython.dll和IronPython.Modules.dll一起copy到项目中，环境变更中修改类库的路径后需要电脑重启才能生效。
 
 ## 配置参数
 
