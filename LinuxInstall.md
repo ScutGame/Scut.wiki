@@ -301,15 +301,15 @@ mysql> show databases;
 
 ### 6. Python类库
 
-Python2.7以上版本
+Python2.7.3以上版本
 
 * 下载安装：
 
 ```
 #cd /usr/local/src
-#wget http://www.python.org/ftp/python/2.7.5/Python-2.7.5.tar.bz2
-#tar jxvf Python-2.7.5.tar.bz2
-#cd Python-2.7.5
+#wget http://www.python.org/ftp/python/2.7.3/Python-2.7.3.tar.bz2
+#tar jxvf Python-2.7.3.tar.bz2
+#cd Python-2.7.3
 #./configure
 #make
 #make install
@@ -321,7 +321,7 @@ Python2.7以上版本
 ```
 #vim /etc/profile
 /*添加以下内容*/
-export IRONPYTHONPATH=/usr/local/src/Python-2.7.5/Lib
+export IRONPYTHONPATH=/usr/local/src/Python-2.7.3/Lib
 
 /*输入:wq保存退出，刷新生效*/
 #source /etc/profile

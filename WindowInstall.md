@@ -159,9 +159,9 @@ Microsoft Visual Studio 2013以上版本，Net Framework运行时4.5.1以上
 
 ### 4.2 VS Python开发插件
 
-使用Python Tool新版本
+使用Python2.7.3 Tool
 
-下载地址：http://ironpython.net/tools/
+新版本下载地址：http://ironpython.net/tools/
 
 安装位置：C:\Program Files (x86)
 
@@ -172,6 +172,7 @@ Microsoft Visual Studio 2013以上版本，Net Framework运行时4.5.1以上
  3. 增加一个环境变量："IRONPYTHONPATH"
  4. 设此变更的路径："C:\Program Files (x86)\IronPython 2.7\Lib"
  5. 点击"确定"保存退出
+ 6. 重启电脑
 
 
 ### 4.3 VS Lua开发插件
