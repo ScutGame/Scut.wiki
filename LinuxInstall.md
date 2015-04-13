@@ -95,6 +95,8 @@ Mono3.4.0以上版本,支持.Net Framework 4.5运行库；
 # mkdir /usr/lib/mono/4.5
 # cp -rf /usr/local/src/mono-3.4.0/mcs/class/lib/net_4_5/* /usr/lib/mono/4.5
 ```
+如果少System.Core.dll等，则需要从/usr/local/src/mono-3.4.0/mcs/class/lib/net_4_0/路径手动copy：
+
 
 
 ### 2. Jexus Web服务器
