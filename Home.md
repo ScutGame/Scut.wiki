@@ -90,11 +90,11 @@ Welcome to the Scut wiki!
 
 * [如何设计服务端的实体Entity结构](Entity)
 
-* 如何使用服务端的Redis内存数据库
+* [如何使用服务端的Redis内存数据库](RedisConnection)
 
-* 如何使用服务端的关系型数据库
+* [如何使用服务端的关系型数据库](DbConnection)
 
-* 如何定制客户端与服务端的通讯协议
+* [如何定制客户端与服务端的通讯协议](CustomAction)
 
 * 服务端的Sesssion会话机制
 
