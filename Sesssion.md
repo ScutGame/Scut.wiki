@@ -5,7 +5,7 @@
 Session：称为“会话”，是指客户端与服务器交互通信时临时分配的身份信息凭证，它是有时效性的，在一定时间内没有访问后会过期删除，过期后如果客户端再访问时会重新分配新的Session。
 
 在Scut服务器中提供GameSession类作为Session对象，客户端使用http/socket或websocket访问服务器时都会分配一个临时的GameSession对象，它的有效期是2个小时，如果间隔2个小时没有再访问时它会过期被删除；
-客户端第一次访问时服务器会提供一个sessionId来标识一个GameSession对象，并返回给客户端，再请求请求时客户端会将sessionId作为参数请求给服务端，服务端会通过sessionId找到对应的GameSession对象，就不会再产生一个新的GameSession对象。
+客户端第一次访问时服务器会提供一个sessionId来标识一个GameSession对象，并返回给客户端，再次请求时客户端会将sessionId作为参数传给服务端，服务端会通过sessionId找到对应的GameSession对象，就不会再产生一个新的GameSession对象。
 
 # GameSession会话使用
 
@@ -32,7 +32,7 @@ List<GameSession> sessionList = GameSession.GetOnlineAll(delayTime);
 
 ```
 
-## 如何获得指定玩家的会话呢？
+## 如何获得指定玩家的Session呢？
 
 可以通过玩家的UserId获得，代码如下：
 
