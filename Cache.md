@@ -212,7 +212,7 @@ public class UserRanking : ShareEntity
 使用ShareCacheStruct向缓存池中添加一条UserRanking对象，代码如下：
 
 ```Csharp
-static vod Main()
+static void Main()
 {
     var userRanking = new UserRanking() { UserID = 1001, UserName = "Scut", Score = 90 };
     var cache = new ShareCacheStruct<UserRanking>();
@@ -234,7 +234,7 @@ static vod Main()
 使用ShareCacheStruct修改缓存池中的数据时，需要先取出，再修改，代码如下：
 
 ```Csharp
-static vod Main()
+static void Main()
 {
     var cache = new ShareCacheStruct<UserRanking>();
     var userRanking = cache.FindKey(1001);
@@ -264,7 +264,7 @@ static vod Main()
 使用ShareCacheStruct删除缓存池中的数据，代码如下：
 
 ```Csharp
-static vod Main()
+static void Main()
 {
     var cache = new ShareCacheStruct<UserRanking>();
     var userRanking = cache.FindKey(1001);
@@ -284,11 +284,11 @@ static vod Main()
 ```
 
  * **查找操作**
- * 
+
 使用ShareCacheStruct查找缓存池中的数据，效率从高到低 FindKey > Find = Foreach > FindAll(false)(结果不排序) > FindAll(True)(结果排序)，代码如下：
 
 ```Csharp
-static vod Main()
+static void Main()
 {
     var cache = new ShareCacheStruct<UserRanking>();
     UserRanking userRanking = cache.FindKey(1001);
@@ -321,6 +321,28 @@ static vod Main()
     {
         return y.UserID - x.UserID;
     });
+}
+```
+
+ * **查找主键相同的多种实体**
+
+```Csharp
+static void Main()
+{
+    int key = 1001;
+    Data1 t1;
+    Data2 t2;
+    ShareCacheStruct.Get(key, out t1, out t2);//If entity is null throw exception.
+}
+```
+
+ * **以主键查找实体，不存在增加**
+
+```Csharp
+static void Main()
+{
+    int key = 1001;
+    Data1 t1= ShareCacheStruct.GetOrAdd(key, new Lazy<Data1>(() => new Data1()));
 }
 ```
 
@@ -421,7 +443,7 @@ public class ItemData : EntityChangeEvent
 使用PersonalCacheStruct向缓存池中添加一条UserRanking对象，代码如下：
 
 ```Csharp
-static vod Main()
+static void Main()
 {
     var userPackage = new UserPackage() { UserID = 1001 };
     var cache = new PersonalCacheStruct<UserPackage>();
@@ -445,7 +467,7 @@ static vod Main()
 使用PersonalCacheStruct修改缓存池中的数据时，需要先取出，再修改，代码如下：
 
 ```Csharp
-static vod Main()
+static void Main()
 {
     var cache = new PersonalCacheStruct<UserPackage>();
     var userPackage = cache.FindKey(1001);
@@ -475,7 +497,7 @@ static vod Main()
 使用PersonalCacheStruct删除缓存池中的数据，代码如下：
 
 ```Csharp
-static vod Main()
+static void Main()
 {
     var cache = new PersonalCacheStruct<UserPackage>();
     var userPackage = cache.FindKey(1001);
@@ -499,7 +521,7 @@ static vod Main()
 使PersonalCacheStruct查找缓存池中的数据，效率从高到低 FindKey > Find = Foreach > FindAll(false)(结果不排序) > FindAll(True)(结果排序)，代码如下：
 
 ```Csharp
-static vod Main()
+static void Main()
 {
     var cache = new PersonalCacheStruct<UserPackage>();
     UserPaceage userPackage = cache.FindKey("1001");
@@ -533,3 +555,38 @@ static vod Main()
 }
 ```
 
+
+ * **查找主键相同的多种实体**
+
+```Csharp
+static void Main()
+{
+    string userId = "1380001";
+    Data1 t1;
+    Data2 t2;
+    PersonalCacheStruct.Get(userId, out t1, out t2);//If entity is null throw exception.
+}
+```
+
+如果有多个主键，只能取一种
+
+```Csharp
+static void Main()
+{
+    string userId = "1380001";
+    int key = 1001;
+    Data1 t1 = PersonalCacheStruct.Get(userId, false, userId, key);//If entity is null throw exception.
+}
+```
+
+
+ * **以主键查找实体，不存在增加**
+
+```Csharp
+static void Main()
+{
+    string userId = "1380001";
+    int key = 1001;
+    Data1 t1 = PersonalCacheStruct.GetOrAdd(userId, new Lazy<Data1>(() => new Data1()), key);
+}
+```
