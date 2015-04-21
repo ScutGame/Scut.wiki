@@ -96,11 +96,11 @@ Welcome to the Scut wiki!
 
 * [如何定制客户端与服务端的通讯协议](CustomAction)
 
-* 服务端的Sesssion会话机制
+* [服务端的Sesssion会话机制](Sesssion)
 
-* 服务端如何主动推送消息
+* [服务端如何主动推送消息](ActionPush)
 
-* 服务端缓存的持久化存储机制
+* [服务端缓存的持久化存储机制](DataPersistence)
 
 * [如何在服务端使用Timer定时器](Timer)
 
@@ -114,6 +114,9 @@ Welcome to the Scut wiki!
 * [账号登陆服务器](AccountServer)
 
 * [分服(选区)服务器](DirServer)
+
+
+(注：以下链接为空是在线文档还在整理中，离线版的Doc文档在Github或Oschina的Scut\Document\Tutorials目录下)
 
 ### 中间件层
 
@@ -159,7 +162,7 @@ Welcome to the Scut wiki!
 
 * 棋牌游戏《斗地主》- Socket服务器 & Cocos2D
 
-* 卡牌游戏《口袋天界》- Http服务器 & Cocos2D
+* 卡牌游戏《口袋天界》- Http服务器<不支持推送消息>  & Cocos2D
 
 
 ### 4. 发布与部署
