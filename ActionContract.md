@@ -37,12 +37,29 @@ Scut提供一套二进制的通讯协议，拥有传输小，可扩展，跨平�
    
    *{Paramstr}变量*：“MsgId=1&ActionId=1005&Sid=&Uid=9999&St=st&sign=xxxxxxxx”
 
+
 * 第二部分是扩展数据流，可选
 
  支持上传些文件流或图片流等，与第一部分之间需要以两个换行(\r\n\r\n)符分隔，协议工具平台不能定义；
 
  客户端合并字节GetBytes("?d=MsgId=1&ActionId=1005&Sid=&Uid=9999&St=st&sign=xxxxxxxx") + GetBytes("\r\n\r\n") + GetBytes(图片的)的方式提交请求数据，服务器端通过HttpGet.InputStreamBytes属性可以获得客户端上传的图片流数据。
 
+ 客户端调用示例：
+    ```Csharp
+    public void DoHttpUpLoad()
+    {
+        var paramBytes = Encoding.ASCII.GetBytes("?d=MsgId%3D0%26Sid%3D%26Uid%3D0%26ActionID%3D404%26St%3D%26errorinfo%3D%26sign%3Db71755ec1556fb951ad507e59bd98873\r\n\r\n");
+        var imgBytes = new byte[] { 123, 132, 132, 132, 12, 3 };
+        var data = new byte[paramBytes.Length + imgBytes.Length];
+        Buffer.BlockCopy(paramBytes, 0, data, 0, paramBytes.Length);
+        Buffer.BlockCopy(imgBytes, 0, data, paramBytes.Length, imgBytes.Length);
+
+        var response = HttpUtils.Post("http://192.168.1.100:9001/Service.aspx", data, null, null, null, null);
+        var reader = new BufferReader(response.GetResponseStream());
+        Trace.WriteLine("Response len:" + reader.Data.Length);
+
+    }
+    ```
 
 **协议定义示例**：排行榜录入接口
 
