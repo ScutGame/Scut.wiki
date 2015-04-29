@@ -27,7 +27,7 @@
 
 分为两段Byte数组，第一段Byte数组表示Protobuf序列化后的消息头，第二段表示Protobuf序列化后的消息主体，如下：
 
-    消息头长度（Int） + 消息头Head（Byte[]） | 消息主体长度（Int） + 消息主体Body（Byte[]）
+    消息头长度（Int） + 消息头Head（Byte[]） + 消息主体Body（Byte[]）
     
 
 #### 消息头结构
