@@ -1,19 +1,19 @@
-���½ڽ��ܷ�����������������Ϣ
+此章节介绍服务端如何主动推送消息
 
-# ��Ϣ���͸���
+# 消息推送概述
 
-���ǳ��õ�����������Ӧģ�ͣ�R-R�����ɿͻ�����������������󣬲��ȴ���������Ӧ����ô�������ܲ�����ͻ��˷��������أ����ǿ��ԣ����������������������ʹ��httpЭ���ǲ�֧�ַ�������ͻ��˷�������ģ�Socket��WebSocketЭ��ķ�������֧�֡�
+我们常用的是请求与响应模型（R-R），由客户端向服务器发起请求，并等待服务器响应；那么服务器能不有向客户端发起请求呢？答案是可以，但有条件，如果服务器是使用http协议是不支持服务器向客户端发起请求的，Socket和WebSocket协议的服务器有支持。
 
 
-# ������������Ϣ
+# 服务器推送消息
 
-ͨ��GameSession���������ָ�����������Ϣ��ֻ֧�ִ��ֽ����ݣ���Ҫ�Լ����Ӱ�ͷ��Ϣ��
+通过GameSession对象可以向指定玩家推送消息，只支持传字节数据，需要自己增加包头信息。
 
-��λ�ȡGameSession����ο���[����˵�Sesssion�Ự����](Sesssion)����
+如何获取GameSession对象参考《[服务端的Sesssion会话机制](Sesssion)》。
 
-**ʾ��1**��
+**示例1**：
 
-����һ�����ָ��ͻ��ˣ��ͻ��˲���Ҫ������̣�ʵ�����紫���п��ܻᱻ�ضϵ������
+推送一串文字给客户端，客户端不需要解包流程，实际网络传输有可能会被截断的情况。
 ```Csharp
 
 static void Main()
@@ -28,9 +28,9 @@ static void Main()
 }
 ```
 
-**ʾ��2**��
+**示例2**：
 
-����һ�����ָ��ͻ��ˣ�����4���ֽڱ�ʾ���ݰ��ĳ�����Ϊ���ݰ�ͷ�����ͻ�����Ҫ�ж��յ����ֽ�Ҫ���ڵ������ݰ����ȣ����ݰ�ǰ4���ֽ�ת��ΪInt����
+推送一串文字给客户端，增加4个字节表示数据包的长度做为数据包头部，客户端需要判断收到的字节要大于等于数据包长度（数据包前4个字节转换为Int）。
 
 ```Csharp
 
@@ -51,9 +51,9 @@ static void Main()
 }
 ```
 
-**ʾ��3**��
+**示例3**：
 
-����Scut�Ķ����������͸��ͻ��ˣ����Զ��������ݰ���ͷ����Ϣ��
+采用Scut的二进制流推送给客户端，会自动创建数据包的头部信息。
 
 ```Csharp
 
@@ -70,18 +70,44 @@ static void Main()
     });
 }
 ```
+**示例4**：
 
-# ����������Action
+将一个自定义的包结构推送给客户端，需要用ProtoBufUtils 进行序列化和反序列化 , 在客户端用相应的 Action 来处理接收。
 
-�����Ҫͬ�ͻ������������һ���ķ�ʽ��������Ϣ��������Ӧ����δ����أ�
+```Csharp
 
-����������ģ��ͻ��˴���һ��HttpGet����ȥ����ָ����Action�������򣬴��ݵĲ���������Key-Value��ֵ�Ժ��Զ������ķ�ʽ��
+static void Main()
+{
+     GameSession session = null;
+     MyObject obj = new MyObject();
+     byte[] head = ProtoBufUtils.Serialize(new ResponsePackHead() { ActionId = 1005 });
+     byte[] body = ProtoBufUtils.Serialize(obj);
+
+     byte[] headBytes = BitConverter.GetBytes(head.Length);
+     byte[] buffer = new byte[headBytes.Length + head.Length + body.Length];
+
+     Buffer.BlockCopy(headBytes, 0, buffer, 0, headBytes.Length);
+     Buffer.BlockCopy(head, 0, buffer, headBytes.Length, head.Length);
+     Buffer.BlockCopy(body, 0, buffer, headBytes.Length + head.Length, body.Length);
+
+    session.SendAsync(OpCode.Text, buffer, 0, buffer.Length, asyncResult =>
+    {
+       Console.WriteLine("Push Action -> {0} result is -> {1}", actionId, result.Result == ResultCode.Success ? "ok" : "fail");
+    });
+}
+```
+
+# 服务器推送Action
+
+如果想要同客户端请求服务器一样的方式来推送消息，服务器应该如何处理呢？
+
+服务器可以模拟客户端创建一个HttpGet对象去调用指定的Action处理程序，传递的参数可以是Key-Value键值对和自定义对象的方式。
 
 
 
-**ʾ��1**��
+**示例1**：
 
-�������Action�д�����ʹ��GameSession�������͸��ͻ�����һ��Action�����������Ӧ��
+在请求的Action中触发，使用GameSession对象推送给客户端另一个Action处理程序的响应。
 ```Csharp
 public class Action10001 : BaseAction
 {
@@ -101,9 +127,9 @@ public class Action10001 : BaseAction
 }
 ```
 
-**ʾ��2**��
+**示例2**：
 
-�������Action�д�����ʹ��GameSession���������߿ͻ���������һ��Action�����������Ӧ��
+在请求的Action中触发，使用GameSession对象向在线客户端推送另一个Action处理程序的响应。
 
 ```Csharp
 public class Action10001 : BaseAction
@@ -111,7 +137,7 @@ public class Action10001 : BaseAction
     
     public override void TakeActionAffter(bool state)
     {
-        var sessionList = GameSession.GetOnlineAll(10 * 1000);//�������10s����
+        var sessionList = GameSession.GetOnlineAll(10 * 1000);//心跳间隔10s发送
         var parameters = new Parameters();
         parameters["ID"] = 123;
         ActionFactory.SendAction(sessionList, 1002, parameters, (session, asyncResult) =>
@@ -124,9 +150,9 @@ public class Action10001 : BaseAction
 }
 ```
 
-**ʾ��3**��
+**示例3**：
 
-�������Action�д�����ʹ��IUser��ͻ���������һ��Action�����������Ӧ��
+在请求的Action中触发，使用IUser向客户端推送另一个Action处理程序的响应。
 
 ```Csharp
 public class Action10001 : BaseAction
