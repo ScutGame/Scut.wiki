@@ -65,6 +65,10 @@ static void Main()
 
 private static void DoExecute(object state)
 {
+    if (ScriptEngines.IsCompiling)
+    {
+        return;
+    }
     //调用ServerTimere脚本无参数无返回值的Execute1静态方法
     ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer>("Execute1");
     
@@ -133,21 +137,37 @@ static void Main()
 
 private static void DoOnceExecute(PlanConfig planconfig)
 {
+    if (ScriptEngines.IsCompiling)
+    {
+        return;
+    }
     //do something
 }
 
 private static void DoEveryDayExecute(PlanConfig planconfig)
 {
+    if (ScriptEngines.IsCompiling)
+    {
+        return;
+    }
     //do something
 }
 
 private static void DoEveryMinuteExecute(PlanConfig planconfig)
 {
+    if (ScriptEngines.IsCompiling)
+    {
+        return;
+    }
     //do something
 }
 
 private static void DoEveryWeekExecute(PlanConfig planconfig)
 {
+    if (ScriptEngines.IsCompiling)
+    {
+        return;
+    }
     //do something
 }
 
