@@ -144,19 +144,19 @@ Welcome to the Scut wiki!
 
 
 
-### 3. 游戏与示例
+### 3. 游戏示例
 
 * [公告示例 - Python脚本](NoticPySample)
 
 * [公告示例 - Lua脚本](NoticLuaSample)
 
-* 排行榜示例 - Http服务器 & Cocos2D
+* [排行榜示例 - Http服务器 & Cocos2D](HttpRankOfCocosSample)
 
-* 排行榜示例 - Socket服务器 & Cocos2D
+* [排行榜示例 - Socket服务器 & Cocos2D](SocketRankOfCocosSample)
 
-* 排行榜示例  -Http服务器 & Unity3D(自定义协议)
+* [排行榜示例  -Http服务器 & Unity3D](HttpRankOfUnitySample)
 
-* 排行榜示例 - Socket服务器 & Unity3D(自定义协议)
+* [排行榜示例 - Socket服务器 & Unity3D](SocketRankOfUnitySample)
 
 * [聊天室示例 - WebSocket服务器 & Cocos2d-JS](ChatSample)
 
