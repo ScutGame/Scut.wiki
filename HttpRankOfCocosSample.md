@@ -34,16 +34,16 @@
 1. **搭建数据库**
  * 打开目录（D:\Scut-samples\GameRanking\Server\db），根据使用的数据库是MSSQL或MySQL选择执行目录（mssql或mysql）下的sql脚本；
  * 在Window平台，使用MSSQL数据库则直接运行`run.bat`，需要先编辑run.bat文件的sa密码是否正确；
-	```
+ ```
 	set dbServer=.
 	set dbAcount=sa
 	set dbPass=123
-	```
+ ```
  * 在Window平台，使用MySQ数据库则需要手动执行`mysql\create_db.sql`文件，可以使用Navicat for MySQL客户端工具执行；
  * 在Linux或Mac平台，可以打开命令窗口执行，这里的mysql的root用户密码是123；
-	```
+ ```
 	mysql -uroot -p123 <create_db.sql;
-	```
+ ```
  * 检查数据库`PHData`是否创建成功；
 
 2. **部署Redis Server**
@@ -51,7 +51,7 @@
 
 3. **游戏服务器配置**
  * 打开服务器的配置文件（D:\Scut-samples\GameRanking\Server\release\GameServer.exe.config），根据需要修改Http服务的地址和端口,这里使用的是域名做为地址可以与其它程序共用80端口，需要增加`域名转向Host配置`；
-```xml
+ ```xml
   <appSettings>
     <!--基本配置
         Port:监听端口
@@ -79,7 +79,7 @@
     <add key="Game.Http.Port" value="2015" />
     -->
   </appSettings>
-```
+ ```
 4. **启动GameServer服务器**
  * 打开D:\Scut-samples\GameRanking\Server\release\GameServer.exe文件，启动服务器；
  * 如果有fail，请查看当前Log目录下的异常文件日志，根据异常信息到wiki的FAQ查找解决方法；
@@ -87,9 +87,9 @@
 5. **启动客户端**
  * 打开“D:\Scut-samples\GameRanking\Client\release\MainApp.exe”文件，启动客户端；
  * 如果服务商有使用ip和端口配置，需要修改客户端连接服务器的地址，打开lua\testScene.lua文件；
-```lua
-ScutDataLogic.CNetWriter:setUrl("http://ph.scutgame.com/service.aspx")
-```
+ ```lua
+  ScutDataLogic.CNetWriter:setUrl("http://ph.scutgame.com/service.aspx")
+ ```
  * 测试，先提交成绩， 再查看排行；
 
 
