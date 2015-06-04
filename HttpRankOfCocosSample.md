@@ -34,16 +34,16 @@
 1. **搭建数据库**
  * 打开目录（D:\Scut-samples\GameRanking\Server\db），根据使用的数据库是MSSQL或MySQL选择执行目录（mssql或mysql）下的sql脚本；
  * 在Window平台，使用MSSQL数据库则直接运行`run.bat`，需要先编辑run.bat文件的sa密码是否正确；
-```
-set dbServer=.
-set dbAcount=sa
-set dbPass=123
-```
+	```
+	set dbServer=.
+	set dbAcount=sa
+	set dbPass=123
+	```
  * 在Window平台，使用MySQ数据库则需要手动执行`mysql\create_db.sql`文件，可以使用Navicat for MySQL客户端工具执行；
  * 在Linux或Mac平台，可以打开命令窗口执行，这里的mysql的root用户密码是123；
-```
-mysql -uroot -p123 <create_db.sql;
-```
+	```
+	mysql -uroot -p123 <create_db.sql;
+	```
  * 检查数据库`PHData`是否创建成功；
 
 2. **部署Redis Server**
@@ -74,14 +74,12 @@ mysql -uroot -p123 <create_db.sql;
 
     <add key="Game.Http.Host" value="http://ph.scutgame.com" />
     <add key="Game.Http.Port" value="80" />
-  </appSettings>
-```
- * 也可使用Ip和端口
-```xml
+    <!--使用Ip和端口
     <add key="Game.Http.Host" value="127.0.0.1" />
     <add key="Game.Http.Port" value="2015" />
+    -->
+  </appSettings>
 ```
-
 4. **启动GameServer服务器**
  * 打开D:\Scut-samples\GameRanking\Server\release\GameServer.exe文件，启动服务器；
  * 如果有fail，请查看当前Log目录下的异常文件日志，根据异常信息到wiki的FAQ查找解决方法；
