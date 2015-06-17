@@ -37,31 +37,34 @@ http://git.oschina.net/scutgame/Scut.git
 ## Window系统
 
 环境要求：
+
 * Visual Studio 2013以上版本
 * 运行时.Net Framework 4.5.1以上版本
 
 
-* 编译步骤
+**编译步骤**
 
 1. 打开git工具下载的Scut有源码目录，如：D:\Scut.git\
 2. 先编译Framework项目；
 3. 使用Visual Studio 2013打开D:\Scut.git\Source\Framework\ZyGames.Framework_2013.sln解决方案文件；
 3. 打开项目的属性配置窗口，设置目标框架为“.Net Framework 4.5.1”
 4. 选择“Release”编译选项，生成解决方案，在项目的Bin\Release目录下会生成DLL与PDB文件；
-4. 编译Middleware项目；
+4. 编译Middleware项目，Middleware项目需要引用Framework项目的Lib，编译选项要选择Release方式；
 5. 使用Visual Studio 2013打开D:\Scut.git\Source\Middleware\ZyGames.Framework.Game_2013.sln解决方案文件；
 6. 打开项目的属性配置窗口，设置目标框架为“.Net Framework 4.5.1”
 7. 选择“Release”编译选项，生成解决方案，在项目的Bin\Release目录下会生成DLL与PDB文件；
 8. 发布dll，在Framework和Middleware目录下有“发布处理.bat”文件，支直运行可以发布Scut Lib
 
+注：Middleware项目需要引用Framework项目的Lib，也可以设置Lib的引用路径，在Middleware项目的"属性"-"引用路径"栏配置
 
 ## Linux/Mac系统
 
 环境要求：
+
 * Xamarin Studio 4.2以上版本
 * 运行时.Net Framework 4.5.1以上版本
 
-* 编译步骤
+**编译步骤**
 
 同window系统步骤
 
