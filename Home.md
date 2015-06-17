@@ -45,7 +45,7 @@ Welcome to the Scut wiki!
 
 ### 1. 初步了解Scut
 
-* [如何下载Scut源码](Download)
+* [如何下载与编译Scut源码](Download)
 
 * [Scut服务端框架说明](Framework)
 
