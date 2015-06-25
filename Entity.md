@@ -9,9 +9,9 @@
 
 使用如下定制属性提供实体Schema架构信息，如下属性：
 
-* **EntityTable**：提供数据库连接串，表名，索引，以及存储方式和Cache结构类型等信息，只能放在类定义上面，只能存在一个；
-* **EntityField**：提供数据库表的字段，主键，字段类型，长度，唯一键和定义对象序列化方式，只能放在成员属性上面，只能存在一个； 
-* **EntityFieldExtend**：定义实体的字段是可以被子类继承的，只能放在成员属性上面，只能存在一个；
+* **EntityTable**：提供数据库连接串，表名，索引，以及存储方式和Cache结构类型等信息，只能放在类定义上面，EntityTable只能存在一个；
+* **EntityField**：提供数据库表的字段，主键，字段类型，长度，唯一键和定义对象序列化方式，只能放在成员属性上面，EntityField只能存在一个； 
+* **EntityFieldExtend**：定义实体的字段是可以被子类继承的，只能放在成员属性上面，EntityFieldExtend只能存在一个；
 
 序列化标记属性
 
@@ -109,11 +109,11 @@ public class MyEntityData : BaseEntity
 
 * **fieldName**：设置数据库表中的字段名，为空时取属性的名称；
 
-* **isKey**：设置数据库表中的主键，当多个属性都有设置主键则表示复合主键；
+* **isKey**：设置数据库表中的主键，当多个属性都设置为True时，表示主键是复合主键；
 
 * **isJsonSerialize**：设置属性是Ojbect类型的字段且可Json序列化的；
 
-* **dbType**：设置属性在数据库表中的字段类型；
+* **dbType**：设置属性在数据库表中的字段类型，如果未设置则根据属性的类型自动匹配；
 
 
 ### 扩展成员属性：
@@ -242,6 +242,8 @@ public class EntityInfo : ShareEntity
 
 日志类型的实体是不需要在cache中存储的，需要配制EntityTable的AccessLevel属性为只写的，直接使用DataSyncQueueManager类更新到数据库或redis库，成员中必须包含一个主键属性，可以设置数据库自增；
 
+在数据库中表是以年月的方式存储，当数据增长过大需要清理数据库时，可以将旧月份的表直接删除再收缩数据库，默认预先创建3个月的表；
+
 ```Csharp
 [EntityTable(AccessLevel.WriteOnly, "{数据库连接配置键}"})]
 public class MyLog : LogEntity
@@ -346,3 +348,13 @@ public class UserBag : BaseEntity
     }
 }
 ```
+
+
+
+# 开发小提示
+
+* **在Enitty属性被修改时，需要额外做些事情，那么开发者要如何处理呢？**
+
+ 开发者首先都会想到直接在Enitty的属性里修改，为了保持Entity的干净，尽量不增加的其它方法，可以在CsScript目录下增加一层实体操作层（Controller），负责对实体的增册改查操作；
+
+ 
