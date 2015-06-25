@@ -53,6 +53,7 @@ namespace Game.Script.Remote
         protected override void BuildPacket()
         {
             //不返回
+            //response.PushIntoStack("hello");
         }
     }
 }

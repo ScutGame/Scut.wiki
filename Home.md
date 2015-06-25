@@ -102,7 +102,7 @@ Welcome to the Scut wiki!
 
 * [服务端缓存的持久化存储机制](DataPersistence)
 
-* 服务端与服务端之间如何通讯
+* [服务端与服务端之间如何通讯](ServerToServer)
 
 * [如何在服务端使用Timer定时器](Timer)
 
