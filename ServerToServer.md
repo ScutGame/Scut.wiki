@@ -128,9 +128,8 @@ private RemoteService tcpRemote;
 
 private void Reuest()
 {
-    //创建一个代理类RemoteService的实例，参数：名称和 服务器B的地址
+    //创建一个代理类RemoteService的实例，参数：名称，服务器B的地址与端口，心跳检测的间隔时间
     tcpRemote = RemoteService.CreateTcpProxy("proxy2", "127.0.0.1", 9001, 30 * 1000);
-    tcpRemote.PushedHandle += OnPushCallback
     //调用Battle处理，参数：“Battle”是上央服务器B定义的类
     var param = new RequestParam();
     param.Add("HeroId",1001);
@@ -140,13 +139,7 @@ private void Reuest()
 
 void successCallback(RemotePackage p)
 {
-    Console.WriteLine("msgid:{0} {1}ms",p.MsgId, MathUtils.DiffDate(p.SendTime).TotalMilliseconds);
-}
-
-void OnPushCallback(object sender, RemoteEventArgs e)
-{
-    byte[] data = e.Data;
-    var reader = new MessageStructure(data);
+    var reader = new MessageStructure(package.Message as byte[]);
     var gold = ms.ReadInt();
     var itemsCount = ms.ReadInt();
     var items = new int[itemsCount];
