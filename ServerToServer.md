@@ -23,13 +23,14 @@
 
 namespace Game.Script.Remote
 {
+
     public class Battle : RemoteStruct
     {
         private int _heroId;
         private int _combatNum;
         private int _gold;
         private List<int> _items = new List<int>();
-        
+
         public Battle(ActionGetter paramGetter, MessageStructure response)
             : base(paramGetter, response)
         {
@@ -37,8 +38,8 @@ namespace Game.Script.Remote
 
         protected override bool Check()
         {
-            if (httpGet.GetInt("HeroId", ref _heroId) &&
-               httpGet.GetInt("CombatNum", ref _combatNum))
+            if (paramGetter.GetInt("HeroId", ref _heroId) &&
+               paramGetter.GetInt("CombatNum", ref _combatNum))
             {
                 return true;
             }
@@ -47,14 +48,14 @@ namespace Game.Script.Remote
 
         protected override void TakeRemote()
         {
-            var session = ParamGetter.GetSession();
+            var session = paramGetter.GetSession();
             if (session == null)
             {
                 ErrorCode = 10000;
                 ErrorInfo = "Sessin is null.";
                 return;
             }
-            
+
             //Here to do something
             _gold = 100;
         }
@@ -98,16 +99,16 @@ private void Reuest()
     httpRemote = RemoteService.CreateHttpProxy("proxy1", "http://127.0.0.1/service.aspx");
     //调用Battle处理，参数：“Battle”是上央服务器B定义的类
     var param = new RequestParam();
-    param.Add("HeroId",1001);
-    param.Add("CombatNum",100);
+    param.Add("HeroId", 1001);
+    param.Add("CombatNum", 100);
     httpRemote.Call("Battle", param, successCallback);
 }
 
-void successCallback(RemotePackage pack)
+void successCallback(RemotePackage package)
 {
     var reader = new MessageStructure(package.Message as byte[]);
-    var gold = ms.ReadInt();
-    var itemsCount = ms.ReadInt();
+    var gold = reader.ReadInt();
+    var itemsCount = reader.ReadInt();
     var items = new int[itemsCount];
     for(int i = 0; i < itemsCount; i++)
     {
@@ -137,11 +138,11 @@ private void Reuest()
     tcpRemote.Call("Battle", param, successCallback);
 }
 
-void successCallback(RemotePackage p)
+void successCallback(RemotePackage package)
 {
     var reader = new MessageStructure(package.Message as byte[]);
-    var gold = ms.ReadInt();
-    var itemsCount = ms.ReadInt();
+    var gold = reader.ReadInt();
+    var itemsCount = reader.ReadInt();
     var items = new int[itemsCount];
     for(int i = 0; i < itemsCount; i++)
     {
