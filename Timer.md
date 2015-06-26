@@ -52,7 +52,7 @@ private static void DoExecute(object state)
 
 ### 在CsScript脚本中使用示例
 
-通过`ScriptEngines.RuntimeScope.InvokeStaticMenthod`方法调用，当脚本变化热更新时，被调用的方法会重新加载执行。
+当脚本热更新时，需要调用`ScriptEngines.RuntimeScope.InvokeStaticMenthod`方法，ScriptTimer脚本才会生效。
 
 ```Csharp
 
@@ -69,12 +69,12 @@ private static void DoExecute(object state)
     {
         return;
     }
-    //调用ServerTimere脚本无参数无返回值的Execute1静态方法
-    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer>("Execute1");
+    //调用ScriptTimer脚本无参数无返回值的Execute1静态方法
+    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ScriptTimer>("Execute1");
     
-    //调用ServerTimere脚本无参数bool返回值的Execute2静态方法
+    //调用ScriptTimer脚本无参数bool返回值的Execute2静态方法
     bool result;
-    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer, bool>("Execute2", out result);
+    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ScriptTimer, bool>("Execute2", out result);
 
     //调用ServerTimere脚本带参数bool返回值的Execute3静态方法
     bool result;
