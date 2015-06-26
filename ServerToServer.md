@@ -58,6 +58,7 @@ namespace Game.Script.Remote
 
             //Here to do something
             _gold = 100;
+            _items.Add(1001);
         }
 
         protected override void BuildPacket()
