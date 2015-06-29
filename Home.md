@@ -13,6 +13,10 @@ Welcome to the Scut wiki!
 * 多数据库：MSSQL、Mysql及NoSql
 
 
+## 引擎性能
+
+[负载测试报告](LoadTtest)
+
 
 ## 下载与API索引
 
