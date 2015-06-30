@@ -76,10 +76,10 @@ private static void DoExecute(object state)
     bool result;
     ScriptEngines.RuntimeScope.InvokeStaticMenthod<ScriptTimer, bool>("Execute2", out result);
 
-    //调用ServerTimere脚本带参数bool返回值的Execute3静态方法
+    //调用ScriptTimer脚本带参数bool返回值的Execute3静态方法
     bool result;
     object[] args = new object[]{ 1001, "John"};
-    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ServerTimer, bool>("Execute3", args, out result);
+    ScriptEngines.RuntimeScope.InvokeStaticMenthod<ScriptTimer, bool>("Execute3", args, out result);
 
 }
 ```
