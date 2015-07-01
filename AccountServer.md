@@ -374,8 +374,11 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
     Url = ?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign={Sign}
 
 Àý:
+
 Key = "1234567890123456"
+
 Sign = MD5("Handler=Validate&Token=3074e807e73c4a899facb455aab1725e`1234567890123456`"), md5½á¹û:`daea9c284687826693584e539f09081c`
+
 Url = ?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign=daea9c284687826693584e539f09081c
 
 
