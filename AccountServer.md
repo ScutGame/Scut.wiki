@@ -367,6 +367,11 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 2. 拿到登录服务器提供的授权凭证（Token）后，再请求分服中心服务器（dir.scutgame.com）获得所有的服务器列表信息；
 3. 选择其中一个服务器，接着需要将token通过请求参数提交给游戏服，较验通过进入游戏。
 
+**签名**
+
+    Key = "任意字符串"
+    Sign = MD5(Handler=Validate&Token=3074e807e73c4a899facb455aab1725e + `Key`)
+    Url = ?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign={Sign}
 
 
 # 游戏服务器接入
