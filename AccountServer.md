@@ -373,13 +373,16 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
     Sign = MD5(Handler=Validate&Token=3074e807e73c4a899facb455aab1725e + {Key})
     Url = ?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign={Sign}
 
-例:
+例: 签名Key = "1234567890123456"
 
-Key = "1234567890123456"
+Sign = MD5("Handler=Validate&Token=3074e807e73c4a899facb455aab1725e`1234567890123456`")
 
-Sign = MD5("Handler=Validate&Token=3074e807e73c4a899facb455aab1725e`1234567890123456`"), md5结果:`daea9c284687826693584e539f09081c`
+    Sign = daea9c284687826693584e539f09081c
 
-Url = ?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign=daea9c284687826693584e539f09081c
+最后拼成的url串：
+```
+?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign=daea9c284687826693584e539f09081c
+```
 
 
 # 游戏服务器接入
