@@ -1,4 +1,4 @@
-此章节介绍如何在服务端使用C#脚本
+﻿此章节介绍如何在服务端使用C#脚本
 
 在[如何搭建服务端项目工程](ProjectDescription)章节介绍中，可以了解到Script目录下包括Model、CsScript、PyScript和LuaScript子级目录；其中Model目录是存Entity实体类，只能由C#脚本编写；其它目录分别对应相应的开发脚本；接下来我们来看看如何使用C#脚本开发。
 
@@ -60,3 +60,17 @@
 </appSettings>
 
 ```
+
+
+## 脚本热更新
+
+**更新脚本步骤**
+
+1. 更新Script/Model和CsScript目录下的脚本文件，会触发Scut重新编译脚本，成功后才替换正在运行中的脚本；
+
+2. 只监听Model和CsScript（LuaScript、PyScript）目录下的脚本变化，其它目录则不会监听；
+
+3. Model目录的变化会影响服务器的Cache，它会被清理释放掉，当再次被调用时，会自动从存储区获取，不需要开发者干预；
+
+4. CsScript（LuaScript、PyScript）目录的变化不会影响服务器的Cache；
+    
