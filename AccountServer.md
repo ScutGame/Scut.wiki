@@ -1,57 +1,57 @@
-���½ڽ������ʹ���˺ŵ�½������
+﻿此章节介绍如何使用账号登陆服务器
 
 
-# �˺ŵ�½������
+# 账号登陆服务器
 
-Ŀǰֻ�ṩIISվ�㷽ʽ����ȥ��d=xxx��ʽ�Ĳ���������Ϸ������֮ͬ������
+目前只提供IIS站点方式部署，去掉d=xxx格式的参数（与游戏参数不同之处）。
 
-## ͨѶ����
+## 通讯流程
 
-1. �ͻ��˷���Passport�����ȡ�˺ţ����IMEIΪ�����ȡ�µ��˺ź�������룬��Ϊ�ջ�ȡ�ϴ���ע����˺ţ�
+1. 客户端发送Passport命令，获取账号，如果IMEI为空则获取新的账号和随机密码，不为空获取上次已注册的账号；
 
-2. ������ο͵�¼���ͻ�����Ҫ�����˺ź�������룬������Login�����ȡToken��¼ƾ֤��
+2. 如果是游客登录，客户端需要保存账号和随机密码，并发送Login命令获取Token登录凭证；
 
-3. ����������û����ͻ�����Ҫ��ʾ�û��������룬������Regist�������ע�Ტ��ȡToken��¼ƾ֤��
+3. 如果是正常用户，客户端需要提示用户输入密码，并发送Regist命令完成注册并获取Token登录凭证；
 
-4. ����ʹ��Token��¼ƾ֤����GameServer��Ϸ����������֤�ɹ��������Ϸ��
-
-
-## ͨѶ��ʽ
-
-### �����ʽ
-
-ʹ��Http��get��ʽ���󣬷�������Handler�����ַ�����ͬ��Ϸ��������ActionId�����������String���ͣ�������Signǩ����������Ҫ���ڽ�β��ǩ����ʽͬ��Ϸ��һ������
-
-    http://{Url}/?Handler={Ӧ�ó���������}&{query}&Sign=xxxxxx
+4. 接着使用Token登录凭证访问GameServer游戏服务器，验证成功后进入游戏；
 
 
+## 通讯格式
 
-* **ʾ��**
+### 请求格式
+
+使用Http的get方式请求，服务器以Handler参数分发请求（同游戏服务器的ActionId，这里可以是String类型），其中Sign签名参数必须要放在结尾（签名方式同游戏服一样）。
+
+    http://{Url}/?Handler={应用程序处理名称}&{query}&Sign=xxxxxx
+
+
+
+* **示例**
 
 ```
 http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IMEI=xxxxxx&ScreenX=960&ScreenY=860&RetailID=0000&sign=a53c02c3189d59c3ef5a4c0d0c96faec
 ```
 
 
-### ��Ӧ��ʽ
+### 响应格式
 
-ʹ��Json��ʽ��Ӧ������Ϣ�ṹ���£�
+使用Json格式响应请求，消息结构如下：
 
 ```Json
 {
-    "StateCode": "{������}",
-    "StateDescription": "{��������}",
-    "Vesion": "{�汾}",
-    "Handler": "{�����Ӧ�ó���������}",
+    "StateCode": "{错误码}",
+    "StateDescription": "{错误描述}",
+    "Vesion": "{版本}",
+    "Handler": "{请求的应用程序处理名称}",
     "Data": 
     {
-       "{������ҵ�������ݶ���}"
+       "{这里是业务层的数据对象}"
     }
 }
 ```
 
 
-* **ʾ��**
+* **示例**
 
 ```Json
 {
@@ -69,63 +69,63 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 ```
 
 
-## �ӿڲ���˵��
+## 接口参数说明
 
-### ʹ�õ��ֻ�����(MobileType)
+### 使用的手机类型(MobileType)
 
-* **0**������PC
-* **1**��iPod
-* **2**��iPad
-* **3**��iPhone(Խ��)
-* **4**��Phone
-* **5**��Android
-* **6**��Mac
-* **7**��WindowsPhone7
-* **8**��Unknowδ֪
-
-
-
-### ��Ӧ�����루StateCode��
-
-* **0**��  OK���ɹ���
-* **100**���������쳣
-* **101**��ǩ������
-* **102**���޴�������
-* **103**���������
-* **105**����¼ƾ֤��Ч
-* **106**: ��¼ƾ֤����
+* **0**：电脑PC
+* **1**：iPod
+* **2**：iPad
+* **3**：iPhone(越狱)
+* **4**：Phone
+* **5**：Android
+* **6**：Mac
+* **7**：WindowsPhone7
+* **8**：Unknow未知
 
 
 
-### ��ȡ�˺Žӿ�
+### 响应错误码（StateCode）
 
-�ͻ����ǲ������Զ����˺ŵģ�ͳһ�ɵ�¼������ϵͳ�Զ������˺š�
+* **0**：  OK，成功的
+* **100**：服务器异常
+* **101**：签名错误
+* **102**：无处理程序
+* **103**：密码错误
+* **105**：登录凭证无效
+* **106**: 登录凭证过期
 
-Ӧ�ó��������ƣ�`Passport`
 
-* **�������**
 
-    * **IMEI**��String���ͣ��ֻ��豸ʶ���룬����Ϊ�գ���Ϊ��ʱ����ϴ���ע����������ϴ�ʹ�õ��˺�
+### 获取账号接口
+
+客户端是不允许自定义账号的，统一由登录服务器系统自动分配账号。
+
+应用程序处理名称：`Passport`
+
+* **请求参数**
+
+    * **IMEI**：String类型，手机设备识别码，可以为空；不为空时如果上次有注册过，返回上次使用的账号
         
 
-* **��Ӧ����**
+* **响应参数**
 
-    * **PassportId**��String���ͣ�ϵͳ�����˺ţ�����Ѿ�ʹ��IMEI��ù��ģ��·��ϴε��˺�
-    * **Password**��String���ͣ�6λ������룬����Ѿ�ʹ��IMEI��ù��ģ��·��ϴε�
+    * **PassportId**：String类型，系统分配账号，如果已经使用IMEI获得过的，下发上次的账号
+    * **Password**：String类型，6位随机密码，如果已经使用IMEI获得过的，下发上次的
 
 
-* **ʾ��**
+* **示例**
 
-����
+请求：
 
 ```
 http://pass.scutgame.com/?Handler=Passport&IMEI=00:02:32:65&sign=2bcc51b165368e139111914e12864a89
-��
+或
 http://pass.scutgame.com/?Handler=Passport&IMEI=&sign=c519d93c5acb9c074086bc9df0c23285
 
 ```
 
-��Ӧ��
+响应：
 
 ```Json
 {
@@ -142,37 +142,37 @@ http://pass.scutgame.com/?Handler=Passport&IMEI=&sign=c519d93c5acb9c074086bc9df0
 ```
 
 
-### ��¼�ӿ�
+### 登录接口
 
-Ӧ�ó��������ƣ�`Login`
+应用程序处理名称：`Login`
 
-* **�������**
+* **请求参数**
 
-    * **MobileType**�����ش���Int���ͣ��ֻ�����
-    * **Pid**�����ش���String���ͣ���ȡ�˺Žӿ��·����˺�
-    * **Pwd**�����ش���String���ͣ���ȡ�˺Žӿ��·�������
-    * IMEI��String���ͣ��ֻ��豸ʶ���룬����Ϊ�գ���Ϊ��ʱ����ϴ���ע����������ϴ�ʹ�õ��˺�
-    * ScreenX��Int���ͣ��ֻ���Ļ����
-    * ScreenY��Int���ͣ��ֻ���Ļ�߶�
-    * RetailID��String���ͣ��ͻ�������������
+    * **MobileType**：【必传】Int整型，手机类型
+    * **Pid**：【必传】String类型，获取账号接口下发的账号
+    * **Pwd**：【必传】String类型，获取账号接口下发的密码
+    * IMEI：String类型，手机设备识别码，可以为空；不为空时如果上次有注册过，返回上次使用的账号
+    * ScreenX：Int整型，手机屏幕宽度
+    * ScreenY：Int整型，手机屏幕高度
+    * RetailID：String类型，客户打包的渠道编号
         
 
-* **��Ӧ����**
+* **响应参数**
 
-    * **Token**��String���ͣ���¼��Ȩ�ɹ���õ�ƾ֤����Ч�ڣ�24H��
-    * **UserID**��Int���ͣ��û���Ψһ���
+    * **Token**：String类型，登录授权成功获得的凭证，有效期（24H）
+    * **UserID**：Int整型，用户的唯一编号
 
 
-* **ʾ��**
+* **示例**
 
-����
+请求：
 
 ```
 http://pass.scutgame.com/?Handler=Login&MobileType=0&Pid=Z17465&Pwd=564613&IMEI=&ScreenX=&ScreenY&RetailID=&sign=c792a4eb8a7761524ea6e512f0efc939
 
 ```
 
-��Ӧ��
+响应：
 
 ```Json
 {
@@ -189,39 +189,39 @@ http://pass.scutgame.com/?Handler=Login&MobileType=0&Pid=Z17465&Pwd=564613&IMEI=
 ```
 
 
-### ע��ӿ�
+### 注册接口
 
-ע��ɹ���ֱ�ӻ����Ȩ�ɹ���ƾ֤���ṩ����ע��ķ�ʽ��
+注册成功可直接获得授权成功的凭证，提供快速注册的方式。
 
-Ӧ�ó��������ƣ�`Regist`
+应用程序处理名称：`Regist`
 
-* **�������**
+* **请求参数**
 
-    * **MobileType**�����ش���Int���ͣ��ֻ�����
-    * **Pid**�����ش���String���ͣ���ȡ�˺Žӿ��·����˺�
-    * **Pwd**�����ش���String���ͣ���ȡ�˺Žӿ��·�������
-    * IMEI��String���ͣ��ֻ��豸ʶ���룬����Ϊ��
-    * ScreenX��Int���ͣ��ֻ���Ļ����
-    * ScreenY��Int���ͣ��ֻ���Ļ�߶�
-    * RetailID��String���ͣ��ͻ�������������
+    * **MobileType**：【必传】Int整型，手机类型
+    * **Pid**：【必传】String类型，获取账号接口下发的账号
+    * **Pwd**：【必传】String类型，获取账号接口下发的密码
+    * IMEI：String类型，手机设备识别码，可以为空
+    * ScreenX：Int整型，手机屏幕宽度
+    * ScreenY：Int整型，手机屏幕高度
+    * RetailID：String类型，客户打包的渠道编号
         
 
-* **��Ӧ����**
+* **响应参数**
 
-    * **Token**��String���ͣ���¼��Ȩ�ɹ���õ�ƾ֤����Ч�ڣ�24H��
-    * **UserID**��Int���ͣ��û���Ψһ���
+    * **Token**：String类型，登录授权成功获得的凭证，有效期（24H）
+    * **UserID**：Int整型，用户的唯一编号
 
 
-* **ʾ��**
+* **示例**
 
-����
+请求：
 
 ```
 http://pass.scutgame.com/?Handler=Regist&MobileType=0&Pid=Z17465&Pwd=564613&IMEI=&ScreenX=&ScreenY&RetailID=&sign=7ca97cdfa7460da2ff164c0cc8883768
 
 ```
 
-��Ӧ��
+响应：
 
 ```Json
 {
@@ -239,30 +239,30 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=0&Pid=Z17465&Pwd=564613&IMEI
 
 
 
-### �ο͸�����ӿ�
+### 游客改密码接口
 
-Ӧ�ó��������ƣ�`Password`
+应用程序处理名称：`Password`
 
-* **�������**
+* **请求参数**
 
-    * **PassportId**�����ش���String���ͣ��˺�
-    * **Password**�����ش���String���ͣ�����
+    * **PassportId**：【必传】String类型，账号
+    * **Password**：【必传】String类型，密码
     
     
-* **��Ӧ����**
-    * ��
+* **响应参数**
+    * 空
 
-* **ʾ��**
+* **示例**
 
 
-����
+请求：
 
 ```
 http://pass.scutgame.com/?Handler=Password&PassportId=Z17465&Password=123456&sign=547bc476c3ab068203b76f9362eebd27
 
 ```
 
-��Ӧ��
+响应：
 ```Json
 {
     "StateCode": 0,
@@ -277,32 +277,32 @@ http://pass.scutgame.com/?Handler=Password&PassportId=Z17465&Password=123456&sig
 
 
 
-### ��Ϸ����������Token�ӿ�
+### 游戏服务器较验Token接口
 
-Ӧ�ó��������ƣ�`Validate`
+应用程序处理名称：`Validate`
 
-* **�������**
+* **请求参数**
 
-    * **Token**�����ش���String���ͣ���¼ƾ֤
+    * **Token**：【必传】String类型，登录凭证
     
     
-* **��Ӧ����**
+* **响应参数**
 
-    * **Token**����¼ƾ֤
-    * **UserId**��Int���ͣ��û���Ψһ���
-    * **PassportId**��String���ͣ��˺�
+    * **Token**：登录凭证
+    * **UserId**：Int整型，用户的唯一编号
+    * **PassportId**：String类型，账号
 
-* **ʾ��**
+* **示例**
 
 
-����
+请求：
 
 ```
 http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&sign=370114a38837acd248a3c3eb79d8b4a6
 
 ```
 
-��Ӧ��
+响应：
 ```Json
 {
     "StateCode": 0,
@@ -321,13 +321,13 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 
 
 
-# ��½����������
+# 登陆服务器部署
 
-**���̲�������**��
+**流程步骤如下**：
 
-1. ��IIS���½���վ���ƣ��磺pass.scutgame.com����
-2. ����Ӧ�ó����Ϊ .NET Framework4.0�汾��
-3. �޸�Web.config�����ļ�������Token���浽Redisλ�ü��˺����ݿ�ĵ�ַ���������ã�
+1. 在IIS中新建网站名称（如：pass.scutgame.com）；
+2. 设置应用程序池为 .NET Framework4.0版本；
+3. 修改Web.config配置文件，设置Token缓存到Redis位置及账号数据库的地址，如下配置：
 
     ```xml
     <appSettings>
@@ -348,50 +348,50 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
     </system.webServer>
     ```
     
-    > **������ʾ**��
+    > **配置提示**：
     
-    > - defaultDocument�����������վ��Ĭ�Ϸ�����ַ��
-    > - �ͻ�����ʱֻ��Ҫ���磺http://pass.scutgame.com/?Handler=Login���������ʣ�
-    > - ������Ҫд����ֱַ�����磺http://pass.scutgame.com/Default.ashx?Handler=Login��
+    > - defaultDocument结点是配置网站的默认方法地址，
+    > - 客户访问时只需要（如：http://pass.scutgame.com/?Handler=Login）这样访问，
+    > - 否则需要写完整直址，（如：http://pass.scutgame.com/Default.ashx?Handler=Login）
     
-4. ��IE����http://pass.scutgame.com/?Handler=Login���ԣ�����ʾJson��ʽ���ݱ�ʾ�ɹ��������ܻ��е���������ʾ�����غ��Ҳ��Json���ݣ�
+4. 打开IE输入http://pass.scutgame.com/?Handler=Login测试，有显示Json格式数据表示成功，（可能会有弹出下载提示，下载后打开也是Json数据）
 
 
-# �ͻ��˽���
+# 客户端接入
 
-�ͻ��˵����ӷ�ʽ���ȵ�¼ -- ѡ��(���) -- ��¼��Ϸ��
+客户端的连接方式：先登录 -- 选区(或服) -- 登录游戏服
 
-**���̲�������**��
+**流程步骤如下**：
 
-1. �ͻ��������˺�����󣬽������ύ���˺ŵ�¼��������pass.scutgame.com�����������ͬ��˵���ĸ�ʽ����
-2. �õ���¼�������ṩ����Ȩƾ֤��Token����������ַ����ķ�������dir.scutgame.com��������еķ������б���Ϣ��
-3. ѡ������һ����������������Ҫ��tokenͨ����������ύ����Ϸ��������ͨ��������Ϸ��
+1. 客户端输入账号密码后，将数据提交到账号登录服务器（pass.scutgame.com），请求参数同上说明的格式接入
+2. 拿到登录服务器提供的授权凭证（Token）后，再请求分服中心服务器（dir.scutgame.com）获得所有的服务器列表信息；
+3. 选择其中一个服务器，接着需要将token通过请求参数提交给游戏服，较验通过进入游戏。
 
-**ǩ����ʽ**
+**签名方式**
 
-    Key = "�����ַ���"
+    Key = "任意字符串"
     Sign = MD5(Handler=Validate&Token=3074e807e73c4a899facb455aab1725e + {Key})
     Url = ?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign={Sign}
 
-��: ǩ��Key = "1234567890123456"
+例: 签名Key = "1234567890123456"
 
 Sign = MD5("Handler=Validate&Token=3074e807e73c4a899facb455aab1725e`1234567890123456`")
 
     Sign = daea9c284687826693584e539f09081c
 
-���ƴ�ɵ�url����
+最后拼成的url串：
 ```
 ?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign=daea9c284687826693584e539f09081c
 ```
 
 
-# ��Ϸ����������
+# 游戏服务器接入
 
-�ͻ������˺ŵ�¼�������õ���Token���ӵ���Ϸ����������Ϸ��������Ҫ���ӵ���¼����������Token�Ƿ���Ч��
+客户端在账号登录服务器拿到的Token连接到游戏服务器，游戏服务器需要连接到登录服务器较验Token是否有效。
 
-**���̲�������**��
+**流程步骤如下**：
 
-1. �޸�����Ϸ������LoginAction������ӿڣ�Action1004)�Ľ��鷽�������£�
+1. 修改在游戏服务器LoginAction的子类接口（Action1004)的较验方法，如下：
 
     ```Csharp
     public class Action1004 : LoginAction
@@ -425,7 +425,7 @@ Sign = MD5("Handler=Validate&Token=3074e807e73c4a899facb455aab1725e`123456789012
     }
     ```
 
-2. �޸�GameServer.exe.config���ã����ӵ�¼�������ĵ�ַ�����£�
+2. 修改GameServer.exe.config配置，增加登录服务器的地址，如下：
 
     ```xml
     <appSettings>

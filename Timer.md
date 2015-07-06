@@ -1,4 +1,4 @@
-此章节介绍如何在服务端使用Timer定时器
+﻿此章节介绍如何在服务端使用Timer定时器
 
 提供CacheListener缓存定时、SyncTimer精确定时、TimeListener整点定时和EventNotifier事件异步等类处理定时、间隔或延迟业务。
 

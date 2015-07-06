@@ -1,4 +1,4 @@
-
+﻿
 # 如何下载Scut源码
 
 提供了Github国外和Oschina国内两个站点，下载Scut源码；国内的开发者可以使用Oschina站下载。

@@ -1,51 +1,51 @@
-´ËÕÂ½Ú½éÉÜÈçºÎÊ¹ÓÃ·şÎñ¶ËµÄ¹ØÏµĞÍÊı¾İ¿â
+ï»¿æ­¤ç« èŠ‚ä»‹ç»å¦‚ä½•ä½¿ç”¨æœåŠ¡ç«¯çš„å…³ç³»å‹æ•°æ®åº“
 
-# ¶Ô´«Í³¹ØÏµĞÍÊı¾İ¿âÖ§³Ö
+# å¯¹ä¼ ç»Ÿå…³ç³»å‹æ•°æ®åº“æ”¯æŒ
 
-Scut¿ÉÒÔÖ§³ÖMSSQL£¨Î¢ÈíµÄÊı¾İ¿â£©ºÍMySqlÁ½ÖÖÊı¾İ¿âµÄ²Ù×÷£¬Êı¾İ¿âÇĞ»»Ö»ĞèÒª¸ü¸ÄÅäÖÃ¼´¿ÉÍê³É£¬¿ª·¢Õß²»ĞèÒª¹ıÓÚ¹Ø×¢Êı¾İ¿âµÄÖªÊ¶£¬¶ÔÓÚ´ÓÊÂ¿Í»§¶ËµÄ¿ª·¢ÕßÊÇÒ»¸öºÜ´óµÄ±ãÀû¡£
+Scutå¯ä»¥æ”¯æŒMSSQLï¼ˆå¾®è½¯çš„æ•°æ®åº“ï¼‰å’ŒMySqlä¸¤ç§æ•°æ®åº“çš„æ“ä½œï¼Œæ•°æ®åº“åˆ‡æ¢åªéœ€è¦æ›´æ”¹é…ç½®å³å¯å®Œæˆï¼Œå¼€å‘è€…ä¸éœ€è¦è¿‡äºå…³æ³¨æ•°æ®åº“çš„çŸ¥è¯†ï¼Œå¯¹äºä»äº‹å®¢æˆ·ç«¯çš„å¼€å‘è€…æ˜¯ä¸€ä¸ªå¾ˆå¤§çš„ä¾¿åˆ©ã€‚
 
-## ÓÎÏ·ÖĞÅäÖÃÁ¬½Ó
+## æ¸¸æˆä¸­é…ç½®è¿æ¥
 
-ÔÚGameServer.exe.configÎÄ¼şÖĞÅäÖÃconnectionStrings½Úµã£¬ÈçÏÂÅäÖÃ£º
+åœ¨GameServer.exe.configæ–‡ä»¶ä¸­é…ç½®connectionStringsèŠ‚ç‚¹ï¼Œå¦‚ä¸‹é…ç½®ï¼š
 
 ```Xml
 <connectionStrings>
-    <add name="{Á¬½ÓKey}" providerName="{Ê¹ÓÃµÄÊı¾İ¿âÇı¶¯ÀàĞÍ}[SqlDataProvider|MySqlDataProvider]" connectionString="Data Source={Êı¾İ¿âËùÔÚµÄ·şÎñÆ÷µØÖ·};Database={ÄãµÄÊı¾İ¿âÃû};Uid={µÇÂ¼Êı¾İ¿âµÄÕËºÅ};Pwd={µÇÂ¼Êı¾İ¿âµÄÃÜÂë};" />
+    <add name="{è¿æ¥Key}" providerName="{ä½¿ç”¨çš„æ•°æ®åº“é©±åŠ¨ç±»å‹}[SqlDataProvider|MySqlDataProvider]" connectionString="Data Source={æ•°æ®åº“æ‰€åœ¨çš„æœåŠ¡å™¨åœ°å€};Database={ä½ çš„æ•°æ®åº“å};Uid={ç™»å½•æ•°æ®åº“çš„è´¦å·};Pwd={ç™»å½•æ•°æ®åº“çš„å¯†ç };" />
 </connectionStrings>
 ```
 
-ÅäÖÃ²ÎÊıËµÃ÷£º
+é…ç½®å‚æ•°è¯´æ˜ï¼š
 
-**{Á¬½ÓKey}**£º ÅäÖÃÊı¾İ¿âÁ¬½ÓĞÅÏ¢µÄTag±êÇ©£¬ÔÚÊµÌå¶¨ÒåÊ±EntityTableÅäÖÃÖĞÊ¹ÓÃ
+**{è¿æ¥Key}**ï¼š é…ç½®æ•°æ®åº“è¿æ¥ä¿¡æ¯çš„Tagæ ‡ç­¾ï¼Œåœ¨å®ä½“å®šä¹‰æ—¶EntityTableé…ç½®ä¸­ä½¿ç”¨
 
-**{Ê¹ÓÃµÄÊı¾İ¿âÇı¶¯ÀàĞÍ}**£ºÌá¹©ÅäÖÃÊ¹ÓÃÄÄÖÖÊı¾İ¿â£¬SqlDataProviderÖ¸¶¨Ê¹ÓÃMSSQLÊı¾İ¿â£¬MySqlDataProviderÖ¸¶¨Ê¹ÓÃMySqlÊı¾İ¿â
+**{ä½¿ç”¨çš„æ•°æ®åº“é©±åŠ¨ç±»å‹}**ï¼šæä¾›é…ç½®ä½¿ç”¨å“ªç§æ•°æ®åº“ï¼ŒSqlDataProvideræŒ‡å®šä½¿ç”¨MSSQLæ•°æ®åº“ï¼ŒMySqlDataProvideræŒ‡å®šä½¿ç”¨MySqlæ•°æ®åº“
 
-**{Êı¾İ¿âËùÔÚµÄ·şÎñÆ÷µØÖ·}**£ºÊı¾İ¿âµØÖ·£¬Èç¹ûÊÇ±¾»ú£¬Ê¹ÓÃ`localhost`
+**{æ•°æ®åº“æ‰€åœ¨çš„æœåŠ¡å™¨åœ°å€}**ï¼šæ•°æ®åº“åœ°å€ï¼Œå¦‚æœæ˜¯æœ¬æœºï¼Œä½¿ç”¨`localhost`
 
-**{ÄãµÄÊı¾İ¿âÃû}**: ĞèÒªÁ¬½ÓµÄÊı¾İ¿âÃû
+**{ä½ çš„æ•°æ®åº“å}**: éœ€è¦è¿æ¥çš„æ•°æ®åº“å
 
-**{µÇÂ¼Êı¾İ¿âµÄÕËºÅ}**£ºMSSQLÄ¬ÈÏÕËºÅÊÇsa£¬MySqlÄ¬ÈÏÕËºÅÊÇroot
+**{ç™»å½•æ•°æ®åº“çš„è´¦å·}**ï¼šMSSQLé»˜è®¤è´¦å·æ˜¯saï¼ŒMySqlé»˜è®¤è´¦å·æ˜¯root
 
-**{µÇÂ¼Êı¾İ¿âµÄÃÜÂë}**£º°²×°Êı¾İÊ±µÄÊäÈëµÄÃÜÂë
-
-
+**{ç™»å½•æ•°æ®åº“çš„å¯†ç }**ï¼šå®‰è£…æ•°æ®æ—¶çš„è¾“å…¥çš„å¯†ç 
 
 
-* Ê¹ÓÃMSSQLÊı¾İ¿âÅäÖÃ
+
+
+* ä½¿ç”¨MSSQLæ•°æ®åº“é…ç½®
 ```Xml
 <connectionStrings>
     <add name="ConnKey1" providerName="SqlDataProvider" connectionString="Data Source=localhost;Database=MyDataDb;Uid=sa;Pwd=123456;" />
 </connectionStrings>
 ```
 
-* Ê¹ÓÃMySqlÊı¾İ¿âÅäÖÃ
+* ä½¿ç”¨MySqlæ•°æ®åº“é…ç½®
 ```Xml
 <connectionStrings>
     <add name="ConnKey1" providerName="MySqlDataProvider" connectionString="Data Source=localhost;Database=MyDataDb;Uid=root;Pwd=123456;" />
 </connectionStrings>
 ```
 
-ÊµÌå¶¨ÒåÊ¾ÀıĞèÒªÅäÖÃÈçÏÂ£¨ÅäÖÃÖĞµÄTag£º¡°ConnKey1¡±ĞèÒªÔÚÒÔÏÂÖĞ¶ÔÓ¦£©£º
+å®ä½“å®šä¹‰ç¤ºä¾‹éœ€è¦é…ç½®å¦‚ä¸‹ï¼ˆé…ç½®ä¸­çš„Tagï¼šâ€œConnKey1â€éœ€è¦åœ¨ä»¥ä¸‹ä¸­å¯¹åº”ï¼‰ï¼š
 
 ```Csharp
 [EntityTable(CacheType.Entity, "ConnKey1")]
@@ -54,15 +54,15 @@ public class UserRanking : ShareEntity
 }
 ```
 
-## µ÷ÓÃ²Ù×÷·½·¨
+## è°ƒç”¨æ“ä½œæ–¹æ³•
 
-Ìá¹©ÁËDbConnectionProviderÀà²Ù×÷Êı¾İ¿âµÄ·½·¨£¬Ê¹ÓÃCreateDbProvider·½·¨´´½¨Ò»¸ö²Ù×÷Êı¾İ¿âÁ¬½Ó£»
+æä¾›äº†DbConnectionProviderç±»æ“ä½œæ•°æ®åº“çš„æ–¹æ³•ï¼Œä½¿ç”¨CreateDbProvideræ–¹æ³•åˆ›å»ºä¸€ä¸ªæ“ä½œæ•°æ®åº“è¿æ¥ï¼›
 
 
 ```Csharp
 var dbProvider = DbConnectionProvider.CreateDbProvider("ConnKey1");
 int id;
-//²éÑ¯2015ÄêºóµÈ¼¶µÈÓÚ10¼¶µÄËùÓĞ¼ÇÂ¼, ÒÔÊ±¼ä½µĞò
+//æŸ¥è¯¢2015å¹´åç­‰çº§ç­‰äº10çº§çš„æ‰€æœ‰è®°å½•, ä»¥æ—¶é—´é™åº
 var command = dbProvider.CreateCommandStruct("MyTable", CommandMode.Inquiry);
 command.Columns = "Id, Name, Lv, createTime";
 command.Filter = dbProvider.CreateCommandFilter();
@@ -79,7 +79,7 @@ using (var dr = dbProvider.ExecuteReader(CommandType.Text, command.Sql, command.
     }
 }
 
-//¸üĞÂÊı¾İ,´æÔÚÔò¸üĞÂ£¬·ñÔò²åÈë
+//æ›´æ–°æ•°æ®,å­˜åœ¨åˆ™æ›´æ–°ï¼Œå¦åˆ™æ’å…¥
 id = 10;
 command = dbProvider.CreateCommandStruct("MyTable", CommandMode.ModifyInsert);
 command.AddParameter("Name", "Scut");
@@ -88,12 +88,12 @@ command.AddParameter("createTime", DateTime.Now);
 command.Filter.Condition = dbProvider.FormatFilterParam("Id");
 command.Filter.AddParam("Id", id);
 command.Parser();
-//·ÅÈëRedisÏûÏ¢¶ÓÁĞÖĞÒì²½Ğ´Èë£¨Ä¬ÈÏ¿ªÆô2¸ö¶ÓÁĞ£©£¬1±íÊ¾·ÖÅäµ½ÄÄ¸ö¶ÓÁĞ´¦Àí£¨1¶Ô2È¡Ä££©£¬
+//æ”¾å…¥Redisæ¶ˆæ¯é˜Ÿåˆ—ä¸­å¼‚æ­¥å†™å…¥ï¼ˆé»˜è®¤å¼€å¯2ä¸ªé˜Ÿåˆ—ï¼‰ï¼Œ1è¡¨ç¤ºåˆ†é…åˆ°å“ªä¸ªé˜Ÿåˆ—å¤„ç†ï¼ˆ1å¯¹2å–æ¨¡ï¼‰ï¼Œ
 dbProvider.ExecuteNonQuery(1, CommandType.Text, command.Sql, command.Parameters);
-//¼°Ê±Ğ´Èë
+//åŠæ—¶å†™å…¥
 dbProvider.ExecuteQuery(CommandType.Text, command.Sql, command.Parameters);
 
-//É¾³ı
+//åˆ é™¤
 command = dbProvider.CreateCommandStruct("MyTable", CommandMode.Delete);
 command.Filter.Condition = dbProvider.FormatFilterParam("Id");
 command.Filter.AddParam("Id", id);

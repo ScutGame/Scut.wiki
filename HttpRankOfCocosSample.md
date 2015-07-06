@@ -1,66 +1,66 @@
-´ËÕÂ½Ú½éÉÜÈçºÎ²¿ÊğÅÅĞĞ°ñÊ¾Àı
+ï»¿æ­¤ç« èŠ‚ä»‹ç»å¦‚ä½•éƒ¨ç½²æ’è¡Œæ¦œç¤ºä¾‹
 
-# 1. Ê¾ÀıÕªÒª
+# 1. ç¤ºä¾‹æ‘˜è¦
 
-ÅÅĞĞ°ñÔÚÓÎÏ·ÖĞÊÇ²»¿ÉÈ±ÉÙµÄ¹¦ÄÜ£¬Ê¾ÀıÖĞ·şÎñÆ÷Ê¹ÓÃ¶ÌÁ¬½ÓµÄ·½Ê½£¨http£©Ìá¹©·şÎñ£¬¿Í»§¶ËÊ¹ÓÃCocos2dÓÎÏ·ÒıÇæ¡£
-
-
-# 2. Ê¾Àı²¿Êğ
-
-ĞèÒªÏÈ´Ó[Github](https://github.com/ScutGame/Scut-samples)»ò[Oschina](https://git.oschina.net/scutgame/Scut-samples)ÖĞÏÂÔØÊ¾ÀıÔ´Âë£»
-
-**Ê¾ÀıÂ·¾¶**£¨Èç£ºÏÂÔØµ½±¾µØµçÄÔµÄDÅÌ£©£º
-
-* ¿Í»§¶Ë£ºD:\Scut-samples\GameRanking\Client\release\
-
-* ·şÎñ¶Ë£ºD:\Scut-samples\GameRanking\Server\release\
-
-* ·şÎñ¶ËSrc£ºD:\Scut-samples\GameRanking\Server\src\GameRanking.Web\
+æ’è¡Œæ¦œåœ¨æ¸¸æˆä¸­æ˜¯ä¸å¯ç¼ºå°‘çš„åŠŸèƒ½ï¼Œç¤ºä¾‹ä¸­æœåŠ¡å™¨ä½¿ç”¨çŸ­è¿æ¥çš„æ–¹å¼ï¼ˆhttpï¼‰æä¾›æœåŠ¡ï¼Œå®¢æˆ·ç«¯ä½¿ç”¨Cocos2dæ¸¸æˆå¼•æ“ã€‚
 
 
-## 2.1 »·¾³ÒªÇó
+# 2. ç¤ºä¾‹éƒ¨ç½²
 
-* **Redis Server**£ºÏÂÔØ[2.6.12](http://scutgame.com/download/Redis-win2.6.12.zip)ÒÔÉÏ°æ±¾
+éœ€è¦å…ˆä»[Github](https://github.com/ScutGame/Scut-samples)æˆ–[Oschina](https://git.oschina.net/scutgame/Scut-samples)ä¸­ä¸‹è½½ç¤ºä¾‹æºç ï¼›
 
-* **DBÊı¾İ¿â**£º MSSQL2008»òMySQL5.0ÒÔÉÏ°æ±¾
+**ç¤ºä¾‹è·¯å¾„**ï¼ˆå¦‚ï¼šä¸‹è½½åˆ°æœ¬åœ°ç”µè„‘çš„Dç›˜ï¼‰ï¼š
 
-* **.Net Framework**£º 4.5.1ÒÔÉÏ°æ±¾
+* å®¢æˆ·ç«¯ï¼šD:\Scut-samples\GameRanking\Client\release\
 
-* **PythonÔËĞĞ»·¾³**£º Python 2.6°æ±¾[¿ÉÑ¡]£¨python½Å±¾¿ª·¢ÕßÊ¹ÓÃ£©
+* æœåŠ¡ç«¯ï¼šD:\Scut-samples\GameRanking\Server\release\
+
+* æœåŠ¡ç«¯Srcï¼šD:\Scut-samples\GameRanking\Server\src\GameRanking.Web\
 
 
-## 2.2 ²¿ÊğÁ÷³Ì
+## 2.1 ç¯å¢ƒè¦æ±‚
 
-1. **´î½¨Êı¾İ¿â**
- * ´ò¿ªÄ¿Â¼£¨D:\Scut-samples\GameRanking\Server\db£©£¬¸ù¾İÊ¹ÓÃµÄÊı¾İ¿âÊÇMSSQL»òMySQLÑ¡ÔñÖ´ĞĞÄ¿Â¼£¨mssql»òmysql£©ÏÂµÄsql½Å±¾£»
- * ÔÚWindowÆ½Ì¨£¬Ê¹ÓÃMSSQLÊı¾İ¿âÔòÖ±½ÓÔËĞĞ`run.bat`£¬ĞèÒªÏÈ±à¼­run.batÎÄ¼şµÄsaÃÜÂëÊÇ·ñÕıÈ·£»
+* **Redis Server**ï¼šä¸‹è½½[2.6.12](http://scutgame.com/download/Redis-win2.6.12.zip)ä»¥ä¸Šç‰ˆæœ¬
+
+* **DBæ•°æ®åº“**ï¼š MSSQL2008æˆ–MySQL5.0ä»¥ä¸Šç‰ˆæœ¬
+
+* **.Net Framework**ï¼š 4.5.1ä»¥ä¸Šç‰ˆæœ¬
+
+* **Pythonè¿è¡Œç¯å¢ƒ**ï¼š Python 2.6ç‰ˆæœ¬[å¯é€‰]ï¼ˆpythonè„šæœ¬å¼€å‘è€…ä½¿ç”¨ï¼‰
+
+
+## 2.2 éƒ¨ç½²æµç¨‹
+
+1. **æ­å»ºæ•°æ®åº“**
+ * æ‰“å¼€ç›®å½•ï¼ˆD:\Scut-samples\GameRanking\Server\dbï¼‰ï¼Œæ ¹æ®ä½¿ç”¨çš„æ•°æ®åº“æ˜¯MSSQLæˆ–MySQLé€‰æ‹©æ‰§è¡Œç›®å½•ï¼ˆmssqlæˆ–mysqlï¼‰ä¸‹çš„sqlè„šæœ¬ï¼›
+ * åœ¨Windowå¹³å°ï¼Œä½¿ç”¨MSSQLæ•°æ®åº“åˆ™ç›´æ¥è¿è¡Œ`run.bat`ï¼Œéœ€è¦å…ˆç¼–è¾‘run.batæ–‡ä»¶çš„saå¯†ç æ˜¯å¦æ­£ç¡®ï¼›
  ```
 	set dbServer=.
 	set dbAcount=sa
 	set dbPass=123
  ```
- * ÔÚWindowÆ½Ì¨£¬Ê¹ÓÃMySQÊı¾İ¿âÔòĞèÒªÊÖ¶¯Ö´ĞĞ`mysql\create_db.sql`ÎÄ¼ş£¬¿ÉÒÔÊ¹ÓÃNavicat for MySQL¿Í»§¶Ë¹¤¾ßÖ´ĞĞ£»
- * ÔÚLinux»òMacÆ½Ì¨£¬¿ÉÒÔ´ò¿ªÃüÁî´°¿ÚÖ´ĞĞ£¬ÕâÀïµÄmysqlµÄrootÓÃ»§ÃÜÂëÊÇ123£»
+ * åœ¨Windowå¹³å°ï¼Œä½¿ç”¨MySQæ•°æ®åº“åˆ™éœ€è¦æ‰‹åŠ¨æ‰§è¡Œ`mysql\create_db.sql`æ–‡ä»¶ï¼Œå¯ä»¥ä½¿ç”¨Navicat for MySQLå®¢æˆ·ç«¯å·¥å…·æ‰§è¡Œï¼›
+ * åœ¨Linuxæˆ–Macå¹³å°ï¼Œå¯ä»¥æ‰“å¼€å‘½ä»¤çª—å£æ‰§è¡Œï¼Œè¿™é‡Œçš„mysqlçš„rootç”¨æˆ·å¯†ç æ˜¯123ï¼›
  ```
 	mysql -uroot -p123 <create_db.sql;
  ```
- * ¼ì²éÊı¾İ¿â`PHData`ÊÇ·ñ´´½¨³É¹¦£»
+ * æ£€æŸ¥æ•°æ®åº“`PHData`æ˜¯å¦åˆ›å»ºæˆåŠŸï¼›
 
-2. **²¿ÊğRedis Server**
- * ´ò¿ªÏÂÔØRedisServer2.6.12.zipÄ¿Â¼£¬½âÑ¹ºó£¬¸ù¾İÏµÍ³32Î»»ò63Î»ÔËĞĞÏàÓ¦µÄx86\run.bat»òx64\run.batÎÄ¼ş£¬Æô¶¯Redis Server£¬Æô¶¯ºó²»Òª¹Ø±ÕËü¡£
+2. **éƒ¨ç½²Redis Server**
+ * æ‰“å¼€ä¸‹è½½RedisServer2.6.12.zipç›®å½•ï¼Œè§£å‹åï¼Œæ ¹æ®ç³»ç»Ÿ32ä½æˆ–63ä½è¿è¡Œç›¸åº”çš„x86\run.batæˆ–x64\run.batæ–‡ä»¶ï¼Œå¯åŠ¨Redis Serverï¼Œå¯åŠ¨åä¸è¦å…³é—­å®ƒã€‚
 
-3. **ÓÎÏ··şÎñÆ÷ÅäÖÃ**
- * ´ò¿ª·şÎñÆ÷µÄÅäÖÃÎÄ¼ş£¨D:\Scut-samples\GameRanking\Server\release\GameServer.exe.config£©£¬¸ù¾İĞèÒªĞŞ¸ÄHttp·şÎñµÄµØÖ·ºÍ¶Ë¿Ú,ÕâÀïÊ¹ÓÃµÄÊÇÓòÃû×öÎªµØÖ·¿ÉÒÔÓëÆäËü³ÌĞò¹²ÓÃ80¶Ë¿Ú£¬ĞèÒªÔö¼Ó`ÓòÃû×ªÏòHostÅäÖÃ`£»
+3. **æ¸¸æˆæœåŠ¡å™¨é…ç½®**
+ * æ‰“å¼€æœåŠ¡å™¨çš„é…ç½®æ–‡ä»¶ï¼ˆD:\Scut-samples\GameRanking\Server\release\GameServer.exe.configï¼‰ï¼Œæ ¹æ®éœ€è¦ä¿®æ”¹HttpæœåŠ¡çš„åœ°å€å’Œç«¯å£,è¿™é‡Œä½¿ç”¨çš„æ˜¯åŸŸååšä¸ºåœ°å€å¯ä»¥ä¸å…¶å®ƒç¨‹åºå…±ç”¨80ç«¯å£ï¼Œéœ€è¦å¢åŠ `åŸŸåè½¬å‘Hosté…ç½®`ï¼›
  ```xml
   <appSettings>
-    <!--»ù±¾ÅäÖÃ
-        Port:¼àÌı¶Ë¿Ú
-        Code:²úÆ·´úÂë
-        ServerId:²úÆ·ÓÎ·ş´úÂë
-        Redis.Host:RedisÖ÷»úµØÖ·
-        Redis.Port:RedisÖ÷»ú¶Ë¿Ú
-        Redis.Password:ÃÜÂë
-        Redis.Db:Êı¾İ¿âÎ»ÖÃ
+    <!--åŸºæœ¬é…ç½®
+        Port:ç›‘å¬ç«¯å£
+        Code:äº§å“ä»£ç 
+        ServerId:äº§å“æ¸¸æœä»£ç 
+        Redis.Host:Redisä¸»æœºåœ°å€
+        Redis.Port:Redisä¸»æœºç«¯å£
+        Redis.Password:å¯†ç 
+        Redis.Db:æ•°æ®åº“ä½ç½®
     -->
     <add key="Product.Code" value="0" />
     <add key="Product.ServerId" value="0" />
@@ -74,32 +74,32 @@
 
     <add key="Game.Http.Host" value="http://ph.scutgame.com" />
     <add key="Game.Http.Port" value="80" />
-    <!--Ê¹ÓÃIpºÍ¶Ë¿Ú
+    <!--ä½¿ç”¨Ipå’Œç«¯å£
     <add key="Game.Http.Host" value="127.0.0.1" />
     <add key="Game.Http.Port" value="2015" />
     -->
   </appSettings>
  ```
-4. **Æô¶¯GameServer·şÎñÆ÷**
- * ´ò¿ªD:\Scut-samples\GameRanking\Server\release\GameServer.exeÎÄ¼ş£¬Æô¶¯·şÎñÆ÷£»
- * Èç¹ûÓĞfail£¬Çë²é¿´µ±Ç°LogÄ¿Â¼ÏÂµÄÒì³£ÎÄ¼şÈÕÖ¾£¬¸ù¾İÒì³£ĞÅÏ¢µ½wikiµÄFAQ²éÕÒ½â¾ö·½·¨£»
+4. **å¯åŠ¨GameServeræœåŠ¡å™¨**
+ * æ‰“å¼€D:\Scut-samples\GameRanking\Server\release\GameServer.exeæ–‡ä»¶ï¼Œå¯åŠ¨æœåŠ¡å™¨ï¼›
+ * å¦‚æœæœ‰failï¼Œè¯·æŸ¥çœ‹å½“å‰Logç›®å½•ä¸‹çš„å¼‚å¸¸æ–‡ä»¶æ—¥å¿—ï¼Œæ ¹æ®å¼‚å¸¸ä¿¡æ¯åˆ°wikiçš„FAQæŸ¥æ‰¾è§£å†³æ–¹æ³•ï¼›
 
-5. **Æô¶¯¿Í»§¶Ë**
- * ´ò¿ª¡°D:\Scut-samples\GameRanking\Client\release\MainApp.exe¡±ÎÄ¼ş£¬Æô¶¯¿Í»§¶Ë£»
- * Èç¹û·şÎñÉÌÓĞÊ¹ÓÃipºÍ¶Ë¿ÚÅäÖÃ£¬ĞèÒªĞŞ¸Ä¿Í»§¶ËÁ¬½Ó·şÎñÆ÷µÄµØÖ·£¬´ò¿ªlua\testScene.luaÎÄ¼ş£»
+5. **å¯åŠ¨å®¢æˆ·ç«¯**
+ * æ‰“å¼€â€œD:\Scut-samples\GameRanking\Client\release\MainApp.exeâ€æ–‡ä»¶ï¼Œå¯åŠ¨å®¢æˆ·ç«¯ï¼›
+ * å¦‚æœæœåŠ¡å•†æœ‰ä½¿ç”¨ipå’Œç«¯å£é…ç½®ï¼Œéœ€è¦ä¿®æ”¹å®¢æˆ·ç«¯è¿æ¥æœåŠ¡å™¨çš„åœ°å€ï¼Œæ‰“å¼€lua\testScene.luaæ–‡ä»¶ï¼›
  ```lua
   ScutDataLogic.CNetWriter:setUrl("http://ph.scutgame.com/service.aspx")
  ```
- * ²âÊÔ£¬ÏÈÌá½»³É¼¨£¬ ÔÙ²é¿´ÅÅĞĞ£»
+ * æµ‹è¯•ï¼Œå…ˆæäº¤æˆç»©ï¼Œ å†æŸ¥çœ‹æ’è¡Œï¼›
 
 
 
-> **ÓòÃû×ªÏòHostÅäÖÃ**:
+> **åŸŸåè½¬å‘Hosté…ç½®**:
 
-- ´ò¿ª¡°C:\Windows\System32\drivers\etc\HOSTS¡±ÎÄ¼ş£¬ÔÚÎÄ¼ş½áÎ²Ôö¼ÓÒ»ĞĞ `127.0.0.1 ph.scutgame.com`;
-- ²âÊÔph.scutgame.comÓòÃû£¬´ò¿ªcmdÃüÁî´°¿Ú£¬ÊäÈë:`ping ph.scutgame.com`,²é¿´ÊÇ·ñÊÇ½âÎöµ½ÁË±¾»úµÄIPµØÖ·£»
+- æ‰“å¼€â€œC:\Windows\System32\drivers\etc\HOSTSâ€æ–‡ä»¶ï¼Œåœ¨æ–‡ä»¶ç»“å°¾å¢åŠ ä¸€è¡Œ `127.0.0.1 ph.scutgame.com`;
+- æµ‹è¯•ph.scutgame.comåŸŸåï¼Œæ‰“å¼€cmdå‘½ä»¤çª—å£ï¼Œè¾“å…¥:`ping ph.scutgame.com`,æŸ¥çœ‹æ˜¯å¦æ˜¯è§£æåˆ°äº†æœ¬æœºçš„IPåœ°å€ï¼›
 
 
-# 3. Ê¾Àı¿ª·¢ËµÃ÷
+# 3. ç¤ºä¾‹å¼€å‘è¯´æ˜
 
-[ºóĞø]
+[åç»­]

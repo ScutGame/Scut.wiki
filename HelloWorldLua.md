@@ -1,4 +1,4 @@
-此章节介绍HelloWorld示例--C#脚本
+﻿此章节介绍HelloWorld示例--C#脚本
 
 
 通过Helloworld程序简单介绍下Scut服务端开发的流程，客户端的这里就不介绍了可以查看客户端的Lua源码。

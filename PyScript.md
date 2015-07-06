@@ -1,4 +1,4 @@
-此章节介绍如何在服务端使用Python脚本
+﻿此章节介绍如何在服务端使用Python脚本
 
 在[如何搭建服务端项目工程](ProjectDescription)章节介绍中，可以了解到Script目录下包括Model、CsScript、PyScript和LuaScript子级目录；其中Model目录是存Entity实体类，只能由C#脚本编写；其它目录分别对应相应的开发脚本；接下来我们来看看如何使用Python脚本开发。
 

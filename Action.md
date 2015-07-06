@@ -1,4 +1,4 @@
-
+﻿
 此章节介绍如何定义服务端的Action行为操作
 
 Action层是接收客户端消息分发处理单元，每个Action处理单元处理指定的业务逻辑行为，以ActionId分发到指定的Action处理单元；每个Action处理单元都是GameStruct类的子类。

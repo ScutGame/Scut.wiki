@@ -1,4 +1,4 @@
-此章节介绍Chat聊天室示例--WebSocket & Cocos2d-JS
+﻿此章节介绍Chat聊天室示例--WebSocket & Cocos2d-JS
 
 Chat是介绍如何使用WebSocket通讯协议作为服务端运行的示例，使用Cocos2d-JS作为客户端；可以从Github或OsChina上下载最新Sample。
 
