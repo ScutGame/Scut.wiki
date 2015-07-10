@@ -1,4 +1,4 @@
-﻿![scut logo](https://github.com/ScutGame/Scut/wiki/Images/logo.jpg)
+![scut logo](https://github.com/ScutGame/Scut/wiki/Images/logo.jpg)
 
 Welcome to the Scut wiki!
 
@@ -81,6 +81,7 @@ Welcome to the Scut wiki!
     * [Python脚本示例](HelloWorldPy)
     * [Lua脚本示例](HelloWorldLua)
 
+* [如何发布程序](Publish)
 
 ### 2. 进阶主题
 
