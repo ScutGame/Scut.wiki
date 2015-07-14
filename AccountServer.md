@@ -1,4 +1,4 @@
-﻿此章节介绍如何使用账号登陆服务器
+此章节介绍如何使用账号登陆服务器
 
 
 # 账号登陆服务器
@@ -396,11 +396,27 @@ Sign = MD5("Handler=Validate&Token=3074e807e73c4a899facb455aab1725e`123456789012
     ```Csharp
     public class Action1004 : LoginAction
     {
+        /// <summary>
+        /// 授权凭证
+        /// </summary>
+        private string _token;
+
+        /// <summary>
+        /// 末填写则默认为1.0版本
+        /// </summary>
+        private string _clientAppVersion;
+
+        public Action1004(ActionGetter actionGetter)
+            : base((short)1004, actionGetter)
+        {
+
+        }
+
         public override bool GetUrlElement()
         {
             if (httpGet.GetString("Token", ref _token)
                     && httpGet.GetEnum("MobileType", ref MobileType)
-                    && httpGet.GetString("IMEI", ref _imei)
+                    && httpGet.GetString("IMEI", ref DeviceID)
                     && httpGet.GetString("RetailID", ref RetailID))
             {
                 httpGet.GetWord("ScreenX", ref ScreenX);
@@ -414,7 +430,7 @@ Sign = MD5("Handler=Validate&Token=3074e807e73c4a899facb455aab1725e`123456789012
     
         protected override ILogin CreateLogin()
         {
-            return new AccountServerLogin(GameEnvironment.Setting.AccountServerUrl, _token, _imei);
+            return new AccountServerLogin(GameEnvironment.Setting.AccountServerUrl, _token, DeviceID);
         }
     
         protected override void DoLoginFail(ILogin login)
