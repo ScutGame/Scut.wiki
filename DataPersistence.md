@@ -39,3 +39,37 @@ Scut的存储分为：服务器的缓存，Redis缓存数据库，DB数据库（
 > - Redis数据库中带'__'开头的是Key是Redis消息队列，带'$'开头的是实体存储数据；
 > - '__'开头并且有Error结束的Key，表示处理异常的队列，这个队列需要手机处理，判断是否可以直接删除掉；
 > - 消息队列产生的异常会记录在Log目录的Exception子目录下，监控消息则在Warn目录；
+
+
+## Redis缓存数据转移
+
+由于随着时间的推移，有些玩家流失，那么这部分的数据会占用Redis的内存，造成Redis占用很大的内存； Scut将这部分流失的玩家数据定义为冷数据，可以将它从Redis中转移到数据库中存储（Temp_EntityHistory表），当这部分玩家又有上来时，会自动从数据库中加载到Redis中，转变化热数据。
+
+1. 接下来看看如何转移Redis数据：
+
+    我们需要制作一个工具，创建一个新的Console项目，调用Scut类库dll，工具的配置文件与游戏项目的配置相同，根据自己的业务编写相应的脚本。
+
+    调用`CacheFactory`类的`RemoveToDatabase`方法，代码如下：
+
+    ```Cssharp
+    static void Main()
+    {
+        var userId = "278903";
+        var keys = PersonalCacheStruct.TakeOrLoad<UserHero>(userId).Select(t => t.GetKeyCode()).ToList();
+        CacheFactory.RemoveToDatabase(new[]{
+            new KeyValuePair<Type, IList<string>>(typeof(UserRole), new[] { userId }),
+            new KeyValuePair<Type, IList<string>>(typeof(UserHero), keys),     
+        });
+    }
+    ```
+    示例中将玩家为278903的角色UserRole实体数据与英雄UserHero实体数据转移到数据库的`Temp_EntityHistory`表中，因为UserHero使用了UserId+HeroId作为复合主键，一个角色下会有多个Hero的实例，要转移时必须将因角色下的所有Hero一起转移， 不能单独转移一个Hero实例。
+
+    以上示例是针对指定的玩家，也可以从数据库查出一定时间未登录的玩家ID，再遍历处理。
+
+2. Redsi数据转移后需要开启冷数据加载开关
+
+    在默认情况下，考虑加载性能是不会从冷数据表加载数据的， 需要手动开启，在项目配置中增加一段配置，如下：
+
+    ```Xml
+    <add key="Cache.IsStorageToDb" value="true" />
+    ```
