@@ -1,4 +1,4 @@
-﻿此章节介绍如何使用服务端的Cache缓存
+此章节介绍如何使用服务端的Cache缓存
 
 ## 目的与用途
 
@@ -346,6 +346,20 @@ static void Main()
 }
 ```
 
+ * **从数据库恢复数据到Redis**
+
+```Csharp
+static void Main()
+{
+    int userId = 123;
+    var cache = new ShareCacheStruct<UserRanking>();
+    var filter = new DbDataFilter();
+    filter.Condition = "Userid = @UserId";
+    filter.Parameters.Add("UserId", userId);
+    cache.TryRecoverFromDb(filter, userId.ToString());
+}
+```
+
 
 #### PersonalCacheStruct缓存访问类
 
@@ -588,5 +602,20 @@ static void Main()
     string userId = "1380001";
     int key = 1001;
     Data1 t1 = PersonalCacheStruct.GetOrAdd(userId, new Lazy<Data1>(() => new Data1()), key);
+}
+```
+
+
+ * **从数据库恢复数据到Redis**
+
+```Csharp
+static void Main()
+{
+    int userId = 123;
+    var cache = new PersonalCacheStruct<UserFriend>();
+    var filter = new DbDataFilter();
+    filter.Condition = "Userid = @UserId";
+    filter.Parameters.Add("UserId", userId);
+    cache.TryRecoverFromDb(filter, userId.ToString());
 }
 ```
