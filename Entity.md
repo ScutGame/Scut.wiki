@@ -184,6 +184,7 @@ public class MyEntityExtend : MyEntity
 结构包括：私有(BaseEntity)、共享(ShareEntity)、日志(LogEntity)类型；其中共享以分为只读和读写类型；共享只读类型主要是定义策划的数值配置。
 
 
+
 ### 私有(BaseEntity)
 
 此实体子类是定义属于玩家私有类型的数据，需要配置EntityTable的CacheType属性为Dictionary，与PersonalCacheStruct缓存一起使用，成员中必须包含以UserId为名称的主键字段；
