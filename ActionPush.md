@@ -1,4 +1,4 @@
-﻿此章节介绍服务端如何主动推送消息
+此章节介绍服务端如何主动推送消息
 
 # 消息推送概述
 
@@ -76,11 +76,29 @@ static void Main()
 
 ```Csharp
 
+    [ProtoContract]
+    public class ResponsePack
+    {
+        [ProtoMember(1)]
+        public int MsgId { get; set; }
+
+        [ProtoMember(2)]
+        public int ActionId { get; set; }
+
+        [ProtoMember(3)]
+        public int ErrorCode { get; set; }
+        [ProtoMember(4)]
+        public string ErrorInfo { get; set; }
+
+        [ProtoMember(5)]
+        public string St { get; set; }
+    }
+
 static void Main()
 {
      GameSession session = null;
      MyObject obj = new MyObject();
-     byte[] head = ProtoBufUtils.Serialize(new ResponsePackHead() { ActionId = 1005 });
+     byte[] head = ProtoBufUtils.Serialize(new ResponsePack() { ActionId = 1005 });
      byte[] body = ProtoBufUtils.Serialize(obj);
 
      byte[] headBytes = BitConverter.GetBytes(head.Length);
