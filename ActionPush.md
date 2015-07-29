@@ -80,6 +80,17 @@ static void Main()
     GameSession session = null;
     MessageStructure ms = new MessageStructure();
     ms.PushIntoStack("This is sent to the client data.");
+    //多条记录
+    int count = 10;
+    ms.PushIntoStack(count);
+    for (int i = 0; i < count; i++)
+    {
+        ms.RecordStart(); //子结构Record开始标记（同协议工具的Record结构）
+        ms.PushIntoStack((int)i);
+        ms.PushIntoStack("Name");
+        ms.PushIntoStack(100); //分数
+        ms.RecordEnd(); //子结构Record结束标记
+    }
     ms.WriteBuffer( new MessageHead(1001));
     byte[] buffer = ms.PopBuffer();
     session.SendAsync(OpCode.Text, buffer, 0, buffer.Length, asyncResult =>
