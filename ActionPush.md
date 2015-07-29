@@ -85,11 +85,11 @@ static void Main()
     ms.PushIntoStack(count);
     for (int i = 0; i < count; i++)
     {
-        ms.RecordStart(); //子结构Record开始标记（同协议工具的Record结构）
-        ms.PushIntoStack((int)i);
-        ms.PushIntoStack("Name");
-        ms.PushIntoStack(100); //分数
-        ms.RecordEnd(); //子结构Record结束标记
+        var dsItem = new MessageStructure(); //子结构Record（同协议工具的Record结构）
+        dsItem.PushIntoStack((int)i);
+        dsItem.PushIntoStack("Name");
+        dsItem.PushIntoStack(100); //分数
+        ms.PushIntoStack(dsItem); //追加子结构
     }
     ms.WriteBuffer( new MessageHead(1001));
     byte[] buffer = ms.PopBuffer();
