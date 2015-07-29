@@ -53,7 +53,7 @@ static void Main()
 
 **示例3**：
 
-采用Scut的二进制流推送给客户端，会自动创建数据包的头部信息。
+采用Scut的二进制流推送给客户端， 它会创建`长度+内容`的头部包信息。
 
 ```Csharp
 
@@ -61,7 +61,7 @@ static void Main()
 {
     GameSession session = null;
     MessageStructure ms = new MessageStructure();
-    ms.PushIntoStack("This is sent to the client data.");
+    ms.WriteByte("This is sent to the client data.");
     byte[] buffer = ms.PopBuffer();
     session.SendAsync(OpCode.Text, buffer, 0, buffer.Length, asyncResult =>
     {
@@ -70,6 +70,27 @@ static void Main()
     });
 }
 ```
+
+如果需要发送带有ActionId=1001结构的头部包信息，如下：
+
+```Csharp
+
+static void Main()
+{
+    GameSession session = null;
+    MessageStructure ms = new MessageStructure();
+    ms.PushIntoStack("This is sent to the client data.");
+    ms.WriteBuffer( new MessageHead(1001));
+    byte[] buffer = ms.PopBuffer();
+    session.SendAsync(OpCode.Text, buffer, 0, buffer.Length, asyncResult =>
+    {
+        Console.WriteLine("The results of data send:{0}", asyncResult.Result == ResultCode.Success ? "ok" : "fail");
+
+    });
+}
+```
+
+
 **示例4**：
 
 将一个自定义的包结构推送给客户端，需要用ProtoBufUtils 进行序列化和反序列化 , 在客户端用相应的 Action 来处理接收。
