@@ -181,7 +181,7 @@ public class MyEntityExtend : MyEntity
 
 ## 实体的结构
 
-结构包括：私有(BaseEntity)、共享(ShareEntity)、日志(LogEntity)类型；其中共享以分为只读和读写类型；共享只读类型主要是定义策划的数值配置。
+结构包括：私有(BaseEntity)、共享(ShareEntity)、排名(RankEntity)、日志(LogEntity)类型；其中共享以分为只读和读写类型；共享只读类型主要是定义策划的数值配置。
 
 
 
@@ -238,6 +238,75 @@ public class EntityInfo : ShareEntity
 }
 ```
 
+### 排名(RankEntity)
+
+此实体子类是针对有序类型的数据，需要配置EntityTable的CacheType属性为Rank，与RankCacheStruct缓存一起使用；
+
+**示例**： 聊天功能，聊天数据以`MsgType`分类在Redis中存储
+
+```Csharp
+
+    public enum MsgType
+    {
+        /// <summary>
+        /// 1：世界
+        /// </summary>
+        Word=1,
+        /// <summary>
+        /// 2：联盟
+        /// </summary>
+        Union,
+        /// <summary>
+        /// 3：私聊
+        /// </summary>
+        Whisper,
+        /// <summary>
+        /// 4：其它
+        /// </summary>
+        Other
+    }
+
+[ProtoContract]
+[EntityTable(CacheType.Rank, "", StorageType = StorageType.ReadWriteRedis)]
+public class ChatInfo : RankEntity
+{
+    public override string Key
+    {
+        get { return MsgType.ToString(); }
+    }
+
+    [ProtoMember(1)]
+    public MsgType MsgType { get; set; }
+
+    [ProtoMember(2)]
+    public string Message { get; set; }
+
+    [ProtoMember(3)]
+    public DateTime SendTime { get; set; }
+}
+```
+
+使用`RankCacheStruct`操作`RankEntity`实体，如：
+
+```Csharp
+var cache = new RankCacheStruct<ChatInfo>();
+var chatInfo = new ChatInfo()
+{
+    MsgType = MsgType.Word,
+    Message = "Hello",
+    Score = DateTime.Now.Ticks
+};
+cache.AddRank(chatData.Key, chatInfo);//根据Score字段插入排序
+
+//取前50条记录
+List<ChatInfo> items;
+if (cache.TryTakeRank(msgType, 50, out items))
+{
+    
+}
+
+```
+还有`ExchangeRank`方法将名次1与2的两个对象对调。
 
 ### 日志(LogEntity)
 
