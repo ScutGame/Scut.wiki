@@ -1,1 +1,1 @@
-Copyright 2013 Scut, Inc.abcdefg
+Copyright 2013 Scut, Inc.
