@@ -101,7 +101,7 @@ Welcome to the Scut wiki!
 
 * [如何定制客户端与服务端的通讯协议](CustomAction)
 
-* [服务端的Sesssion会话机制](Sesssion)
+* [服务端的Session会话机制](Session)
 
 * [服务端如何主动推送消息](ActionPush)
 
