@@ -1,4 +1,4 @@
-﻿此章节介绍服务端的Sesssion会话机制
+此章节介绍服务端的Sesssion会话机制
 
 # Session概述
 
@@ -40,4 +40,27 @@ List<GameSession> sessionList = GameSession.GetOnlineAll(delayTime);
 int userId = 1380001;
 GameSession session = GameSession.Get(userId);
 
+```
+
+## 如何在玩家断线后处理些业务呢?
+
+在MainClass类中可以重载`OnHeartbeatTimeout`和`OnDisconnected`两个方法，需要两个方法配合使用。
+
+*OnHeartbeatTimeout*: 判断客户端发起的心跳包(30s发一次)是否有中断发送，需要设置GameSession.HeartbeatTimeout属性，当超过HeartbeatTimeout值还未收到客户端的心跳包，说明玩家已经下线，此方法就会被调用。
+
+*OnDisconnected*: 当客户端发起close指令时，服务端收到后会触发调用此方法，可以及时处理玩家断线，但不包括未发close指令的。
+
+```Csharp
+public class MainClass
+{
+    protected override void OnHeartbeatTimeout(GameSession session)
+    {
+        //这里处理未收到close指令的断线业务
+    }
+
+    protected override void OnDisconnected(GameSession session)
+    {
+        //这里处理收到close指令的断线业务
+    }
+}
 ```
