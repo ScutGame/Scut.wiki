@@ -367,22 +367,18 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 2. 拿到登录服务器提供的授权凭证（Token）后，再请求分服中心服务器（dir.scutgame.com）获得所有的服务器列表信息；
 3. 选择其中一个服务器，接着需要将token通过请求参数提交给游戏服，较验通过进入游戏。
 
+
+**调用示例**
+
+客户端拼接字串，参数d的值需要UrlEncode编码，请求参数的格式参见[如何定义客户端与服务端通讯协议](ActionContract)
+
+    ?d=MsgId%3D0%26Sid%3D%26Uid%3D0%26ActionID%3D1004%26St%3D%26Token%3D3074e807e73c4a899facb455aab1725e%26MobileType%3D1%26IMEI%3D%26RetailID%3D%26ScreenX%3D%26ScreenY%3D%26ClientAppVersion%3D%26sign%3De8eda14d6037ddf1a5b85a0d4189f068
+
+
 **签名方式**
 
-    Key = "任意字符串"
-    Sign = MD5(Handler=Validate&Token=3074e807e73c4a899facb455aab1725e + {Key})
-    Url = ?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign={Sign}
+* 签名Key：要与游戏服务器的Config配置文件的一致
 
-例: 签名Key = "1234567890123456"
-
-Sign = MD5("Handler=Validate&Token=3074e807e73c4a899facb455aab1725e`1234567890123456`")
-
-    Sign = daea9c284687826693584e539f09081c
-
-最后拼成的url串：
-```
-?Handler=Validate&Token=3074e807e73c4a899facb455aab1725e&Sign=daea9c284687826693584e539f09081c
-```
 
 
 # 游戏服务器接入
