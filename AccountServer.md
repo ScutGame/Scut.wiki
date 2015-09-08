@@ -1,24 +1,39 @@
 此章节介绍如何使用账号登陆服务器
 
 
-# 账号登陆服务器
+# 1 账号登陆服务器
 
 目前只提供IIS站点方式部署，去掉d=xxx格式的参数（与游戏参数不同之处）。
 
-## 通讯流程
+## 1.1 操作流程
 
-1. 客户端发送Passport命令，获取账号，如果IMEI为空则获取新的账号和随机密码，不为空获取上次已注册的账号；
+分为游客操作与正常用户操作，与账号服务器详细的通讯指令见本节的1.3。
 
-2. 如果是游客登录，客户端需要保存账号和随机密码，并发送Login命令获取Token登录凭证；
+1. **游客操作**：步骤
+    * a) 检查客户端是否有存储游客的账号，如果存在发送`Login`指令到账号服务器登录，否则跳到e步骤注册账号；
+    * b) 账号服务器检查游客的身份，如果身份认证成功，返回一个授权的身份认证凭据`Token`给客户端;
+    * c) 客户端需要记住它并使用此`Token`与游戏服务器进行交互，游戏服务器接收到`Token`会向账号服务器发送`Validate`指令验证有较性；
+    * d) 账号服务器检查游客的身份失败，客户端提示用户"登录失败"；
+    * e) 客户端注册游客账号；
+    * f) [可选]需要先发送`Passport`指令获取自动分配的账号与随机密码（使用自定义的账号可跳过）
+    * g) 客户端提供账号与随机密码，以及imei参数向账号服务器发送`Login`指令，快速注册并返回一个授权的身份认证凭据`Token`给客户端，接着跳到c步骤；
+    * h) 如果游客需要转为正常用户，需要发送`Password`指令补全密码，修改成功后就可以使用账号与密码的方式登录；
 
-3. 如果是正常用户，客户端需要提示用户输入密码，并发送Regist命令完成注册并获取Token登录凭证；
+2. **正常用户操作**：步骤
+    * a) 客户端输入账号和密码，发送`Login`指令到账号服务器登录；
+    * b) 账号服务器检查游客的身份，如果身份认证成功，返回一个授权的身份认证凭据`Token`给客户端;
+    * c) 客户端需要记住它并使用此`Token`与游戏服务器进行交互，游戏服务器接收到`Token`会向账号服务器发送`Validate`指令验证有较性；
+    * d) 账号服务器检查游客的身份失败，客户端提示用户重新输入，或跳到注册界面；
+    * e) 客户端注册正常用户账号；
+    * f) [可选]需要先发送`Passport`指令获取自动分配的账号与随机密码（使用自定义的账号可跳过）
+    * g) 客户端提供用户输入账号与密码后，并向账号服务器发送`Regist`指令，注册成功后返回一个授权的身份认证凭据`Token`给客户端，接着跳到c步骤；
 
-4. 接着使用Token登录凭证访问GameServer游戏服务器，验证成功后进入游戏；
 
 
-## 通讯格式
 
-### 请求格式
+## 1.2 通讯格式
+
+### 1.2.1 请求格式
 
 使用Http的get方式请求，服务器以Handler参数分发请求（同游戏服务器的ActionId，这里可以是String类型），其中Sign签名参数必须要放在结尾（签名方式同游戏服一样）。
 
@@ -33,7 +48,7 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 ```
 
 
-### 响应格式
+### 1.2.2 响应格式
 
 使用Json格式响应请求，消息结构如下：
 
@@ -69,9 +84,9 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 ```
 
 
-## 接口参数说明
+## 1.3 接口参数说明
 
-### 使用的手机类型(MobileType)
+### 1.3.1 使用的手机类型(MobileType)
 
 * **0**：电脑PC
 * **1**：iPod
@@ -85,7 +100,7 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 
 
 
-### 响应错误码（StateCode）
+### 1.3.2 响应错误码（StateCode）
 
 * **0**：  OK，成功的
 * **100**：服务器异常
@@ -97,7 +112,7 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 
 
 
-### 获取账号接口
+### 1.3.3 获取账号接口
 
 客户端是不允许自定义账号的，统一由登录服务器系统自动分配账号。
 
@@ -142,7 +157,7 @@ http://pass.scutgame.com/?Handler=Passport&IMEI=&sign=c519d93c5acb9c074086bc9df0
 ```
 
 
-### 登录接口
+### 1.3.4 登录接口
 
 应用程序处理名称：`Login`
 
@@ -155,6 +170,7 @@ http://pass.scutgame.com/?Handler=Passport&IMEI=&sign=c519d93c5acb9c074086bc9df0
     * ScreenX：Int整型，手机屏幕宽度
     * ScreenY：Int整型，手机屏幕高度
     * RetailID：String类型，客户打包的渠道编号
+    * IsCustom：Bool类型，账号使用自定义的，True为启用；
         
 
 * **响应参数**
@@ -189,7 +205,7 @@ http://pass.scutgame.com/?Handler=Login&MobileType=0&Pid=Z17465&Pwd=564613&IMEI=
 ```
 
 
-### 注册接口
+### 1.3.5 注册接口
 
 注册成功可直接获得授权成功的凭证，提供快速注册的方式。
 
@@ -204,6 +220,7 @@ http://pass.scutgame.com/?Handler=Login&MobileType=0&Pid=Z17465&Pwd=564613&IMEI=
     * ScreenX：Int整型，手机屏幕宽度
     * ScreenY：Int整型，手机屏幕高度
     * RetailID：String类型，客户打包的渠道编号
+    * IsCustom：Bool类型，账号使用自定义的，True为启用；
         
 
 * **响应参数**
@@ -239,7 +256,7 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=0&Pid=Z17465&Pwd=564613&IMEI
 
 
 
-### 游客改密码接口
+### 1.3.6 游客改密码接口
 
 应用程序处理名称：`Password`
 
@@ -277,7 +294,7 @@ http://pass.scutgame.com/?Handler=Password&PassportId=Z17465&Password=123456&sig
 
 
 
-### 游戏服务器较验Token接口
+### 1.3.7 游戏服务器较验Token接口
 
 应用程序处理名称：`Validate`
 
@@ -321,7 +338,7 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 
 
 
-# 登陆服务器部署
+# 2 登陆服务器部署
 
 **流程步骤如下**：
 
@@ -357,7 +374,7 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 4. 打开IE输入http://pass.scutgame.com/?Handler=Login测试，有显示Json格式数据表示成功，（可能会有弹出下载提示，下载后打开也是Json数据）
 
 
-# 客户端接入
+# 3 客户端接入
 
 客户端的连接方式：先登录 -- 选区(或服) -- 登录游戏服
 
@@ -400,7 +417,7 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 
 
 
-# 游戏服务器接入
+# 4 游戏服务器接入
 
 客户端在账号登录服务器拿到的Token连接到游戏服务器，游戏服务器需要连接到登录服务器较验Token是否有效。
 
