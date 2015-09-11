@@ -38,6 +38,12 @@ Welcome to the Scut wiki!
 
 * [API修改说明](API)
 
+## 资源
+
+* [Scut官网](http://www.scutgame.com/)
+* [Cocoachina论坛](http://www.cocoachina.com/bbs/thread.php?fid-50.html)
+
+
 
 
 ## 常见问题解答
@@ -188,10 +194,4 @@ Welcome to the Scut wiki!
 
 * [Roadmap](Roadmap)
 
-
-
-## 资源
-
-* [Scut官网](http://www.scutgame.com/)
-* [Cocoachina论坛](http://www.cocoachina.com/bbs/thread.php?fid-50.html)
 
