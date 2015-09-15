@@ -140,7 +140,7 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 * **响应参数**
 
     * **PassportId**：String类型，系统分配账号，如果已经使用IMEI获得过的，下发上次的账号
-    * **Password**：String类型，6位随机密码，如果已经使用IMEI获得过的，下发上次的
+    * **Password**：String类型，如imei已绑定（注册）帐号，则返回帐号的密码。否则，随机生成的密码(加密后的)
 
 
 * **示例**
