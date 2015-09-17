@@ -395,6 +395,7 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 
 config配置
 新建“Game.config.xml”文件，如下配置：
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <GameConfig>
   <login>
@@ -407,7 +408,7 @@ config配置
     </channel36you>
   </sdkChannel>
 </GameConfig>
-
+```
 
 客户端的连接方式：先登录 -- 选区(或服) -- 登录游戏服
 
