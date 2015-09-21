@@ -395,6 +395,7 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
 
 config配置
 新建“Game.config.xml”文件，如下配置：
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <GameConfig>
