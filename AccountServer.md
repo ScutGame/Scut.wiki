@@ -9,6 +9,8 @@
 
 分为游客操作，正常用户操作和第三方账号（小米、当乐等账号），与账号服务器详细的通讯指令见本节的1.3。
 
+已实现第三方SDK登录有：uc，小米，魅族，当乐，360。其他第三方登录实现，请在ZyGames.Framework.Game.Sns中自行实现。
+
 游客账号：只能在单台手机设备上登录的，不需要用户的密码，识别用户手机的唯一IMEI编号，存在丢账号的风险（卸载包时容易丢失），当用户被全密码后可以转为正常的用户；正常用户可以在多台设备上登录。
 
 1. **游客操作**：步骤
@@ -389,8 +391,24 @@ http://pass.scutgame.com/?Handler=Validate&Token=3074e807e73c4a899facb455aab1725
     
 4. 打开IE输入http://pass.scutgame.com/?Handler=Login测试，有显示Json格式数据表示成功，（可能会有弹出下载提示，下载后打开也是Json数据）
 
+2.1 第三方SDK登录支持
 
-# 3 客户端接入
+config配置
+新建“Game.config.xml”文件，如下配置：
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<GameConfig>
+  <login>
+    <!--id：渠道号，type：处理类， args:类的构造参数-->
+    <add id="0001" type="Login36you" args="Pid,Pwd,DeviceID"/>
+  </login>
+  <sdkChannel>
+    <channel36you>
+      <channel name="0001" appId="123" appKey="123" appSecret="123"/>
+    </channel36you>
+  </sdkChannel>
+</GameConfig>
+```
 
 客户端的连接方式：先登录 -- 选区(或服) -- 登录游戏服
 
