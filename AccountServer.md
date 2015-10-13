@@ -136,7 +136,7 @@ http://pass.scutgame.com/?Handler=Regist&MobileType=1&Pid=Z17465&Pwd=1234567&IME
 
 * **请求参数**
 
-    * **IMEI**：String类型，手机设备识别码，可以为空；不为空时如果上次有注册过，返回上次使用的账号
+    * **IMEI**：String类型，手机设备识别码，不可以为空；如果上次有注册过，返回上次使用的账号
         
 
 * **响应参数**
