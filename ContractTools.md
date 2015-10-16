@@ -47,7 +47,8 @@ set dbpath=%cd%\Data   数据库存储位置目录（默认当前目录）
  7. 设置C:\Windows\System32\drivers\etc\Host文件，添加配置“127.0.0.1 contract.scutgame.com”;
  8. 修改数据库连接，打开Web.config文件（如果使用MySql，设置成providerName=“MySqlDataProvider”）
  
- SQL
+ SQL的配置如下：需要修改数据库连接串中相应的`uid`与`pwd`的值
+
  ```
  <?xml version="1.0"?>
  <configuration> 
@@ -61,7 +62,8 @@ set dbpath=%cd%\Data   数据库存储位置目录（默认当前目录）
  </configuration>
  ```
 
- MySql
+ MySql的配置如下：需要修改数据库连接串中相应的`uid`与`pwd`的值
+
  ```
  <?xml version="1.0"?>
  <configuration> 
