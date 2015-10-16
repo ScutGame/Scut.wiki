@@ -84,6 +84,13 @@ set dbpath=%cd%\Data   数据库存储位置目录（默认当前目录）
 
  ![contract home](Images/image018.png)
 
+> 小提示:
+
+> - 如果界面风格不是图中的样式，则使用的是旧版本的，可以从源码中下载新版本；
+> - 如果打开的界面下拉框都是空白的，检查数据库`ContractDB`是否有导入成功，或者配置的数据库连接串账号与密码是否正确；
+> - 其它问题需要查看下Log日志目录下有没有异常信息；
+
+
 编辑工具栏
 
  ![contract edit tool](Images/image019.png)
