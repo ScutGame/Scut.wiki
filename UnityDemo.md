@@ -121,9 +121,15 @@ Redis是一个NoSql的内存数据库， Window系统部署方式：
 
 4. 最后运行游戏；
 
+注册账号并登录，账号由服务端自动生成的
+
 ![Unity3d](Images/u3d-login.png)
 
-![Unity3d](Images/u3d-main.png)
+创建角色
 
 ![Unity3d](Images/u3d-role.png)
+
+显示主场景
+
+![Unity3d](Images/u3d-main.png)
 
