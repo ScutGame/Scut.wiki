@@ -116,4 +116,5 @@ Redis是一个NoSql的内存数据库， Window系统部署方式：
 
 4. 最后运行游戏；
 
+![Game Ranking u3d](/Images/Ranking-u3d.png)
 
