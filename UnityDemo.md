@@ -121,9 +121,9 @@ Redis是一个NoSql的内存数据库， Window系统部署方式：
 
 4. 最后运行游戏；
 
-![Unity3d](/Images/u3d-login.png)
+![Unity3d](Images/u3d-login.png)
 
-![Unity3d](/Images/u3d-main.png)
+![Unity3d](Images/u3d-main.png)
 
-![Unity3d](/Images/u3d-role.png)
+![Unity3d](Images/u3d-role.png)
 

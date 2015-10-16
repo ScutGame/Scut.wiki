@@ -1,4 +1,4 @@
-﻿此章节介绍Chat聊天室示例--WebSocket & Cocos2d-JS
+此章节介绍Chat聊天室示例--WebSocket & Cocos2d-JS
 
 Chat是介绍如何使用WebSocket通讯协议作为服务端运行的示例，使用Cocos2d-JS作为客户端；可以从Github或OsChina上下载最新Sample。
 
@@ -183,3 +183,7 @@ public class WebSocketActionDispatcher : ScutActionDispatcher
 > 注：
 > 项目中"src/scut"目录是官方提供的SDK，在新项目中可以Copy过去使用；
 > runtime目录下有win平台运行的客户端已编译的版本；
+
+运行效果：
+
+![Chat cocos](Images/CocosJSChatMain.png)
