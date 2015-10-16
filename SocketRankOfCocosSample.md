@@ -24,6 +24,8 @@
 [Oschina](https://git.oschina.net/scutgame/Scut-samples)]
 中下载示例源码；
 
+建议使用Git工具下载；
+
 **示例路径**（如：下载到本地电脑的D盘）：
 
 * 客户端：D:\Scut-samples\GameRanking\Client\release_socket\

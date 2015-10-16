@@ -32,6 +32,7 @@
 [Oschina](https://git.oschina.net/scutgame/Scut)]
 中下载，位置在：SDK\Unity3d目录下
 
+建议使用Git工具下载；
 
 **示例路径**（如：下载到本地电脑的D盘）：
 
