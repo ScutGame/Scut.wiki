@@ -128,7 +128,7 @@ public class MyEntityData : BaseEntity
 
 * **IsUnique**：设置数据库表中字段的唯一约束，多个属性都配置时表示复合唯一约束，暂不支持多组唯一约束配置；
 
-* **IsIdentity**：设置数据库表中字段是可自增的字段；
+* **IsIdentity**：设置数据库表中字段是可自增的字段, 设置为true后，**此对象将不能Update的方式同步到数据了，可以Insert和Delete**；
 
 * **IdentityNo**：设置数据库表中可自增的字段的起始值，与IsIdentity一起使用；
 
