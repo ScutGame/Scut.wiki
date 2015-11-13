@@ -497,6 +497,7 @@ config配置
     
         protected override ILogin CreateLogin()
         {
+            //return new AccountServerRedisLogin("127.0.0.1:6379", 0, _token); //6.7.9.11版本优化支持连Redis较验检查
             return new AccountServerLogin(GameEnvironment.Setting.AccountServerUrl, _token, DeviceID);
         }
     
