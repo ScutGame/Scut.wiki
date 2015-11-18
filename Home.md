@@ -81,6 +81,8 @@ Welcome to the Scut wiki!
 
 * [如何在服务端使用Lua脚本](LuaScript)
 
+* [通讯协议错误码定义](ErrorCode)
+
 * HelloWorld示例
 
     * [C#脚本示例](HelloWorld)
