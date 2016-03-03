@@ -21,15 +21,17 @@
 > - 检测网卡是否是正确版本，不正确需要升级;
 > - 检查是否有多个网卡或外接wifi，禁用再试试。
 
-* **启动时提示"Redis Server is using Ip game server, it's path..."**
+* **启动时提示"Redis Server is using Ip game server, it's path..."或"Server failed to start error:The game server is using Redis at host nam
+e "oneHostName" path D:\xxx\xxx\."**
 
-> 说明Redis服务被其它的程序使用了，进入命令行窗口，使用redis-cli客户端删除"__redisinfo"的键; 脚本如下：
+> 说明Redis服务被其它的程序使用了，进入命令行窗口，使用redis-cli客户端删除"__RedisInfo"的键; 脚本如下：
 
 ```
 > redis-cli -h 127.0.0.1 -p 6379
 # 切换使用的Redis.DB
 > select 0;
-> del __redisinfo;
+> del __RedisInfo;
+select 0的0根据你的游戏redis数据库序号填写
 ```
 
 一般的服务器是 一个Server对应一个Redis部署， 再扩新服时，会需要copy配置文件，由于人为原因可以会漏改配置文件，造成新服与旧服共用了一个存储区域，数据混乱掉；因此增加限制；如果不是这种一个Server对应一个Redis的架构， 可以增加配置键：
