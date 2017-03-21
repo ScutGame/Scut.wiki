@@ -32,7 +32,7 @@ Action层是接收客户端消息分发处理单元，每个Action处理单元�
 
 Action处理单元的结果基本上是对象类型的数据，在GameStruct类的WriteResponse方法处理输出数据；
 
-* 使用Scut默认通讯协议，在BuildPackage方法处理，需要将对象的属性逐一增加到`DataStruct`对象的队列；提供int,string,bool,byte,byte[]等类型加入队列，详细查询API；
+* 使用Scut默认通讯协议，在BuildPacket方法处理，需要将对象的属性逐一增加到`DataStruct`对象的队列；提供int,string,bool,byte,byte[]等类型加入队列，详细查询API；
 * 使用自定义通讯协议，需要继承BinaryAction类重载BuildResponsePack方法；
 * WebSocket通讯协议，需要重载BuildJsonPack方法；
 
