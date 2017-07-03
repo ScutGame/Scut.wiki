@@ -46,6 +46,7 @@ Scut提供一套二进制的通讯协议，拥有传输小，可扩展，跨平�
 
  客户端调用示例：
     ```Csharp
+
     public void DoHttpUpLoad()
     {
         var paramBytes = Encoding.ASCII.GetBytes("?d=MsgId%3D0%26Sid%3D%26Uid%3D0%26ActionID%3D404%26St%3D%26errorinfo%3D%26sign%3Db71755ec1556fb951ad507e59bd98873\r\n\r\n");
