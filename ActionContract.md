@@ -45,7 +45,7 @@ Scut提供一套二进制的通讯协议，拥有传输小，可扩展，跨平�
  客户端合并字节GetBytes("?d=MsgId=1&ActionId=1005&Sid=&Uid=9999&St=st&sign=xxxxxxxx") + GetBytes("\r\n\r\n") + GetBytes(图片的)的方式提交请求数据，服务器端通过HttpGet.InputStreamBytes属性可以获得客户端上传的图片流数据。
 
  客户端调用示例：
-    ```Csharp
+    ```CSharp
 
     public void DoHttpUpLoad()
     {
