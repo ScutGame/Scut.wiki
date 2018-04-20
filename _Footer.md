@@ -1,1 +1,1 @@
-Copyright 2013 Scut, Inc.11111111111111111111
+Copyright 2013 Scut, Inc.
